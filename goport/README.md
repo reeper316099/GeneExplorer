@@ -1,6 +1,6 @@
-# GeneExplorer Go port: saved genes and nested folders
+# GeneExplorer Go port
 
-First piece of a possible Go port of GeneExplorer: the saved-genes dashboard and nested folders, as plain Go packages with no UI yet (the UI depends on which Go desktop toolkit the port uses). Standard library only, no third-party modules.
+The Go port of GeneExplorer (Wails, keeping the existing UI). See [PLAN.md](PLAN.md) for the phases and what is done. Standard library only so far; Wails arrives in phase G2.
 
 | Package              | What it does                                                                                                                                                                                                                                                                                   |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -9,6 +9,8 @@ First piece of a possible Go port of GeneExplorer: the saved-genes dashboard and
 | `internal/library`   | The small saved-genes list behind the cards: symbol, species, last opened, fetched-at. Sort by name or recently opened; "Out of date" after 7 days (data is never deleted for its age).                                                                                                        |
 | `internal/store`     | Saved data on disk as `<TAG>~<hash>.json`, so one gene's data can be listed, sized and deleted from file names alone. SHA-256 check on read, atomic writes, and a Refresh that keeps the old data if any download fails.                                                                       |
 | `internal/dashboard` | Ties them together and builds the screen: breadcrumbs, subfolders with counts, gene cards with size and out-of-date flag. "Move to…" and drag-and-drop call the same methods.                                                                                                                  |
+| `internal/cache`     | Disk cache for API responses: one file per request, TTL, 500 MB LRU cap, integrity check on read. Same file format as the Electron cache.                                                                                                                                                      |
+| `internal/netclient` | The only network code: host allowlist, per-host rate limits and concurrency caps, user-before-prefetch queue, shared identical requests, cancel, retries with backoff and Retry-After, timeouts, size caps, offline mode, stale fallback.                                                      |
 
 ## How this differs from the VariantScope notes
 

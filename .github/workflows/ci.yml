@@ -53,3 +53,24 @@ jobs:
         run: npm run pack -- --linux
       - name: Confirm no test-mode code or fixtures are packaged
         run: npm run verify:package -- release/linux-unpacked/resources/app.asar
+  go-port:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: goport
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: goport/go.mod
+          cache: false
+      - name: gofmt
+        run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - name: Tests with the race detector
+        run: go test -race -cover ./...
+      - name: Short fuzz runs on the storage sanitizers
+        run: |
+          go test ./internal/folders -run '^$' -fuzz FuzzSanitize -fuzztime 20s
+          go test ./internal/library -run '^$' -fuzz FuzzSanitize -fuzztime 20s

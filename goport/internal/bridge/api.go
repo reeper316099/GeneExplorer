@@ -450,8 +450,41 @@ func (b *Bridge) Resolve(requestID, input string, taxon int64) APIResult {
 		if err != nil {
 			return core.Resolution{}, err
 		}
-		return core.Resolve(c, input, t)
+		res, err := core.Resolve(c, input, t)
+		if err != nil {
+			if saved, ok := b.resolveSaved(c, input, t, err); ok {
+				return saved, nil
+			}
+		}
+		return res, err
 	})
+}
+
+// resolveSaved is the offline fallback for a symbol search: without a connection, a symbol (with a
+// species) that names exactly one saved gene opens that gene from its saved data, with a note saying
+// so. The symbol lookup itself is not saved with a gene (only what its page loads is), so without
+// this a saved gene could be opened offline from the dashboard but not by searching for it.
+func (b *Bridge) resolveSaved(c *api.Client, input string, taxon ids.TaxonID, err error) (core.Resolution, bool) {
+	if b.dash == nil || taxon == 0 {
+		return core.Resolution{}, false
+	}
+	if k := netclient.AsAppError(err).Kind; k != netclient.NetworkDown && k != netclient.Timeout {
+		return core.Resolution{}, false
+	}
+	q := core.ClassifyQuery(input)
+	if q.Kind != "symbol" {
+		return core.Resolution{}, false
+	}
+	id, ok := b.dash.FindSaved(q.Symbol, taxon.String())
+	if !ok {
+		return core.Resolution{}, false
+	}
+	res, err := core.Resolve(c, string(id), 0)
+	if err != nil || res.Kind != "resolved" || res.Gene == nil {
+		return core.Resolution{}, false
+	}
+	res.Notes = append(res.Notes, "No connection: this is your saved copy of "+res.Gene.Value.Symbol+" (NCBI Gene "+string(id)+"), found by its symbol and species among your saved genes.")
+	return res, true
 }
 
 // LoadStructure loads the AlphaFold models of a protein and the file of one fragment.

@@ -153,3 +153,27 @@ func TestSizeAndOldestSort(t *testing.T) {
 		t.Fatal("bad sort not replaced")
 	}
 }
+
+// TestFindSaved: a saved gene is found by symbol (any case) and species, and never guessed between two.
+func TestFindSaved(t *testing.T) {
+	s, _, _, _ := setup(t)
+	for _, e := range []library.Entry{
+		{GeneID: "7157", Symbol: "TP53", TaxonID: "9606", Species: "Homo sapiens"},
+		{GeneID: "22059", Symbol: "Trp53", TaxonID: "10090", Species: "Mus musculus"},
+		{GeneID: "1", Symbol: "DUP", TaxonID: "9606"},
+		{GeneID: "2", Symbol: "dup", TaxonID: "9606"},
+	} {
+		if err := s.Remember(e); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if id, ok := s.FindSaved("tp53", "9606"); !ok || id != "7157" {
+		t.Fatalf("tp53 in human: %q %v", id, ok)
+	}
+	if _, ok := s.FindSaved("TP53", "10090"); ok {
+		t.Fatal("found TP53 in mouse (it is saved as human only)")
+	}
+	if _, ok := s.FindSaved("DUP", "9606"); ok {
+		t.Fatal("guessed between two saved genes with the same symbol")
+	}
+}

@@ -94,7 +94,7 @@ func (s *shell) clearCacheWithConfirm(*menu.CallbackData) {
 	choice, err := runtime.MessageDialog(s.ctx, runtime.MessageDialogOptions{
 		Type:          runtime.QuestionDialog,
 		Title:         "Clear cache",
-		Message:       fmt.Sprintf("Delete %d cached items (%.1f MB)? Previously viewed genes will need the network again.", st.Entries, float64(st.Bytes)/MB),
+		Message:       fmt.Sprintf("Delete %d cached items (%.1f MB)? Your saved genes are kept and still open offline; other lookups will use the network again.", st.Entries, float64(st.Bytes)/MB),
 		Buttons:       []string{"Clear cache", "Cancel"},
 		DefaultButton: "Cancel",
 		CancelButton:  "Cancel",

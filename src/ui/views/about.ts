@@ -253,7 +253,7 @@ export function aboutPage(ctx: AppCtx, info: AppInfo, view: GeneView | null): HT
       onclick: () => {
         if (clearBtn.dataset['armed'] !== '1') {
           clearBtn.dataset['armed'] = '1';
-          clearBtn.textContent = 'Click again to confirm: delete all cached data';
+          clearBtn.textContent = 'Click again to confirm: delete all cached data (saved genes stay)';
           return;
         }
         clearBtn.dataset['armed'] = '0';
@@ -270,7 +270,7 @@ export function aboutPage(ctx: AppCtx, info: AppInfo, view: GeneView | null): HT
     const c: CacheInfo = await window.geneExplorer.cacheInfo();
     setChildren(
       stats,
-      `${fmt(c.stats.entries)} cached items, ${(c.stats.bytes / 1048576).toFixed(1)} MB of ${(c.stats.maxBytes / 1048576).toFixed(0)} MB. Cached items let genes you have viewed before open offline.`,
+      `${fmt(c.stats.entries)} cached items, ${(c.stats.bytes / 1048576).toFixed(1)} MB of ${(c.stats.maxBytes / 1048576).toFixed(0)} MB. The cache is a temporary copy of recent answers from the databases, so repeat requests are instant; items expire after 7 to 30 days, and the oldest are dropped when it is full. Your saved genes are kept separately: they do not count toward this limit, never expire, and are not affected by clearing the cache.`,
     );
   };
   void refresh();

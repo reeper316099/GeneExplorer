@@ -208,9 +208,13 @@ func TestOfflineUsesSavedAndCachedData(t *testing.T) {
 	p.OpenExample("TP53 · human", "TP53")
 	p.Tab("Protein & Structure")
 	p.WaitCount(Panel+" .viewer-wrap canvas", 1) // every panel has loaded (and the gene is saved)
+	// Clearing the cache must not affect saved genes (the About page and Help → Clear cache say so).
+	if err := p.H.Cache.Clear(); err != nil {
+		t.Fatal(err)
+	}
 	p.H.Net.SetOffline(true)
 	p.Home()
-	p.Click(RoleExact("button", "TP53 · human"))
+	p.Click(RoleExact("button", "TP53 · human")) // a symbol search: found among the saved genes
 	p.WaitJS(`__t.text('.geneheader h2') === 'TP53'`, "TP53 offline")
 	p.WaitText(".statusbar", "Offline (cache only)")
 	p.Tab("Protein & Structure")

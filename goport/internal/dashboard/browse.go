@@ -1,6 +1,7 @@
 package dashboard
 
 import (
+	"strings"
 	"time"
 
 	"github.com/reeper316099/GeneExplorer/goport/internal/folders"
@@ -99,6 +100,21 @@ func (s *Service) Saved(url string) ([]byte, time.Time, bool) {
 		return nil, time.Time{}, false
 	}
 	return body, at, true
+}
+
+// FindSaved finds the one saved gene with this symbol (any case) in this species. ok is false when
+// none matches, or when several do (it never guesses between them).
+func (s *Service) FindSaved(symbol, taxonID string) (genekey.GeneID, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	var found genekey.GeneID
+	n := 0
+	for id, e := range s.lib {
+		if e.TaxonID == taxonID && strings.EqualFold(e.Symbol, symbol) {
+			found, n = id, n+1
+		}
+	}
+	return found, n == 1
 }
 
 // IsSaved reports whether a gene is in the library.

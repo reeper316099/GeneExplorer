@@ -258,3 +258,36 @@ func TestGoDataMethodsMatchTheUI(t *testing.T) {
 		}
 	}
 }
+
+func TestOfflineSymbolSearchOpensTheSavedGene(t *testing.T) {
+	r := newAPIRig(t)
+	// Open TP53 the way the app does after a search: by gene ID, saving what its page loads.
+	if res := r.b.Resolve("s-1", "TP53", 9606); !res.OK {
+		t.Fatal(res.Error)
+	}
+	if d := r.b.LibraryOpenGene(tp53, nil); !d.OK {
+		t.Fatal(d.Error)
+	}
+	if res := r.b.Resolve("s-2", "7157", 0); !res.OK {
+		t.Fatal(res.Error)
+	}
+	r.b.LibraryCloseGene()
+	if err := r.b.cache.Clear(); err != nil {
+		t.Fatal(err)
+	}
+	r.b.net.SetOffline(true)
+
+	var v struct {
+		Kind  string
+		Gene  struct{ Value struct{ GeneID string } }
+		Notes []string
+	}
+	decode(t, r.b.Resolve("s-3", "tp53", 9606), &v)
+	if v.Kind != "resolved" || v.Gene.Value.GeneID != "7157" || len(v.Notes) == 0 || !strings.Contains(v.Notes[len(v.Notes)-1], "saved copy") {
+		t.Fatalf("offline symbol search = %+v", v)
+	}
+	// Other species, or online failures that are not about the connection, are not redirected.
+	if res := r.b.Resolve("s-4", "TP53", 10090); res.OK {
+		t.Fatal("matched a saved gene of another species")
+	}
+}

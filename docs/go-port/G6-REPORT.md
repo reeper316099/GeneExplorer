@@ -87,7 +87,14 @@ Run in a row, the Go suite takes about 96 s: each test starts a fresh app and op
 | UI bundle                                    | 840 KB                             | 671 KB                                             | 20% smaller               |
 | Locked npm packages (development only)       | 479                                | 213                                                | 2.2× fewer                |
 
-The Windows and Linux package sizes come from CI (`packages` job, "Package sizes" step); they were not measured locally.
+Package sizes from CI (run 46515968054, all three built and checked there):
+
+| Package                                   | Size     |
+| ----------------------------------------- | -------- |
+| macOS `.dmg` (universal)                  | 10.5 MB  |
+| Windows installer (`-setup.exe`)          | 7.2 MB   |
+| Windows portable `.exe`                   | 13.9 MB  |
+| Linux `.tar.gz`                           | 5.0 MB   |
 
 Speed was measured phase by phase in G1–G5 and did not change here.
 

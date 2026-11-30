@@ -12,3 +12,5 @@ coverage/
 # Go port build output
 goport/build/bin/
 goport/frontend/
+tools/go-port-bench/winup
+tools/go-port-bench/fp.json

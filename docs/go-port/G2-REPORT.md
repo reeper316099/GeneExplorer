@@ -1,6 +1,6 @@
 # G2 report: Wails shell
 
-**Status:** done (2026-11-29). The Go app builds, and the UI runs against the Go bridge. Startup time and memory of the real app are **not measured yet** (see "Not done").
+**Status:** done (2026-11-29). The Go app builds, and the UI runs against the Go bridge. Startup time and memory were measured on real launches.
 
 ## What was built
 
@@ -65,6 +65,26 @@ The UI bundle is bigger because esbuild cannot strip the unused parts of the `zo
 
 The Go build is slow only the first time, while it compiles Wails and the macOS webview bindings. The Electron build doesn't compile Electron; it copies a prebuilt 250 MB runtime.
 
+### Startup and memory (real apps)
+
+Each app was launched 4 times in a row, on 2026-11-29 with your OK, using `tools/go-port-bench/launch.py`. It starts the app binary and then measures:
+
+- **Window on screen:** time until a window owned by the app is visible (`winup.swift`).
+- **Memory:** 3 s after startup work quiets down, summed over all of the app's processes. Electron has a main process plus 3 helpers. Wails has its own process plus the 3 WebKit processes macOS starts for it.
+- Two kinds of memory are recorded. **RSS** is what is loaded. **Footprint** is what macOS charges to the app, the same number Activity Monitor shows as "Memory".
+
+| What (median of the 3 warm launches; first launch in brackets) | Electron       | Go (Wails)    | Result               |
+| -------------------------------------------------------------- | -------------- | ------------- | -------------------- |
+| Window on screen                                               | 460 ms (2,686) | 337 ms (881)  | **1.4× faster** (3.0× on the first launch) |
+| Memory, RSS                                                    | 449 MB (413)   | 228 MB (235)  | **2.0× less**        |
+| Memory, footprint                                              | 144 MB (244)   | 139 MB (117)  | about the same (3% less) |
+
+What this means:
+
+- **Window time is not quite like for like.** Electron shows its window only after the page has painted (`ready-to-show`). Wails shows the window first and then loads the page. The Go app's window may appear before the page is drawn, so part of the 1.4× is this timing difference.
+- **Footprint is the fairer memory number,** and on it the two are close. Both apps run a full browser engine (Chromium in Electron, the system WebKit in Wails), and that is most of the memory. Wails' RSS is lower because WebKit is part of macOS and shared with other apps; Electron carries its own copy of Chromium.
+- **The "startup work done" time was too noisy to report** (3–15 s for Electron, 3–8 s for Go between launches), so it is left out. A better "page ready" signal is needed, which comes with the G6 end-to-end tests.
+
 ### Code size
 
 | What (no tests)                                                       | Electron                              | Go                                        |
@@ -75,7 +95,6 @@ As in G1, the Go version is about **2× longer**. Go spells out what zod schemas
 
 ## Not done
 
-- **Real app startup time and memory are not measured.** On macOS, Wails always brings the app to the front when it launches, even with a hidden window. Measuring would pull focus from whatever you're doing, so it waits for your OK.
 - **The slow first cache read from G1** still needs re-measuring with the real app; it needs the same launch.
 - **PDF export:** the Go app says it is not available yet (see PLAN.md).
 - **Zoom in/out:** no menu items; Wails v2 has no zoom roles.

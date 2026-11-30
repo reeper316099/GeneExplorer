@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.2.0 (unreleased): the Go app
+## v0.2.0 (2026-11-30): the Go app
 
 GeneExplorer is now a Go program (Wails) with the same TypeScript UI, instead of Electron and Node. The port and its measurements are in [docs/go-port/](docs/go-port/PLAN.md).
 
@@ -9,6 +9,8 @@ GeneExplorer is now a Go program (Wails) with the same TypeScript UI, instead of
 - **The report** opens as a preview; "Print or save as PDF…" opens the system print dialog (macOS: "Save as PDF" there).
 - **Zoom** in the View menu (Cmd/Ctrl + =, -, 0). The File menu's Export Table, Sequences and Image, and Help's About and Data sources, now work.
 - **Everything else works as before**, with results identical to the TypeScript version (checked on every recorded response and test input).
+- **Fixed:** UniProt lookups failed with "The server did not return valid JSON" (UniProt now compresses its answers twice; the app unpacks both layers).
+- **Fixed:** a saved gene can be found by searching for its symbol while offline, even after the cache is cleared.
 - Packages: universal macOS `.dmg`, Windows installer and portable `.exe`, Linux `.tar.gz` (the `.AppImage` and `.deb` are gone).
 
 ## v0.1.0 (first release)

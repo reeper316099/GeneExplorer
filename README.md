@@ -12,7 +12,7 @@ GeneExplorer is a desktop app (Windows, macOS, Linux) for exploring a gene in an
 
 ## Download
 
-Get an installer from the [Releases page](https://github.com/reeper316099/GeneExplorer/releases) (there is no release until the first `v0.1.0` tag is pushed) and check it against `SHA256SUMS` on the same page.
+Get an installer from the [Releases page](https://github.com/reeper316099/GeneExplorer/releases) and check it against `SHA256SUMS` on the same page.
 
 | OS      | File                                                                          |
 | ------- | ----------------------------------------------------------------------------- |

@@ -202,7 +202,7 @@ func verdict(err error) string {
 func smoke() error {
 	cols := []string{"gene", "NCBI gene", "UniProt", "NCBI product", "NCBI orthologs", "AlphaFold", "OrthoDB", "latency ms (median per host)"}
 	fmt.Printf("LIVE smoke test, started %s (network required; results are a snapshot of the services now)\n\n", time.Now().Format(time.RFC1123))
-	fmt.Printf("| %s |\n|%s|\n", strings.Join(cols, " | "), strings.Repeat("---|", len(cols)))
+	fmt.Printf("| %s |\n|%s\n", strings.Join(cols, " | "), strings.Repeat("---|", len(cols)))
 	problems := 0
 	var rows []map[string]string
 	for _, g := range smokeGenes {

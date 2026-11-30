@@ -5,6 +5,8 @@
 package netclient
 
 import (
+	"bytes"
+	"compress/gzip"
 	"context"
 	"encoding/json"
 	"errors"
@@ -593,7 +595,36 @@ func (c *Client) once(outer context.Context, u *url.URL, method string, req Requ
 		if int64(len(raw)) > limit {
 			return attempt{}, fail(TooLarge, fmt.Sprintf("Response is larger than the %d byte limit.", limit)).onHost(host)
 		}
+		if raw, err = unwrapGzip(raw, limit); err != nil {
+			return attempt{}, fail(TooLarge, fmt.Sprintf("Response is larger than the %d byte limit.", limit)).onHost(host)
+		}
 		return attempt{status: res.StatusCode, retryAfter: ra, hasRetry: hasRA, text: string(raw)}, nil
 	}
 	return attempt{}, fail(BadResponse, "Too many redirects.").onHost(host)
+}
+
+// errUnwrappedTooLarge means a body that was gzip-compressed twice unpacked past the size limit.
+var errUnwrappedTooLarge = errors.New("unpacked body too large")
+
+// unwrapGzip undoes a second layer of gzip. Go's transport already removes the compression it asked
+// for, but UniProt (since its November 2026 deployment) compresses gzip responses twice, so the body
+// still starts with the gzip signature. JSON, PDB and FASTA text never start with those bytes, so a
+// body that does and unpacks cleanly is unpacked once more, within the same size limit; anything
+// else is returned unchanged.
+func unwrapGzip(raw []byte, limit int64) ([]byte, error) {
+	if len(raw) < 2 || raw[0] != 0x1f || raw[1] != 0x8b {
+		return raw, nil
+	}
+	zr, err := gzip.NewReader(bytes.NewReader(raw))
+	if err != nil {
+		return raw, nil
+	}
+	out, err := io.ReadAll(io.LimitReader(zr, limit+1))
+	if err != nil {
+		return raw, nil
+	}
+	if int64(len(out)) > limit {
+		return nil, errUnwrappedTooLarge
+	}
+	return out, nil
 }

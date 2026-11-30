@@ -12,9 +12,12 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"unicode/utf8"
 
 	"github.com/reeper316099/GeneExplorer/goport/internal/cache"
+	"github.com/reeper316099/GeneExplorer/goport/internal/dashboard"
+	"github.com/reeper316099/GeneExplorer/goport/internal/genekey"
 	"github.com/reeper316099/GeneExplorer/goport/internal/netclient"
 )
 
@@ -124,14 +127,18 @@ type Desktop interface {
 type Bridge struct {
 	net     *netclient.Client
 	cache   *cache.Cache
+	dash    *dashboard.Service // saved genes and folders; nil disables them
 	desktop Desktop
 	info    AppInfo
 	saveDir string // test builds only: save here without a dialog
+
+	mu      sync.Mutex
+	current genekey.GeneID // the gene page that is open; its downloads are saved under it ("" = none)
 }
 
-// New builds the bridge. saveDir is empty except in fixture-mode test runs.
-func New(net *netclient.Client, c *cache.Cache, d Desktop, info AppInfo, saveDir string) *Bridge {
-	return &Bridge{net: net, cache: c, desktop: d, info: info, saveDir: saveDir}
+// New builds the bridge. dash may be nil (no saved genes); saveDir is empty except in test runs.
+func New(net *netclient.Client, c *cache.Cache, dash *dashboard.Service, d Desktop, info AppInfo, saveDir string) *Bridge {
+	return &Bridge{net: net, cache: c, dash: dash, desktop: d, info: info, saveDir: saveDir}
 }
 
 // invalid builds an invalid_request error.
@@ -173,11 +180,21 @@ func (b *Bridge) fetch(requestID string, spec FetchSpec, kind netclient.FetchKin
 	if !checkRequestID(requestID) || !ok {
 		return FetchResult{Error: invalid("Malformed fetch request.")}
 	}
+	if res, ok := b.fromSaved(req); ok {
+		return payload(res, kind)
+	}
 	res, err := b.net.Request(context.Background(), requestID, req)
 	if err != nil {
 		return FetchResult{Error: netclient.AsAppError(err)}
 	}
+	b.keep(req, res)
+	return payload(res, kind)
+}
+
+// payload wraps a result for the UI: parsed JSON for JSON requests, a JSON string otherwise.
+func payload(res netclient.Result, kind netclient.FetchKind) FetchResult {
 	var data json.RawMessage
+	var err error
 	if kind == netclient.JSON {
 		data = json.RawMessage(res.Text) // the client already checked it is valid JSON
 	} else if data, err = json.Marshal(res.Text); err != nil {

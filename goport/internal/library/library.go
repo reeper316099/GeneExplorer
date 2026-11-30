@@ -23,6 +23,7 @@ const maxText = 200 // longest symbol or species name kept from storage
 type Entry struct {
 	GeneID       genekey.GeneID `json:"geneId"`
 	Symbol       string         `json:"symbol"`
+	Name         string         `json:"name,omitempty"` // full gene name, such as "tumor protein p53"
 	TaxonID      string         `json:"taxonId"`
 	Species      string         `json:"species"`
 	FetchedAt    time.Time      `json:"fetchedAt"`    // when the OLDEST piece of its data was downloaded
@@ -38,7 +39,14 @@ type Sort string
 const (
 	SortRecent Sort = "recent" // last opened first
 	SortName   Sort = "name"   // symbol A to Z, then species
+	SortOldest Sort = "oldest" // oldest data first
+	SortSize   Sort = "size"   // biggest first; needs file sizes, so the dashboard applies it on top of SortRecent
 )
+
+// ValidSort reports whether by is one of the known sorts.
+func ValidSort(by Sort) bool {
+	return by == SortRecent || by == SortName || by == SortOldest || by == SortSize
+}
 
 // Record adds or updates a gene after it was opened, returning a new Library.
 func Record(lib Library, e Entry) Library {
@@ -103,6 +111,10 @@ func Sorted(lib Library, by Sort) []Entry {
 			if c := strings.Compare(strings.ToLower(a.Species), strings.ToLower(b.Species)); c != 0 {
 				return c
 			}
+		} else if by == SortOldest {
+			if c := a.FetchedAt.Compare(b.FetchedAt); c != 0 {
+				return c
+			}
 		} else if c := b.LastOpenedAt.Compare(a.LastOpenedAt); c != 0 {
 			return c
 		}
@@ -125,6 +137,9 @@ func Sanitize(data []byte) Library {
 		}
 		if !textOK(e.Symbol) || !textOK(e.Species) || e.FetchedAt.IsZero() || e.LastOpenedAt.IsZero() {
 			continue
+		}
+		if e.Name != "" && !textOK(e.Name) { // a bad name is dropped, the gene is kept
+			e.Name = ""
 		}
 		if e.TaxonID != "" && !genekey.GeneID(e.TaxonID).Valid() { // taxon IDs have the same digit shape
 			continue

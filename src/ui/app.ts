@@ -7,7 +7,7 @@ import { classifyQuery } from '../core/search';
 import { parseTaxonId } from '../shared/ids';
 import type { TaxonId } from '../shared/ids';
 import type { Sourced } from '../shared/types';
-import type { FetchMeta, IpcResult, MenuCommand } from '../shared/types';
+import type { FetchMeta, IpcResult, LibrarySort, MenuCommand } from '../shared/types';
 import { AppCtxImpl } from './app-ctx';
 import type { TaxonPick } from './ctx';
 import { clear, h, setChildren } from './dom';
@@ -17,6 +17,7 @@ import { observeNet, Session } from './services';
 import { createStatusBar } from './status-bar';
 import { aboutPage, sourcesDrawer } from './views/about';
 import { genePage } from './views/gene-page';
+import { libraryCard } from './views/library';
 import { friendlyError } from './views/panel';
 import type { GenePage } from './views/gene-page';
 import {
@@ -48,45 +49,48 @@ export async function startApp(root: HTMLElement): Promise<void> {
     },
   });
 
-  // ---- shell
-  const back = h(
+  // ---- shell: brand (click = home and saved genes), search, About and Theme. Back/forward are Alt+Left/Right and the View menu.
+  const library = window.geneExplorer.library;
+  const libState: { folderId: string; sort: LibrarySort } = { folderId: '', sort: 'recent' };
+  const brand = h(
     'button',
-    { type: 'button', 'aria-label': 'Back', title: 'Back (Alt+Left)', onclick: () => step(-1) },
-    '←',
-  );
-  const fwd = h(
-    'button',
-    { type: 'button', 'aria-label': 'Forward', title: 'Forward (Alt+Right)', onclick: () => step(1) },
-    '→',
+    {
+      class: 'brand-button',
+      type: 'button',
+      'aria-label': library ? 'GeneExplorer home (saved genes)' : 'GeneExplorer home',
+      title: library ? 'Home and your saved genes' : 'Home',
+      onclick: () => go({ kind: 'home' }),
+    },
+    'GeneExplorer',
   );
   const topQ = h('input', {
+    class: 'top-search',
     type: 'search',
     'aria-label': 'Quick search',
-    placeholder: 'Quick search (gene symbol or ID)',
-    style:
-      'flex:0 1 340px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.95);color:#12263f',
+    placeholder: 'Gene symbol or ID, e.g. TP53',
   });
-  const aboutBtn = h('button', { type: 'button', onclick: () => go({ kind: 'about' }) }, 'About & limits');
+  const aboutBtn = h(
+    'button',
+    { class: 'pill', type: 'button', 'aria-label': 'About & limits', onclick: () => go({ kind: 'about' }) },
+    'About',
+  );
   const themeBtn = h(
     'button',
     {
+      class: 'pill',
       type: 'button',
-      'aria-label': 'Toggle dark mode',
+      'aria-label': 'Theme (toggle dark mode)',
       title: 'Toggle dark mode (Ctrl/Cmd+D)',
       onclick: () => toggleTheme(),
     },
-    '◐',
+    'Theme',
   );
   const top = h(
     'header',
     { class: 'topbar' },
-    back,
-    fwd,
-    h('h1', {}, 'GeneExplorer'),
+    h('h1', { class: 'brand' }, brand),
     topQ,
-    h('span', { class: 'grow' }),
-    aboutBtn,
-    themeBtn,
+    h('div', { class: 'top-actions' }, aboutBtn, themeBtn),
   );
   const rail = h('nav', { class: 'rail', 'aria-label': 'Recent and favorite genes' });
   const main = h('main', { id: 'main', tabindex: -1 });
@@ -185,8 +189,6 @@ export async function startApp(root: HTMLElement): Promise<void> {
       stack.push(route);
       pos = stack.length - 1;
     }
-    back.toggleAttribute('disabled', pos <= 0);
-    fwd.toggleAttribute('disabled', pos >= stack.length - 1);
     void render(route);
   }
   function step(d: -1 | 1): void {
@@ -199,6 +201,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
 
   /** Stops everything belonging to the previous screen. */
   function leave(): void {
+    if (library) void library.closeGene(); // stop saving downloads under the gene that was open
     session?.cancel();
     session = null;
     page?.dispose();
@@ -239,6 +242,14 @@ export async function startApp(root: HTMLElement): Promise<void> {
       ),
       h('div', { class: 'card' }, form.el),
       notice ?? null,
+      library
+        ? libraryCard({
+            api: library,
+            state: libState,
+            toast,
+            openGene: (geneId) => go({ kind: 'gene', target: { kind: 'ncbi_gene', id: geneId }, tab: 0 }),
+          })
+        : null,
       exampleChips(ctx),
       h(
         'div',
@@ -382,6 +393,24 @@ export async function startApp(root: HTMLElement): Promise<void> {
     currentView = view;
     page = genePage(ctx, view, tab);
     setChildren(main, page.el);
+    const g = v.gene?.value;
+    if (library && g) {
+      // Save the gene: what it has loaded so far, and everything this page downloads from now on.
+      const saved = await library.openGene(
+        {
+          geneId: g.geneId,
+          symbol: g.symbol,
+          name: g.description,
+          taxonId: String(g.taxon.id),
+          species: g.taxon.commonName
+            ? `${g.taxon.scientificName} (${g.taxon.commonName})`
+            : g.taxon.scientificName,
+        },
+        s.loadedUrls,
+      );
+      if (s.isCancelled) return;
+      if (!saved.ok) toast(`This gene could not be saved: ${saved.error.message}`);
+    }
     view.start();
     const entry = page.entry;
     updatePrefs((p) => addRecent(p, entry));

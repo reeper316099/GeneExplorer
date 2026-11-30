@@ -137,6 +137,79 @@ export type MenuCommand =
   | 'show-about'
   | 'show-sources';
 
+/** How the saved-genes dashboard is sorted. */
+export type LibrarySort = 'recent' | 'name' | 'size' | 'oldest';
+
+/** One saved gene card on the dashboard. Times are ISO strings from the Go side. */
+export interface LibraryGene {
+  geneId: string;
+  symbol: string;
+  name: string;
+  species: string;
+  bytes: number;
+  files: number;
+  fetchedAt: string;
+  lastOpenedAt: string;
+  outOfDate: boolean;
+  inFolders: string[];
+}
+
+/** One folder card: its direct contents plus everything inside it (each gene counted once). */
+export interface LibraryFolder {
+  id: string;
+  name: string;
+  genes: number;
+  subfolders: number;
+  allGenes: number;
+  bytes: number;
+}
+
+/** The dashboard for one folder ("" = top level). */
+export interface LibraryView {
+  current: string;
+  breadcrumbs: { id: string; name: string }[];
+  subfolders: LibraryFolder[];
+  genes: LibraryGene[];
+  sort: LibrarySort;
+  totalGenes: number;
+  totalBytes: number;
+}
+
+/** Folders offered in the "Folders…" and "Move to…" dialogs. */
+export interface FolderPicker {
+  folders: { id: string; label: string; depth: number }[];
+  selected: string[];
+  topLevel: boolean;
+}
+
+/** What the page tells the Go side about a gene when it opens. */
+export interface SavedGeneInfo {
+  geneId: string;
+  symbol: string;
+  name: string;
+  taxonId: string;
+  species: string;
+}
+
+/** Saved genes and folders. Only the Go app has this; under Electron it is absent and the dashboard is hidden. */
+export interface LibraryApi {
+  view(folderId: string, sort: LibrarySort): Promise<IpcResult<LibraryView>>;
+  openGene(gene: SavedGeneInfo, loadedUrls: string[]): Promise<IpcResult<null>>;
+  closeGene(): Promise<void>;
+  refresh(geneId: string): Promise<IpcResult<null>>;
+  deleteGene(geneId: string): Promise<IpcResult<null>>;
+  deleteAll(): Promise<IpcResult<null>>;
+  createFolder(name: string, parentId: string): Promise<IpcResult<string>>;
+  renameFolder(id: string, name: string): Promise<IpcResult<null>>;
+  moveFolder(id: string, toId: string): Promise<IpcResult<null>>;
+  deleteFolder(id: string, withContents: boolean): Promise<IpcResult<string[]>>;
+  previewDeleteFolder(id: string): Promise<IpcResult<{ subfolders: number; genes: string[] }>>;
+  folderMoveOptions(id: string): Promise<IpcResult<FolderPicker>>;
+  geneFolderOptions(geneId: string): Promise<IpcResult<FolderPicker>>;
+  setGeneFolders(geneId: string, folderIds: string[]): Promise<IpcResult<null>>;
+  moveGene(geneId: string, fromId: string, toId: string): Promise<IpcResult<null>>;
+}
+
 /** The only surface the preload script exposes to the renderer as `window.geneExplorer`. */
 export interface GeneExplorerApi {
   fetchJson(requestId: string, spec: FetchSpec): Promise<IpcResult<FetchedPayload<unknown>>>;
@@ -150,6 +223,8 @@ export interface GeneExplorerApi {
   getAppInfo(): Promise<AppInfo>;
   /** Receive-only channel for menu/shortcut commands; returns an unsubscribe function. */
   onMenuCommand(handler: (command: MenuCommand) => void): () => void;
+  /** Saved genes and folders (Go app only). */
+  library?: LibraryApi;
 }
 
 /** IPC channel names, shared so main and preload cannot drift apart. */

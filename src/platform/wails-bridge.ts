@@ -7,9 +7,14 @@ import type {
   CacheStats,
   FetchSpec,
   FetchedPayload,
+  FolderPicker,
   GeneExplorerApi,
   IpcResult,
+  LibraryApi,
+  LibrarySort,
+  LibraryView,
   MenuCommand,
+  SavedGeneInfo,
   SaveFileSpec,
   SaveResult,
 } from '../shared/types';
@@ -25,6 +30,57 @@ interface GoBridge {
   PrintPDF(suggestedName: string): Promise<IpcResult<SaveResult>>;
   OpenExternal(url: string): Promise<IpcResult<true>>;
   AppInfo(): Promise<AppInfo>;
+  LibraryView(folderId: string, sort: LibrarySort): Promise<IpcResult<LibraryView>>;
+  LibraryOpenGene(gene: SavedGeneInfo, urls: string[]): Promise<GoDone>;
+  LibraryCloseGene(): Promise<void>;
+  LibraryRefresh(geneId: string): Promise<GoDone>;
+  LibraryDeleteGene(geneId: string): Promise<GoDone>;
+  LibraryDeleteAll(): Promise<GoDone>;
+  FolderCreate(name: string, parent: string): Promise<IpcResult<string>>;
+  FolderRename(id: string, name: string): Promise<GoDone>;
+  FolderMove(id: string, to: string): Promise<GoDone>;
+  FolderDelete(id: string, withContents: boolean): Promise<IpcResult<string[]>>;
+  FolderPreviewDelete(id: string): Promise<IpcResult<{ subfolders: number; genes: string[] }>>;
+  FolderMoveOptions(id: string): Promise<IpcResult<FolderPicker>>;
+  GeneFolderOptions(geneId: string): Promise<IpcResult<FolderPicker>>;
+  GeneSetFolders(geneId: string, ids: string[]): Promise<GoDone>;
+  GeneMove(geneId: string, from: string, to: string): Promise<GoDone>;
+}
+
+/** A Go result with nothing to return: {ok: true} or {ok: false, error}. */
+type GoDone = { ok: true } | { ok: false; error: AppError };
+
+/** Converts a Go "done" result into the IpcResult<null> the UI uses. */
+async function asDone(call: () => Promise<GoDone>): Promise<IpcResult<null>> {
+  return asResult(async () => {
+    const r = await call();
+    return r.ok ? { ok: true, value: null } : r;
+  });
+}
+
+/** The saved-genes API on top of the Go bindings. */
+function createLibraryApi(): LibraryApi {
+  return {
+    view: (folderId, sort) => asResult(() => goBridge().LibraryView(folderId, sort)),
+    openGene: (gene, urls) => asDone(() => goBridge().LibraryOpenGene(gene, urls)),
+    closeGene: () => goBridge().LibraryCloseGene(),
+    refresh: (id) => asDone(() => goBridge().LibraryRefresh(id)),
+    deleteGene: (id) => asDone(() => goBridge().LibraryDeleteGene(id)),
+    deleteAll: () => asDone(() => goBridge().LibraryDeleteAll()),
+    createFolder: (name, parent) => asResult(() => goBridge().FolderCreate(name, parent)),
+    renameFolder: (id, name) => asDone(() => goBridge().FolderRename(id, name)),
+    moveFolder: (id, to) => asDone(() => goBridge().FolderMove(id, to)),
+    deleteFolder: (id, withContents) =>
+      asResult(async () => {
+        const r = await goBridge().FolderDelete(id, withContents);
+        return r.ok ? { ok: true, value: r.value ?? [] } : r;
+      }),
+    previewDeleteFolder: (id) => asResult(() => goBridge().FolderPreviewDelete(id)),
+    folderMoveOptions: (id) => asResult(() => goBridge().FolderMoveOptions(id)),
+    geneFolderOptions: (id) => asResult(() => goBridge().GeneFolderOptions(id)),
+    setGeneFolders: (id, ids) => asDone(() => goBridge().GeneSetFolders(id, ids)),
+    moveGene: (id, from, to) => asDone(() => goBridge().GeneMove(id, from, to)),
+  };
 }
 
 /** What the Wails runtime adds to window. */
@@ -100,6 +156,7 @@ export function createWailsApi(): GeneExplorerApi {
         if (isMenuCommand(c)) handler(c);
       });
     },
+    library: createLibraryApi(),
   };
 }
 

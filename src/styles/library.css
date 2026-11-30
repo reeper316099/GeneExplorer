@@ -1,0 +1,266 @@
+/* Top bar (VariantScope style): the app name is a button home, a rounded search box, and outlined pill buttons. */
+.topbar .brand {
+  margin: 0 8px 0 0;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.topbar .brand-button {
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+.topbar .brand-button:hover:not(:disabled) {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.topbar .top-search {
+  flex: 1;
+  max-width: 420px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  color: #12263f;
+  background: #fff;
+}
+.topbar .top-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.topbar .pill {
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  font: inherit;
+  color: #fff;
+  background: transparent;
+}
+.topbar .pill:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Buttons used by the dashboard. */
+.btn.danger:hover:not(:disabled) {
+  color: var(--bad-text);
+  background: var(--bad-bg);
+  border-color: var(--bad-text);
+}
+.btn.small {
+  padding: 3px 10px;
+  font-size: 0.85rem;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ---- Saved genes dashboard ---- */
+.lib-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 4px;
+}
+.lib-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.lib-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.lib-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+.lib-field select {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+}
+.lib-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.lib-toolbar:empty {
+  display: none;
+}
+.lib-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lib-crumbs li + li::before {
+  content: '›';
+  margin-right: 4px;
+  color: var(--text-muted);
+}
+.lib-crumb {
+  padding: 2px 6px;
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.lib-crumb-current {
+  padding: 2px 6px;
+  font-weight: 600;
+}
+.lib-storage {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+}
+.lib-empty {
+  margin: 12px 0 0;
+  padding: 18px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  text-align: center;
+}
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lib-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  transition:
+    transform var(--t),
+    box-shadow var(--t);
+}
+.lib-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.lib-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.lib-card-head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.lib-species {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+.lib-card .badge {
+  margin-left: auto;
+}
+.lib-name {
+  margin: 0;
+}
+.lib-facts {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.lib-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.folder-card {
+  border-style: dashed;
+  border-width: 2px;
+  background: var(--surface);
+}
+.is-dragging {
+  opacity: 0.5;
+}
+.drop-target {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Dashboard dialogs (native <dialog>). */
+.lib-dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: 18px 20px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hover);
+}
+.lib-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+.lib-dialog h3 {
+  margin: 0 0 10px;
+}
+.lib-input {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+}
+.lib-list {
+  display: grid;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 8px 0;
+}
+.lib-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lib-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}

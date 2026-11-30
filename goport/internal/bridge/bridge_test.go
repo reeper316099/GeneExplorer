@@ -11,7 +11,9 @@ import (
 	"testing"
 
 	"github.com/reeper316099/GeneExplorer/goport/internal/cache"
+	"github.com/reeper316099/GeneExplorer/goport/internal/dashboard"
 	"github.com/reeper316099/GeneExplorer/goport/internal/netclient"
+	"github.com/reeper316099/GeneExplorer/goport/internal/store"
 )
 
 // fakeDesktop records dialog and browser calls.
@@ -51,7 +53,15 @@ func newBridge(t *testing.T, status int, body string) (*Bridge, *fakeDesktop) {
 		Cache: c, UserAgent: "GeneExplorer/test",
 	})
 	d := &fakeDesktop{}
-	return New(nc, c, d, AppInfo{Name: "GeneExplorer", Version: "0.1.0"}, ""), d
+	st, err := store.Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	dash, err := dashboard.New(st, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return New(nc, c, dash, d, AppInfo{Name: "GeneExplorer", Version: "0.1.0"}, ""), d
 }
 
 // asJSON marshals v the way Wails sends it to the UI.

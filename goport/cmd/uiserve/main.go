@@ -24,7 +24,9 @@ import (
 
 	"github.com/reeper316099/GeneExplorer/goport/internal/bridge"
 	"github.com/reeper316099/GeneExplorer/goport/internal/cache"
+	"github.com/reeper316099/GeneExplorer/goport/internal/dashboard"
 	"github.com/reeper316099/GeneExplorer/goport/internal/netclient"
+	"github.com/reeper316099/GeneExplorer/goport/internal/store"
 	"github.com/reeper316099/GeneExplorer/goport/internal/testmode"
 	"github.com/reeper316099/GeneExplorer/goport/internal/webguard"
 )
@@ -91,7 +93,15 @@ func main() {
 	nc := netclient.New(netclient.Options{Doer: doer, Cache: c, UserAgent: "GeneExplorer/harness"})
 	saveDir := filepath.Join(tmp, "saved")
 	_ = os.MkdirAll(saveDir, 0o700)
-	b := bridge.New(nc, c, &desktop{}, bridge.AppInfo{
+	st, err := store.Open(filepath.Join(tmp, "saved-genes"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	dash, err := dashboard.New(st, nil, nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	b := bridge.New(nc, c, dash, &desktop{}, bridge.AppInfo{
 		Name: "GeneExplorer", Version: "harness", Runtime: "uiserve (test harness)", Platform: "test", UserAgent: "GeneExplorer/harness",
 	}, saveDir)
 

@@ -235,6 +235,16 @@ func CheckExternalURL(raw string) (*url.URL, error) {
 	return u, nil
 }
 
+// Normalize returns the form of a URL that results and saved data are filed under, or an error if
+// the URL would be refused.
+func (c *Client) Normalize(raw string) (string, error) {
+	u, err := ValidateURL(raw, c.o.Hosts)
+	if err != nil {
+		return "", err
+	}
+	return u.String(), nil
+}
+
 // sanitizeHeaders keeps only allowlisted headers, lower-cased.
 func sanitizeHeaders(h map[string]string) map[string]string {
 	out := map[string]string{}

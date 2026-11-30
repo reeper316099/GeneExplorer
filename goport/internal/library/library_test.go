@@ -139,3 +139,22 @@ func FuzzSanitize(f *testing.F) {
 		}
 	})
 }
+
+func TestOldestSortAndName(t *testing.T) {
+	t0 := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	lib := Library{
+		"1": {GeneID: "1", Symbol: "B", Species: "x", FetchedAt: t0.Add(time.Hour), LastOpenedAt: t0},
+		"2": {GeneID: "2", Symbol: "A", Species: "x", FetchedAt: t0, LastOpenedAt: t0.Add(time.Hour)},
+	}
+	if got := Sorted(lib, SortOldest); got[0].GeneID != "2" {
+		t.Fatalf("oldest first: %v", got)
+	}
+	if !ValidSort(SortSize) || ValidSort("bogus") {
+		t.Fatal("ValidSort")
+	}
+	raw := []byte(`{"7157":{"geneId":"7157","symbol":"TP53","name":"bad\u0007name","species":"Homo sapiens","fetchedAt":"2026-01-01T00:00:00Z","lastOpenedAt":"2026-01-01T00:00:00Z"}}`)
+	got := Sanitize(raw)
+	if e, ok := got["7157"]; !ok || e.Name != "" {
+		t.Fatalf("bad name should be dropped, gene kept: %+v", got)
+	}
+}

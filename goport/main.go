@@ -17,7 +17,9 @@ import (
 
 	"github.com/reeper316099/GeneExplorer/goport/internal/bridge"
 	"github.com/reeper316099/GeneExplorer/goport/internal/cache"
+	"github.com/reeper316099/GeneExplorer/goport/internal/dashboard"
 	"github.com/reeper316099/GeneExplorer/goport/internal/netclient"
+	"github.com/reeper316099/GeneExplorer/goport/internal/store"
 	"github.com/reeper316099/GeneExplorer/goport/internal/testmode"
 	"github.com/reeper316099/GeneExplorer/goport/internal/webguard"
 	"github.com/reeper316099/GeneExplorer/goport/internal/winstate"
@@ -43,7 +45,7 @@ func main() {
 	}
 }
 
-// appDataDir is the per-user folder for the cache and window state. Separate from the Electron
+// appDataDir is the per-user folder for the cache, saved genes and window state. Separate from the Electron
 // app's folder so the two versions never touch each other's files.
 func appDataDir(ts testmode.Settings) (string, error) {
 	if ts.Enabled && ts.DataDir != "" {
@@ -85,7 +87,15 @@ func run() error {
 		Runtime:  fmt.Sprintf("Wails %s · %s", wailsVersion, goruntime.Version()),
 		Platform: goruntime.GOOS, UserAgent: userAgent,
 	}
-	b := bridge.New(nc, c, sh, info, ts.SaveDir)
+	st, err := store.Open(filepath.Join(dataDir, "saved"))
+	if err != nil {
+		return err
+	}
+	dash, err := dashboard.New(st, nil, nil)
+	if err != nil {
+		return err
+	}
+	b := bridge.New(nc, c, dash, sh, info, ts.SaveDir)
 
 	dist, err := fs.Sub(assets, "frontend/dist")
 	if err != nil {

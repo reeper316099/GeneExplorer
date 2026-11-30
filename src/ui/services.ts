@@ -21,6 +21,8 @@ export function observeNet(o: NetObserver): void {
 export class Session {
   readonly api: GeneApi;
   private readonly active = new Set<string>();
+  /** URLs this session has loaded successfully (the Go app saves them with the gene). */
+  readonly loadedUrls: string[] = [];
   private cancelled = false;
 
   /** Creates a session whose requests are tracked so they can be cancelled together. */
@@ -37,12 +39,18 @@ export class Session {
     const transport: Transport = {
       fetchJson: async (id, spec) => {
         const r = await track(id, () => bridge.fetchJson(id, spec));
-        if (r.ok) observer?.onFetched(r.value.meta);
+        if (r.ok) {
+          this.loadedUrls.push(r.value.meta.url);
+          observer?.onFetched(r.value.meta);
+        }
         return r;
       },
       fetchText: async (id, spec) => {
         const r = await track(id, () => bridge.fetchText(id, spec));
-        if (r.ok) observer?.onFetched(r.value.meta);
+        if (r.ok) {
+          this.loadedUrls.push(r.value.meta.url);
+          observer?.onFetched(r.value.meta);
+        }
         return r;
       },
     };

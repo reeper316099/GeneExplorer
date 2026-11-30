@@ -5,9 +5,11 @@
 package dashboard
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"sync"
 	"time"
 
@@ -22,38 +24,43 @@ var ErrNotSaved = errors.New("That gene is not saved.")
 
 // Crumb is one step of the breadcrumb trail; the first is always the top level.
 type Crumb struct {
-	ID   folders.ID
-	Name string
+	ID   folders.ID `json:"id"`
+	Name string     `json:"name"`
 }
 
 // FolderCard is one subfolder shown in the current folder.
 type FolderCard struct {
-	ID         folders.ID
-	Name       string
-	Genes      int // genes placed directly in it
-	Subfolders int // folders directly in it
+	ID         folders.ID `json:"id"`
+	Name       string     `json:"name"`
+	Genes      int        `json:"genes"`      // genes placed directly in it
+	Subfolders int        `json:"subfolders"` // folders directly in it
+	AllGenes   int        `json:"allGenes"`   // different genes in it or any folder inside it
+	Bytes      int64      `json:"bytes"`      // saved data of those genes (each gene counted once)
 }
 
 // GeneCard is one saved gene shown in the current folder.
 type GeneCard struct {
-	GeneID       genekey.GeneID
-	Symbol       string
-	Species      string
-	Bytes        int64 // saved data size (0 with Files 0 means nothing is saved on disk)
-	Files        int
-	FetchedAt    time.Time
-	LastOpenedAt time.Time
-	OutOfDate    bool
-	InFolders    []string // names of every folder the gene is in (a gene can be in several)
+	GeneID       genekey.GeneID `json:"geneId"`
+	Symbol       string         `json:"symbol"`
+	Name         string         `json:"name"`
+	Species      string         `json:"species"`
+	Bytes        int64          `json:"bytes"` // saved data size (0 with Files 0 means nothing is saved on disk)
+	Files        int            `json:"files"`
+	FetchedAt    time.Time      `json:"fetchedAt"`
+	LastOpenedAt time.Time      `json:"lastOpenedAt"`
+	OutOfDate    bool           `json:"outOfDate"`
+	InFolders    []string       `json:"inFolders"` // names of every folder the gene is in (a gene can be in several)
 }
 
 // View is everything the home screen needs for one folder.
 type View struct {
-	Current     folders.ID
-	Breadcrumbs []Crumb
-	Subfolders  []FolderCard
-	Genes       []GeneCard
-	Sort        library.Sort
+	Current     folders.ID   `json:"current"`
+	Breadcrumbs []Crumb      `json:"breadcrumbs"`
+	Subfolders  []FolderCard `json:"subfolders"`
+	Genes       []GeneCard   `json:"genes"`
+	Sort        library.Sort `json:"sort"`
+	TotalGenes  int          `json:"totalGenes"` // in the whole library, not just this folder
+	TotalBytes  int64        `json:"totalBytes"`
 }
 
 // Service is the dashboard's state and the operations on it. Safe for concurrent use.
@@ -64,6 +71,7 @@ type Service struct {
 	folders folders.State
 	now     func() time.Time
 	newID   func() folders.ID
+	saved   map[string]genekey.GeneID // URL of every saved response -> the gene it is saved under
 }
 
 // New loads the library and folders from the store. Placements of genes that are no longer saved are
@@ -75,7 +83,20 @@ func New(st *store.Store, now func() time.Time, newID func() folders.ID) (*Servi
 	if newID == nil {
 		newID = folders.NewID
 	}
-	s := &Service{store: st, lib: st.LoadLibrary(), folders: st.LoadFolders(), now: now, newID: newID}
+	s := &Service{store: st, lib: st.LoadLibrary(), folders: st.LoadFolders(), now: now, newID: newID, saved: map[string]genekey.GeneID{}}
+	for id, e := range s.lib {
+		tag, err := tagOf(e)
+		if err != nil {
+			continue
+		}
+		urls, err := st.URLs(tag)
+		if err != nil {
+			return nil, err
+		}
+		for _, u := range urls {
+			s.saved[u] = id
+		}
+	}
 	pruned, changed := folders.PruneGenes(s.folders, library.IDs(s.lib))
 	if changed {
 		if err := st.SaveFolders(pruned); err != nil {
@@ -98,22 +119,47 @@ func (s *Service) View(current folders.ID, by library.Sort) (View, error) {
 			return View{}, folders.ErrFolderGone
 		}
 	}
+	if !library.ValidSort(by) {
+		by = library.SortRecent
+	}
 	usage, err := s.store.Usage()
 	if err != nil {
 		return View{}, fmt.Errorf("could not read saved data sizes: %w", err)
 	}
 	now := s.now()
-	v := View{Current: current, Sort: by, Breadcrumbs: []Crumb{{ID: folders.Root, Name: "All genes"}}}
+	v := View{Current: current, Sort: by, Breadcrumbs: []Crumb{{ID: folders.Root, Name: "All genes"}},
+		Subfolders: []FolderCard{}, Genes: []GeneCard{}, TotalGenes: len(s.lib)}
+	for _, e := range s.lib {
+		if tag, err := tagOf(e); err == nil {
+			v.TotalBytes += usage[tag].Bytes
+		}
+	}
 	for _, f := range folders.PathTo(s.folders, current) {
 		v.Breadcrumbs = append(v.Breadcrumbs, Crumb{ID: f.ID, Name: f.Name})
 	}
 	all := library.IDs(s.lib)
 	for _, f := range folders.Children(s.folders, current) {
-		v.Subfolders = append(v.Subfolders, FolderCard{
+		card := FolderCard{
 			ID: f.ID, Name: f.Name,
 			Genes:      len(folders.GenesIn(s.folders, f.ID, all)),
 			Subfolders: len(folders.Children(s.folders, f.ID)),
-		})
+		}
+		inside := folders.Descendants(s.folders, f.ID)
+		inside[f.ID] = true
+		seen := map[genekey.GeneID]bool{}
+		for id := range inside {
+			for _, g := range folders.GenesIn(s.folders, id, all) {
+				if seen[g] {
+					continue
+				}
+				seen[g] = true
+				if tag, err := tagOf(s.lib[g]); err == nil {
+					card.Bytes += usage[tag].Bytes
+				}
+			}
+		}
+		card.AllGenes = len(seen)
+		v.Subfolders = append(v.Subfolders, card)
 	}
 	shown := map[genekey.GeneID]bool{}
 	for _, id := range folders.GenesIn(s.folders, current, all) {
@@ -123,8 +169,8 @@ func (s *Service) View(current folders.ID, by library.Sort) (View, error) {
 		if !shown[e.GeneID] {
 			continue
 		}
-		card := GeneCard{GeneID: e.GeneID, Symbol: e.Symbol, Species: e.Species, FetchedAt: e.FetchedAt,
-			LastOpenedAt: e.LastOpenedAt, OutOfDate: library.OutOfDate(e, now)}
+		card := GeneCard{GeneID: e.GeneID, Symbol: e.Symbol, Name: e.Name, Species: e.Species, FetchedAt: e.FetchedAt,
+			LastOpenedAt: e.LastOpenedAt, OutOfDate: library.OutOfDate(e, now), InFolders: []string{}}
 		if tag, err := tagOf(e); err == nil {
 			card.Bytes, card.Files = usage[tag].Bytes, usage[tag].Files
 		}
@@ -132,6 +178,9 @@ func (s *Service) View(current folders.ID, by library.Sort) (View, error) {
 			card.InFolders = append(card.InFolders, s.folders.Folders[fid].Name)
 		}
 		v.Genes = append(v.Genes, card)
+	}
+	if by == library.SortSize { // stable, so equal sizes keep the recently-opened order
+		slices.SortStableFunc(v.Genes, func(a, b GeneCard) int { return cmp.Compare(b.Bytes, a.Bytes) })
 	}
 	return v, nil
 }
@@ -150,6 +199,9 @@ func (s *Service) SaveGene(e library.Entry, responses map[string][]byte, fetched
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	for url := range responses {
+		s.saved[url] = e.GeneID
+	}
 	e.FetchedAt, e.LastOpenedAt = fetchedAt, s.now()
 	next := library.Record(s.lib, e)
 	if err := s.store.SaveLibrary(next); err != nil {
@@ -217,6 +269,11 @@ func (s *Service) deleteGeneLocked(id genekey.GeneID) error {
 	if tag, err := tagOf(e); err == nil {
 		if err := s.store.DeleteGene(tag); err != nil {
 			return fmt.Errorf("could not delete the saved files for %s: %w", e.Symbol, err)
+		}
+	}
+	for url, owner := range s.saved {
+		if owner == id {
+			delete(s.saved, url)
 		}
 	}
 	lib, _, _ := library.Remove(s.lib, id)

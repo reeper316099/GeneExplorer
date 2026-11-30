@@ -183,11 +183,15 @@ test('favorites and recents persist across a reload, and dark mode is remembered
   expect(await win.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe(theme);
 });
 
-test('back and forward navigation moves between screens', async () => {
+test('back and forward navigation moves between screens (Alt+Left/Right), and the brand goes home', async () => {
   await openTp53();
-  await win.getByRole('button', { name: 'Back' }).click();
+  await win.keyboard.press('Alt+ArrowLeft');
   await expect(win.getByText('Pick any gene in any organism')).toBeVisible();
-  await win.getByRole('button', { name: 'Forward' }).click();
+  await win.keyboard.press('Alt+ArrowRight');
+  await expect(win.locator('.geneheader h2')).toHaveText('TP53');
+  await win.getByRole('button', { name: 'GeneExplorer home' }).click();
+  await expect(win.getByText('Pick any gene in any organism')).toBeVisible();
+  await win.keyboard.press('Alt+ArrowLeft');
   await expect(win.locator('.geneheader h2')).toHaveText('TP53');
 });
 

@@ -80,5 +80,5 @@ As in G1, the Go version is about **2× longer**. Go spells out what zod schemas
 - **PDF export:** the Go app says it is not available yet (see PLAN.md).
 - **Zoom in/out:** no menu items; Wails v2 has no zoom roles.
 - **Alignment worker:** still the TypeScript worker. `cmd/buildui` builds it as a separate file until G3 moves the aligner to Go.
-- **Node at build time:** still needed only for `zod` in the UI bundle; see PLAN.md, "Where Node is still needed".
-- **CI:** the new `go-app-build` macOS job and the updated `go-port` job have not run yet. They run on this push.
+- **Node at build time: none.** The first CI run failed because `cmd/buildui` still read `zod` from `node_modules`, which only existed on my Mac. zod is now vendored as one file, like 3Dmol, and the UI builds with `node_modules` removed. Any other bare import now fails the build. Node is still used for the UI's type check and lint (see PLAN.md).
+- **CI:** see the commit after `0d70a93` for the run that includes the zod fix.

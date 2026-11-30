@@ -5,7 +5,7 @@ Decisions (2026-11-29):
 - **Wails v2**, keeping the existing TypeScript/HTML UI and 3Dmol. Go replaces the Electron main process, the network layer and all science and data logic.
 - **Lives in `goport/`** next to the Electron app. Electron is removed only once the Go app matches it feature for feature.
 - **Science code moves to Go** and is checked against the same Biopython reference files as the TypeScript version.
-- **Goal: no Electron and no Node.** The app never ships Node, and building it should not need Node either. `cmd/buildui` bundles the UI with esbuild's Go library, and 3Dmol is vendored in `goport/uivendor/`.
+- **Goal: no Electron and no Node.** The app never ships Node, and building it should not need Node either. `cmd/buildui` bundles the UI with esbuild's Go library. 3Dmol and zod are vendored in `goport/uivendor/`, and any other bare import fails the build, so it can never quietly need `node_modules` again.
 - **A report after every phase** in `docs/go-port/G<n>-REPORT.md`, with measured speed and size against the TypeScript/Electron version.
 
 The rules from the original project still apply:
@@ -34,7 +34,7 @@ The rules from the original project still apply:
 
 | What                         | Why                                                                                                      | Goes away in                                                    |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `zod` in the UI bundle       | `src/api` checks API responses with zod; esbuild reads it from `node_modules` (no Node runs, but the files must be there) | G4: response checking moves to Go                               |
+| `zod` in the UI bundle | `src/api` checks API responses with zod. It is now vendored as one file (`goport/uivendor/zod`, made by `cmd/vendorzod`), so building needs no `node_modules`. | G4: response checking moves to Go, and the vendored copy is deleted |
 | Type checking and linting the UI | `tsc` and ESLint are Node programs                                                                     | To decide in G6 (see below)                                     |
 | Electron app and its tests   | Still the reference version                                                                              | G6 switch-over                                                  |
 

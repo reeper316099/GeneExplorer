@@ -51,6 +51,10 @@ func build(root, out, vendor string) error {
 	if err != nil {
 		return err
 	}
+	zod, err := filepath.Abs(filepath.Join(vendor, "zod", "zod.mjs"))
+	if err != nil {
+		return err
+	}
 	if err := os.RemoveAll(out); err != nil {
 		return err
 	}
@@ -75,7 +79,7 @@ func build(root, out, vendor string) error {
 	app.Splitting = true // 3Dmol is loaded on demand into its own chunk
 	app.EntryNames = "[name]"
 	app.ChunkNames = "chunk-[hash]"
-	app.Plugins = []api.Plugin{vendorPlugin(threeDmol), workerPlugin()}
+	app.Plugins = []api.Plugin{vendorPlugin(map[string]string{"3dmol": threeDmol, "zod": zod}), workerPlugin()}
 	if err := run(app); err != nil {
 		return err
 	}
@@ -99,11 +103,18 @@ func run(o api.BuildOptions) error {
 	return errors.New(strings.Join(msgs, "\n"))
 }
 
-// vendorPlugin resolves the bare import "3dmol" to the vendored ES module.
-func vendorPlugin(file string) api.Plugin {
+// vendorPlugin resolves bare imports ("3dmol", "zod") to the vendored files, and fails the build
+// for any other bare import, so the UI build can never quietly start reading node_modules.
+func vendorPlugin(files map[string]string) api.Plugin {
 	return api.Plugin{Name: "vendor", Setup: func(b api.PluginBuild) {
-		b.OnResolve(api.OnResolveOptions{Filter: `^3dmol$`}, func(api.OnResolveArgs) (api.OnResolveResult, error) {
-			return api.OnResolveResult{Path: file}, nil
+		b.OnResolve(api.OnResolveOptions{Filter: `^[^./]`}, func(a api.OnResolveArgs) (api.OnResolveResult, error) {
+			if f, ok := files[a.Path]; ok {
+				return api.OnResolveResult{Path: f}, nil
+			}
+			if strings.HasPrefix(a.Importer, filepath.Dir(files["zod"])) || strings.HasPrefix(a.Importer, filepath.Dir(files["3dmol"])) {
+				return api.OnResolveResult{}, nil // inside a vendored file: let esbuild handle it
+			}
+			return api.OnResolveResult{}, fmt.Errorf("bare import %q is not vendored in goport/uivendor", a.Path)
 		})
 	}}
 }

@@ -1,5 +1,5 @@
-// Printable gene report (PDF). The report is built as a normal page section (.report-sheet) that print CSS shows alone;
-// the main process then calls printToPDF. It contains everything the user saw, with provenance, citations and the disclaimer.
+// Printable gene report. It is built as a page section (.report-sheet) shown as a preview; the system print dialog prints
+// it alone (and saves it as PDF). It contains everything the user saw, with provenance, citations and the disclaimer.
 import { compareFields, STATUS_LABEL } from '../../core/compare-table';
 import type { CompareSubject } from '../../core/compare-table';
 import { chooseTranscript } from '../../core/gene-view';

@@ -1,0 +1,26 @@
+[
+ {
+  "value": {
+   "entryId": "AF-P01308-F1",
+   "uniprotAccession": "P01308",
+   "modelVersion": 6,
+   "createdDate": "2025-08-01T00:00:00Z",
+   "meanPlddt": 52.91,
+   "fractions": {
+    "veryLow": 0.509,
+    "low": 0.364,
+    "confident": 0.127,
+    "veryHigh": 0
+   },
+   "sequence": "MALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKTRREAEDLQVGQVELGGGPGAGSLQPLALEGSLQKRGIVEQCCTSICSLYQLENYCN",
+   "pdbUrl": "https://alphafold.ebi.ac.uk/files/AF-P01308-F1-model_v6.pdb",
+   "cifUrl": "https://alphafold.ebi.ac.uk/files/AF-P01308-F1-model_v6.cif",
+   "paeImageUrl": "https://alphafold.ebi.ac.uk/files/AF-P01308-F1-predicted_aligned_error_v6.png",
+   "tool": "AlphaFold Monomer v2.0 pipeline"
+  },
+  "source": "AlphaFold",
+  "recordId": "AF-P01308-F1",
+  "fetchedAt": 1700000000000,
+  "url": "https://example.test/fixture"
+ }
+]

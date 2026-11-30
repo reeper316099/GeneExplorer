@@ -1,6 +1,6 @@
 # Data sources
 
-All data is fetched live from public servers by the app's main process (the UI makes no network requests). **The data belongs to its providers and stays under their licences; the MIT licence of this repository covers the code only.** Each fact in the app carries its source, record ID and fetch time. "Accessed" means the endpoints were verified with real requests and the licence wording below was read on that date.
+All data is fetched live from public servers by the app's Go side (the UI makes no network requests). **The data belongs to its providers and stays under their licences; the MIT licence of this repository covers the code only.** Each fact in the app carries its source, record ID and fetch time. "Accessed" means the endpoints were verified with real requests and the licence wording below was read on that date.
 
 Rate limits below are the limits **this app sets for itself** (a token bucket per host), not limits the providers publish. Every request sends the generic User-Agent `GeneExplorer/<version>`.
 
@@ -41,10 +41,10 @@ Ensembl was planned but `rest.ensembl.org` never completed a TLS handshake from 
 
 ## Used only to check the app, never shown in it
 
-- **NCBI E-utilities** and the **Alliance of Genome Resources** were queried by development tools (`tools/spotcheck.ts`) as independent checks. Their data is not bundled and not displayed.
+- **NCBI E-utilities** and the **Alliance of Genome Resources** were queried by development tools (`tools/spotcheck.py`, with `go run ./cmd/devtool spotcheck` in `goport/`) as independent checks. Their data is not bundled and not displayed.
 - **BLOSUM62** matrix: generated from Biopython 1.86's copy and verified identical to the NCBI file (576 of 576 cells). It is a published substitution matrix (Henikoff and Henikoff 1992).
 
 ## Software
 
-- 3Dmol.js (BSD-3-Clause): Rego and Koes, Bioinformatics 31, 1322 (2015). Electron, zod and other dependencies keep their own open-source licences, listed in `package-lock.json`.
+- 3Dmol.js (BSD-3-Clause): Rego and Koes, Bioinformatics 31, 1322 (2015). Wails, Go modules and other dependencies keep their own open-source licences (`goport/go.mod`; the UI's development tools in `package-lock.json`).
 - Biopython (BSD-3-Clause) is used only in development to cross-check the maths; it is not shipped.

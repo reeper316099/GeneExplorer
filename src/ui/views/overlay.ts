@@ -277,5 +277,5 @@ export function overlayCard(
 
 /** The model shown for a loaded structure panel. */
 function model(data: StructureBundle): OverlayModel {
-  return { pdbUrl: data.models[data.selected]?.value.pdbUrl ?? '', pdb: data.pdb, residues: data.residues };
+  return { pdbUrl: data.models[data.selected]?.value.pdbUrl ?? '' };
 }

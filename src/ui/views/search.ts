@@ -1,7 +1,7 @@
 // Home / search views: the search form (with species autocomplete and example chips), the grouped results list,
 // and the disambiguation panel that makes the user choose explicitly.
 import type { GeneApi } from '../../api/client';
-import type { UniProtSearchHit } from '../../api/parse';
+import type { UniProtSearchHit } from '../../api/types';
 import type { GeneRecord, InactiveEntry, TaxonCandidate } from '../../shared/domain';
 import type { Sourced } from '../../shared/types';
 import { h, setChildren } from '../dom';

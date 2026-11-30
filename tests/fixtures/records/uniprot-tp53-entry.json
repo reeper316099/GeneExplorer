@@ -1,0 +1,3018 @@
+{
+ "kind": "active",
+ "record": {
+  "value": {
+   "accession": "P04637",
+   "entryName": "P53_HUMAN",
+   "reviewed": true,
+   "proteinExistence": "1: Evidence at protein level",
+   "annotationScore": 5,
+   "proteinName": "Cellular tumor antigen p53",
+   "geneNames": {
+    "primary": "TP53",
+    "synonyms": [
+     "P53"
+    ]
+   },
+   "taxon": {
+    "id": 9606,
+    "scientificName": "Homo sapiens",
+    "commonName": "Human"
+   },
+   "lineage": [
+    "Eukaryota",
+    "Metazoa",
+    "Chordata",
+    "Craniata",
+    "Vertebrata",
+    "Euteleostomi",
+    "Mammalia",
+    "Eutheria",
+    "Euarchontoglires",
+    "Primates",
+    "Haplorrhini",
+    "Catarrhini",
+    "Hominidae",
+    "Homo"
+   ],
+   "sequence": "MEEPQSDPSVEPPLSQETFSDLWKLLPENNVLSPLPSQAMDDLMLSPDDIEQWFTEDPGPDEAPRMPEAAPPVAPAPAAPTPAAPAPAPSWPLSSSVPSQKTYQGSYGFRLGFLHSGTAKSVTCTYSPALNKMFCQLAKTCPVQLWVDSTPPPGTRVRAMAIYKQSQHMTEVVRRCPHHERCSDSDGLAPPQHLIRVEGNLRVEYLDDRNTFRHSVVVPYEPPEVGSDCTTIHYNYMCNSSCMGGMNRRPILTIITLEDSSGNLLGRNSFEVRVCACPGRDRRTEEENLRKKGEPHHELPPGSTKRALPNNTSSSPQPKKKPLDGEYFTLQIRGRERFEMFRELNEALELKDAQAGKEPGGSRAHSSHLKSKKGQSTSRHKKLMFKTEGPDSD",
+   "sequenceLength": 393,
+   "sequenceVersion": 4,
+   "entryVersion": 316,
+   "lastAnnotationUpdate": "2026-11-04",
+   "functionText": "Multifunctional transcription factor that induces cell cycle arrest, DNA repair or apoptosis upon binding to its target DNA sequence (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:35618207, PubMed:36634798, PubMed:38653238, PubMed:9840937). Acts as a tumor suppressor in many tumor types; induces growth arrest or apoptosis depending on the physiological circumstances and cell type (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17189187, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:38653238, PubMed:9840937). Negatively regulates cell division by controlling expression of a set of genes required for this process (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:9840937). One of the activated genes is an inhibitor of cyclin-dependent kinases. Apoptosis induction seems to be mediated either by stimulation of BAX and FAS antigen expression, or by repression of Bcl-2 expression (PubMed:12524540, PubMed:17189187). Its pro-apoptotic activity is activated via its interaction with PPP1R13B/ASPP1 or TP53BP2/ASPP2 (PubMed:12524540). However, this activity is inhibited when the interaction with PPP1R13B/ASPP1 or TP53BP2/ASPP2 is displaced by PPP1R13L/iASPP (PubMed:12524540). In cooperation with mitochondrial PPIF is involved in activating oxidative stress-induced necrosis; the function is largely independent of transcription. Induces the transcription of long intergenic non-coding RNA p21 (lincRNA-p21) and lincRNA-Mkln1. LincRNA-p21 participates in TP53-dependent transcriptional repression leading to apoptosis and seems to have an effect on cell-cycle regulation. Implicated in Notch signaling cross-over. Prevents CDK7 kinase activity when associated to CAK complex in response to DNA damage, thus stopping cell cycle progression. Isoform 2 enhances the transactivation activity of isoform 1 from some but not all TP53-inducible promoters. Isoform 4 suppresses transactivation activity and impairs growth suppression mediated by isoform 1. Isoform 7 inhibits isoform 1-mediated apoptosis. Regulates the circadian clock by repressing CLOCK-BMAL1-mediated transcriptional activation of PER2 (PubMed:24051492)",
+   "subcellularLocations": [
+    "Cytoplasm",
+    "Nucleus",
+    "Nucleus, PML body",
+    "Endoplasmic reticulum",
+    "Mitochondrion matrix",
+    "Cytoplasm, cytoskeleton, microtubule organizing center, centrosome"
+   ],
+   "features": [
+    {
+     "type": "DNA binding",
+     "description": "",
+     "start": 102,
+     "end": 292
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with CCAR2",
+     "start": 1,
+     "end": 320
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with HRMT1L2",
+     "start": 1,
+     "end": 83
+    },
+    {
+     "type": "Region",
+     "description": "Transcription activation (acidic)",
+     "start": 1,
+     "end": 44
+    },
+    {
+     "type": "Region",
+     "description": "Disordered",
+     "start": 50,
+     "end": 96
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with WWOX",
+     "start": 66,
+     "end": 110
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with HIPK1",
+     "start": 100,
+     "end": 370
+    },
+    {
+     "type": "Region",
+     "description": "Required for interaction with ZNF385A",
+     "start": 100,
+     "end": 300
+    },
+    {
+     "type": "Region",
+     "description": "Required for interaction with FBXO42",
+     "start": 113,
+     "end": 236
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with AXIN1",
+     "start": 116,
+     "end": 292
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with the 53BP2 SH3 domain",
+     "start": 241,
+     "end": 248
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with E4F1",
+     "start": 256,
+     "end": 294
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with DNA",
+     "start": 273,
+     "end": 280
+    },
+    {
+     "type": "Region",
+     "description": "Disordered",
+     "start": 282,
+     "end": 325
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with CARM1",
+     "start": 300,
+     "end": 393
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with HIPK2",
+     "start": 319,
+     "end": 360
+    },
+    {
+     "type": "Region",
+     "description": "Oligomerization",
+     "start": 325,
+     "end": 356
+    },
+    {
+     "type": "Region",
+     "description": "Disordered",
+     "start": 351,
+     "end": 393
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with USP7",
+     "start": 359,
+     "end": 363
+    },
+    {
+     "type": "Region",
+     "description": "Basic (repression of DNA-binding)",
+     "start": 368,
+     "end": 387
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with MORN3",
+     "start": 374,
+     "end": 393
+    },
+    {
+     "type": "Motif",
+     "description": "TADI",
+     "start": 17,
+     "end": 25
+    },
+    {
+     "type": "Motif",
+     "description": "TADII",
+     "start": 48,
+     "end": 56
+    },
+    {
+     "type": "Motif",
+     "description": "Bipartite nuclear localization signal",
+     "start": 305,
+     "end": 321
+    },
+    {
+     "type": "Motif",
+     "description": "Nuclear export signal",
+     "start": 339,
+     "end": 350
+    },
+    {
+     "type": "Motif",
+     "description": "[KR]-[STA]-K motif",
+     "start": 370,
+     "end": 372
+    }
+   ],
+   "isoforms": [
+    {
+     "id": "P04637-1",
+     "name": "1",
+     "status": "displayed"
+    },
+    {
+     "id": "P04637-2",
+     "name": "2",
+     "status": "described"
+    },
+    {
+     "id": "P04637-3",
+     "name": "3",
+     "status": "described"
+    },
+    {
+     "id": "P04637-4",
+     "name": "4",
+     "status": "described"
+    },
+    {
+     "id": "P04637-5",
+     "name": "5",
+     "status": "described"
+    },
+    {
+     "id": "P04637-6",
+     "name": "6",
+     "status": "described"
+    },
+    {
+     "id": "P04637-7",
+     "name": "7",
+     "status": "described"
+    },
+    {
+     "id": "P04637-8",
+     "name": "8",
+     "status": "described"
+    },
+    {
+     "id": "P04637-9",
+     "name": "9",
+     "status": "described"
+    }
+   ],
+   "xrefs": [
+    {
+     "database": "RefSeq",
+     "id": "NP_000537.3"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001119584.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001119585.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001119586.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001119587.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001119588.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001119589.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001119590.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001263624.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001263625.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001263626.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001263627.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001263628.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001263689.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001263690.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001394191.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001394192.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001394193.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001394194.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001394195.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001394196.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001394197.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001394198.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001394199.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_001394200.1"
+    },
+    {
+     "database": "PDB",
+     "id": "1A1U"
+    },
+    {
+     "database": "PDB",
+     "id": "1AIE"
+    },
+    {
+     "database": "PDB",
+     "id": "1C26"
+    },
+    {
+     "database": "PDB",
+     "id": "1DT7"
+    },
+    {
+     "database": "PDB",
+     "id": "1GZH"
+    },
+    {
+     "database": "PDB",
+     "id": "1H26"
+    },
+    {
+     "database": "PDB",
+     "id": "1HS5"
+    },
+    {
+     "database": "PDB",
+     "id": "1JSP"
+    },
+    {
+     "database": "PDB",
+     "id": "1KZY"
+    },
+    {
+     "database": "PDB",
+     "id": "1MA3"
+    },
+    {
+     "database": "PDB",
+     "id": "1OLG"
+    },
+    {
+     "database": "PDB",
+     "id": "1OLH"
+    },
+    {
+     "database": "PDB",
+     "id": "1PES"
+    },
+    {
+     "database": "PDB",
+     "id": "1PET"
+    },
+    {
+     "database": "PDB",
+     "id": "1SAE"
+    },
+    {
+     "database": "PDB",
+     "id": "1SAF"
+    },
+    {
+     "database": "PDB",
+     "id": "1SAK"
+    },
+    {
+     "database": "PDB",
+     "id": "1SAL"
+    },
+    {
+     "database": "PDB",
+     "id": "1TSR"
+    },
+    {
+     "database": "PDB",
+     "id": "1TUP"
+    },
+    {
+     "database": "PDB",
+     "id": "1UOL"
+    },
+    {
+     "database": "PDB",
+     "id": "1XQH"
+    },
+    {
+     "database": "PDB",
+     "id": "1YC5"
+    },
+    {
+     "database": "PDB",
+     "id": "1YCQ"
+    },
+    {
+     "database": "PDB",
+     "id": "1YCR"
+    },
+    {
+     "database": "PDB",
+     "id": "1YCS"
+    },
+    {
+     "database": "PDB",
+     "id": "2AC0"
+    },
+    {
+     "database": "PDB",
+     "id": "2ADY"
+    },
+    {
+     "database": "PDB",
+     "id": "2AHI"
+    },
+    {
+     "database": "PDB",
+     "id": "2ATA"
+    },
+    {
+     "database": "PDB",
+     "id": "2B3G"
+    },
+    {
+     "database": "PDB",
+     "id": "2BIM"
+    },
+    {
+     "database": "PDB",
+     "id": "2BIN"
+    },
+    {
+     "database": "PDB",
+     "id": "2BIO"
+    },
+    {
+     "database": "PDB",
+     "id": "2BIP"
+    },
+    {
+     "database": "PDB",
+     "id": "2BIQ"
+    },
+    {
+     "database": "PDB",
+     "id": "2F1X"
+    },
+    {
+     "database": "PDB",
+     "id": "2FEJ"
+    },
+    {
+     "database": "PDB",
+     "id": "2FOJ"
+    },
+    {
+     "database": "PDB",
+     "id": "2FOO"
+    },
+    {
+     "database": "PDB",
+     "id": "2GS0"
+    },
+    {
+     "database": "PDB",
+     "id": "2H1L"
+    },
+    {
+     "database": "PDB",
+     "id": "2H2D"
+    },
+    {
+     "database": "PDB",
+     "id": "2H2F"
+    },
+    {
+     "database": "PDB",
+     "id": "2H4F"
+    },
+    {
+     "database": "PDB",
+     "id": "2H4H"
+    },
+    {
+     "database": "PDB",
+     "id": "2H4J"
+    },
+    {
+     "database": "PDB",
+     "id": "2H59"
+    },
+    {
+     "database": "PDB",
+     "id": "2J0Z"
+    },
+    {
+     "database": "PDB",
+     "id": "2J10"
+    },
+    {
+     "database": "PDB",
+     "id": "2J11"
+    },
+    {
+     "database": "PDB",
+     "id": "2J1W"
+    },
+    {
+     "database": "PDB",
+     "id": "2J1X"
+    },
+    {
+     "database": "PDB",
+     "id": "2J1Y"
+    },
+    {
+     "database": "PDB",
+     "id": "2J1Z"
+    },
+    {
+     "database": "PDB",
+     "id": "2J20"
+    },
+    {
+     "database": "PDB",
+     "id": "2J21"
+    },
+    {
+     "database": "PDB",
+     "id": "2K8F"
+    },
+    {
+     "database": "PDB",
+     "id": "2L14"
+    },
+    {
+     "database": "PDB",
+     "id": "2LY4"
+    },
+    {
+     "database": "PDB",
+     "id": "2MEJ"
+    },
+    {
+     "database": "PDB",
+     "id": "2MWO"
+    },
+    {
+     "database": "PDB",
+     "id": "2MWP"
+    },
+    {
+     "database": "PDB",
+     "id": "2MWY"
+    },
+    {
+     "database": "PDB",
+     "id": "2MZD"
+    },
+    {
+     "database": "PDB",
+     "id": "2OCJ"
+    },
+    {
+     "database": "PDB",
+     "id": "2PCX"
+    },
+    {
+     "database": "PDB",
+     "id": "2RUK"
+    },
+    {
+     "database": "PDB",
+     "id": "2V5W"
+    },
+    {
+     "database": "PDB",
+     "id": "2VUK"
+    },
+    {
+     "database": "PDB",
+     "id": "2WGX"
+    },
+    {
+     "database": "PDB",
+     "id": "2X0U"
+    },
+    {
+     "database": "PDB",
+     "id": "2X0V"
+    },
+    {
+     "database": "PDB",
+     "id": "2X0W"
+    },
+    {
+     "database": "PDB",
+     "id": "2XWR"
+    },
+    {
+     "database": "PDB",
+     "id": "2YBG"
+    },
+    {
+     "database": "PDB",
+     "id": "2YDR"
+    },
+    {
+     "database": "PDB",
+     "id": "2Z5S"
+    },
+    {
+     "database": "PDB",
+     "id": "2Z5T"
+    },
+    {
+     "database": "PDB",
+     "id": "3D05"
+    },
+    {
+     "database": "PDB",
+     "id": "3D06"
+    },
+    {
+     "database": "PDB",
+     "id": "3D07"
+    },
+    {
+     "database": "PDB",
+     "id": "3D08"
+    },
+    {
+     "database": "PDB",
+     "id": "3D09"
+    },
+    {
+     "database": "PDB",
+     "id": "3D0A"
+    },
+    {
+     "database": "PDB",
+     "id": "3DAB"
+    },
+    {
+     "database": "PDB",
+     "id": "3DAC"
+    },
+    {
+     "database": "PDB",
+     "id": "3IGK"
+    },
+    {
+     "database": "PDB",
+     "id": "3IGL"
+    },
+    {
+     "database": "PDB",
+     "id": "3KMD"
+    },
+    {
+     "database": "PDB",
+     "id": "3KZ8"
+    },
+    {
+     "database": "PDB",
+     "id": "3LW1"
+    },
+    {
+     "database": "PDB",
+     "id": "3OQ5"
+    },
+    {
+     "database": "PDB",
+     "id": "3PDH"
+    },
+    {
+     "database": "PDB",
+     "id": "3Q01"
+    },
+    {
+     "database": "PDB",
+     "id": "3Q05"
+    },
+    {
+     "database": "PDB",
+     "id": "3Q06"
+    },
+    {
+     "database": "PDB",
+     "id": "3SAK"
+    },
+    {
+     "database": "PDB",
+     "id": "3TG5"
+    },
+    {
+     "database": "PDB",
+     "id": "3TS8"
+    },
+    {
+     "database": "PDB",
+     "id": "3ZME"
+    },
+    {
+     "database": "PDB",
+     "id": "4AGL"
+    },
+    {
+     "database": "PDB",
+     "id": "4AGM"
+    },
+    {
+     "database": "PDB",
+     "id": "4AGN"
+    },
+    {
+     "database": "PDB",
+     "id": "4AGO"
+    },
+    {
+     "database": "PDB",
+     "id": "4AGP"
+    },
+    {
+     "database": "PDB",
+     "id": "4AGQ"
+    },
+    {
+     "database": "PDB",
+     "id": "4BUZ"
+    },
+    {
+     "database": "PDB",
+     "id": "4BV2"
+    },
+    {
+     "database": "PDB",
+     "id": "4FZ3"
+    },
+    {
+     "database": "PDB",
+     "id": "4HFZ"
+    },
+    {
+     "database": "PDB",
+     "id": "4HJE"
+    },
+    {
+     "database": "PDB",
+     "id": "4IBQ"
+    },
+    {
+     "database": "PDB",
+     "id": "4IBS"
+    },
+    {
+     "database": "PDB",
+     "id": "4IBT"
+    },
+    {
+     "database": "PDB",
+     "id": "4IBU"
+    },
+    {
+     "database": "PDB",
+     "id": "4IBV"
+    },
+    {
+     "database": "PDB",
+     "id": "4IBW"
+    },
+    {
+     "database": "PDB",
+     "id": "4IBY"
+    },
+    {
+     "database": "PDB",
+     "id": "4IBZ"
+    },
+    {
+     "database": "PDB",
+     "id": "4IJT"
+    },
+    {
+     "database": "PDB",
+     "id": "4KVP"
+    },
+    {
+     "database": "PDB",
+     "id": "4LO9"
+    },
+    {
+     "database": "PDB",
+     "id": "4LOE"
+    },
+    {
+     "database": "PDB",
+     "id": "4LOF"
+    },
+    {
+     "database": "PDB",
+     "id": "4MZI"
+    },
+    {
+     "database": "PDB",
+     "id": "4MZR"
+    },
+    {
+     "database": "PDB",
+     "id": "4QO1"
+    },
+    {
+     "database": "PDB",
+     "id": "4RP6"
+    },
+    {
+     "database": "PDB",
+     "id": "4RP7"
+    },
+    {
+     "database": "PDB",
+     "id": "4X34"
+    },
+    {
+     "database": "PDB",
+     "id": "4XR8"
+    },
+    {
+     "database": "PDB",
+     "id": "4ZZJ"
+    },
+    {
+     "database": "PDB",
+     "id": "5A7B"
+    },
+    {
+     "database": "PDB",
+     "id": "5AB9"
+    },
+    {
+     "database": "PDB",
+     "id": "5ABA"
+    },
+    {
+     "database": "PDB",
+     "id": "5AOI"
+    },
+    {
+     "database": "PDB",
+     "id": "5AOJ"
+    },
+    {
+     "database": "PDB",
+     "id": "5AOK"
+    },
+    {
+     "database": "PDB",
+     "id": "5AOL"
+    },
+    {
+     "database": "PDB",
+     "id": "5AOM"
+    },
+    {
+     "database": "PDB",
+     "id": "5BUA"
+    },
+    {
+     "database": "PDB",
+     "id": "5ECG"
+    },
+    {
+     "database": "PDB",
+     "id": "5G4M"
+    },
+    {
+     "database": "PDB",
+     "id": "5G4N"
+    },
+    {
+     "database": "PDB",
+     "id": "5G4O"
+    },
+    {
+     "database": "PDB",
+     "id": "5HOU"
+    },
+    {
+     "database": "PDB",
+     "id": "5HP0"
+    },
+    {
+     "database": "PDB",
+     "id": "5HPD"
+    },
+    {
+     "database": "PDB",
+     "id": "5LAP"
+    },
+    {
+     "database": "PDB",
+     "id": "5LGY"
+    },
+    {
+     "database": "PDB",
+     "id": "5MCT"
+    },
+    {
+     "database": "PDB",
+     "id": "5MCU"
+    },
+    {
+     "database": "PDB",
+     "id": "5MCV"
+    },
+    {
+     "database": "PDB",
+     "id": "5MCW"
+    },
+    {
+     "database": "PDB",
+     "id": "5MF7"
+    },
+    {
+     "database": "PDB",
+     "id": "5MG7"
+    },
+    {
+     "database": "PDB",
+     "id": "5MHC"
+    },
+    {
+     "database": "PDB",
+     "id": "5MOC"
+    },
+    {
+     "database": "PDB",
+     "id": "5O1A"
+    },
+    {
+     "database": "PDB",
+     "id": "5O1B"
+    },
+    {
+     "database": "PDB",
+     "id": "5O1C"
+    },
+    {
+     "database": "PDB",
+     "id": "5O1D"
+    },
+    {
+     "database": "PDB",
+     "id": "5O1E"
+    },
+    {
+     "database": "PDB",
+     "id": "5O1F"
+    },
+    {
+     "database": "PDB",
+     "id": "5O1G"
+    },
+    {
+     "database": "PDB",
+     "id": "5O1H"
+    },
+    {
+     "database": "PDB",
+     "id": "5O1I"
+    },
+    {
+     "database": "PDB",
+     "id": "5OL0"
+    },
+    {
+     "database": "PDB",
+     "id": "5UN8"
+    },
+    {
+     "database": "PDB",
+     "id": "5XZC"
+    },
+    {
+     "database": "PDB",
+     "id": "6FF9"
+    },
+    {
+     "database": "PDB",
+     "id": "6FJ5"
+    },
+    {
+     "database": "PDB",
+     "id": "6GGA"
+    },
+    {
+     "database": "PDB",
+     "id": "6GGB"
+    },
+    {
+     "database": "PDB",
+     "id": "6GGC"
+    },
+    {
+     "database": "PDB",
+     "id": "6GGD"
+    },
+    {
+     "database": "PDB",
+     "id": "6GGE"
+    },
+    {
+     "database": "PDB",
+     "id": "6GGF"
+    },
+    {
+     "database": "PDB",
+     "id": "6LHD"
+    },
+    {
+     "database": "PDB",
+     "id": "6R5L"
+    },
+    {
+     "database": "PDB",
+     "id": "6RJZ"
+    },
+    {
+     "database": "PDB",
+     "id": "6RK8"
+    },
+    {
+     "database": "PDB",
+     "id": "6RKI"
+    },
+    {
+     "database": "PDB",
+     "id": "6RKK"
+    },
+    {
+     "database": "PDB",
+     "id": "6RKM"
+    },
+    {
+     "database": "PDB",
+     "id": "6RL3"
+    },
+    {
+     "database": "PDB",
+     "id": "6RL4"
+    },
+    {
+     "database": "PDB",
+     "id": "6RL6"
+    },
+    {
+     "database": "PDB",
+     "id": "6RM5"
+    },
+    {
+     "database": "PDB",
+     "id": "6RM7"
+    },
+    {
+     "database": "PDB",
+     "id": "6RWH"
+    },
+    {
+     "database": "PDB",
+     "id": "6RWI"
+    },
+    {
+     "database": "PDB",
+     "id": "6RWS"
+    },
+    {
+     "database": "PDB",
+     "id": "6RWU"
+    },
+    {
+     "database": "PDB",
+     "id": "6RX2"
+    },
+    {
+     "database": "PDB",
+     "id": "6RZ3"
+    },
+    {
+     "database": "PDB",
+     "id": "6S39"
+    },
+    {
+     "database": "PDB",
+     "id": "6S3C"
+    },
+    {
+     "database": "PDB",
+     "id": "6S40"
+    },
+    {
+     "database": "PDB",
+     "id": "6S9Q"
+    },
+    {
+     "database": "PDB",
+     "id": "6SHZ"
+    },
+    {
+     "database": "PDB",
+     "id": "6SI0"
+    },
+    {
+     "database": "PDB",
+     "id": "6SI1"
+    },
+    {
+     "database": "PDB",
+     "id": "6SI2"
+    },
+    {
+     "database": "PDB",
+     "id": "6SI3"
+    },
+    {
+     "database": "PDB",
+     "id": "6SI4"
+    },
+    {
+     "database": "PDB",
+     "id": "6SIN"
+    },
+    {
+     "database": "PDB",
+     "id": "6SIO"
+    },
+    {
+     "database": "PDB",
+     "id": "6SIP"
+    },
+    {
+     "database": "PDB",
+     "id": "6SIQ"
+    },
+    {
+     "database": "PDB",
+     "id": "6SL6"
+    },
+    {
+     "database": "PDB",
+     "id": "6SLV"
+    },
+    {
+     "database": "PDB",
+     "id": "6T58"
+    },
+    {
+     "database": "PDB",
+     "id": "6V4F"
+    },
+    {
+     "database": "PDB",
+     "id": "6V4H"
+    },
+    {
+     "database": "PDB",
+     "id": "6VQO"
+    },
+    {
+     "database": "PDB",
+     "id": "6VR1"
+    },
+    {
+     "database": "PDB",
+     "id": "6VR5"
+    },
+    {
+     "database": "PDB",
+     "id": "6VRM"
+    },
+    {
+     "database": "PDB",
+     "id": "6VRN"
+    },
+    {
+     "database": "PDB",
+     "id": "6W51"
+    },
+    {
+     "database": "PDB",
+     "id": "6XRE"
+    },
+    {
+     "database": "PDB",
+     "id": "6ZNC"
+    },
+    {
+     "database": "PDB",
+     "id": "7B46"
+    },
+    {
+     "database": "PDB",
+     "id": "7B47"
+    },
+    {
+     "database": "PDB",
+     "id": "7B48"
+    },
+    {
+     "database": "PDB",
+     "id": "7B49"
+    },
+    {
+     "database": "PDB",
+     "id": "7B4A"
+    },
+    {
+     "database": "PDB",
+     "id": "7B4B"
+    },
+    {
+     "database": "PDB",
+     "id": "7B4C"
+    },
+    {
+     "database": "PDB",
+     "id": "7B4D"
+    },
+    {
+     "database": "PDB",
+     "id": "7B4E"
+    },
+    {
+     "database": "PDB",
+     "id": "7B4F"
+    },
+    {
+     "database": "PDB",
+     "id": "7B4G"
+    },
+    {
+     "database": "PDB",
+     "id": "7B4H"
+    },
+    {
+     "database": "PDB",
+     "id": "7B4N"
+    },
+    {
+     "database": "PDB",
+     "id": "7BWN"
+    },
+    {
+     "database": "PDB",
+     "id": "7DHY"
+    },
+    {
+     "database": "PDB",
+     "id": "7DHZ"
+    },
+    {
+     "database": "PDB",
+     "id": "7DVD"
+    },
+    {
+     "database": "PDB",
+     "id": "7EAX"
+    },
+    {
+     "database": "PDB",
+     "id": "7EDS"
+    },
+    {
+     "database": "PDB",
+     "id": "7EEU"
+    },
+    {
+     "database": "PDB",
+     "id": "7EL4"
+    },
+    {
+     "database": "PDB",
+     "id": "7NMI"
+    },
+    {
+     "database": "PDB",
+     "id": "7RM4"
+    },
+    {
+     "database": "PDB",
+     "id": "7V97"
+    },
+    {
+     "database": "PDB",
+     "id": "7XZX"
+    },
+    {
+     "database": "PDB",
+     "id": "7XZZ"
+    },
+    {
+     "database": "PDB",
+     "id": "7YGI"
+    },
+    {
+     "database": "PDB",
+     "id": "8A31"
+    },
+    {
+     "database": "PDB",
+     "id": "8A32"
+    },
+    {
+     "database": "PDB",
+     "id": "8A92"
+    },
+    {
+     "database": "PDB",
+     "id": "8CG7"
+    },
+    {
+     "database": "PDB",
+     "id": "8DC4"
+    },
+    {
+     "database": "PDB",
+     "id": "8DC6"
+    },
+    {
+     "database": "PDB",
+     "id": "8DC7"
+    },
+    {
+     "database": "PDB",
+     "id": "8DC8"
+    },
+    {
+     "database": "PDB",
+     "id": "8E7A"
+    },
+    {
+     "database": "PDB",
+     "id": "8E7B"
+    },
+    {
+     "database": "PDB",
+     "id": "8GCR"
+    },
+    {
+     "database": "PDB",
+     "id": "8HLL"
+    },
+    {
+     "database": "PDB",
+     "id": "8HLM"
+    },
+    {
+     "database": "PDB",
+     "id": "8HLN"
+    },
+    {
+     "database": "PDB",
+     "id": "8J8N"
+    },
+    {
+     "database": "PDB",
+     "id": "8OXM"
+    },
+    {
+     "database": "PDB",
+     "id": "8OXO"
+    },
+    {
+     "database": "PDB",
+     "id": "8QWK"
+    },
+    {
+     "database": "PDB",
+     "id": "8QWL"
+    },
+    {
+     "database": "PDB",
+     "id": "8QWM"
+    },
+    {
+     "database": "PDB",
+     "id": "8QWN"
+    },
+    {
+     "database": "PDB",
+     "id": "8QWO"
+    },
+    {
+     "database": "PDB",
+     "id": "8QWP"
+    },
+    {
+     "database": "PDB",
+     "id": "8R1F"
+    },
+    {
+     "database": "PDB",
+     "id": "8R1G"
+    },
+    {
+     "database": "PDB",
+     "id": "8RBA"
+    },
+    {
+     "database": "PDB",
+     "id": "8RBB"
+    },
+    {
+     "database": "PDB",
+     "id": "8RBC"
+    },
+    {
+     "database": "PDB",
+     "id": "8RCI"
+    },
+    {
+     "database": "PDB",
+     "id": "8UQR"
+    },
+    {
+     "database": "PDB",
+     "id": "8WD2"
+    },
+    {
+     "database": "PDB",
+     "id": "8XCB"
+    },
+    {
+     "database": "PDB",
+     "id": "8XCE"
+    },
+    {
+     "database": "PDB",
+     "id": "8XP5"
+    },
+    {
+     "database": "PDB",
+     "id": "9BR3"
+    },
+    {
+     "database": "PDB",
+     "id": "9BR4"
+    },
+    {
+     "database": "PDB",
+     "id": "9C5S"
+    },
+    {
+     "database": "PDB",
+     "id": "9CHT"
+    },
+    {
+     "database": "PDB",
+     "id": "9EIQ"
+    },
+    {
+     "database": "PDB",
+     "id": "9EJD"
+    },
+    {
+     "database": "PDB",
+     "id": "9EK4"
+    },
+    {
+     "database": "PDB",
+     "id": "9FZB"
+    },
+    {
+     "database": "PDB",
+     "id": "9G5H"
+    },
+    {
+     "database": "PDB",
+     "id": "9G6T"
+    },
+    {
+     "database": "PDB",
+     "id": "9G6U"
+    },
+    {
+     "database": "PDB",
+     "id": "9OBF"
+    },
+    {
+     "database": "PDB",
+     "id": "9R04"
+    },
+    {
+     "database": "PDB",
+     "id": "9R2M"
+    },
+    {
+     "database": "PDB",
+     "id": "9R2P"
+    },
+    {
+     "database": "PDB",
+     "id": "9R2Q"
+    },
+    {
+     "database": "PDB",
+     "id": "9S9L"
+    },
+    {
+     "database": "PDB",
+     "id": "9S9M"
+    },
+    {
+     "database": "PDB",
+     "id": "9S9N"
+    },
+    {
+     "database": "PDB",
+     "id": "9S9O"
+    },
+    {
+     "database": "PDB",
+     "id": "9S9P"
+    },
+    {
+     "database": "PDB",
+     "id": "9S9Q"
+    },
+    {
+     "database": "PDB",
+     "id": "9S9R"
+    },
+    {
+     "database": "PDB",
+     "id": "9SPM"
+    },
+    {
+     "database": "PDB",
+     "id": "9SPN"
+    },
+    {
+     "database": "PDB",
+     "id": "9SPO"
+    },
+    {
+     "database": "PDB",
+     "id": "9SPP"
+    },
+    {
+     "database": "PDB",
+     "id": "9SPQ"
+    },
+    {
+     "database": "PDB",
+     "id": "9SPR"
+    },
+    {
+     "database": "PDB",
+     "id": "9SPS"
+    },
+    {
+     "database": "PDB",
+     "id": "9SUK"
+    },
+    {
+     "database": "PDB",
+     "id": "9SZZ"
+    },
+    {
+     "database": "PDB",
+     "id": "9YZH"
+    },
+    {
+     "database": "AlphaFoldDB",
+     "id": "P04637"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000269305.9"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000420246.6"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000445888.6"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000455263.6"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000503591.2"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000504290.5"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000504937.5"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000508793.6"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000509690.6"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000510385.5"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000610292.4"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000610538.4"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000619485.4"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000620739.4"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000622645.4"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000714357.1"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000714359.1"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000905353.1"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000923566.1"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000923567.1"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000923568.1"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENST00000923569.1"
+    },
+    {
+     "database": "GeneID",
+     "id": "7157"
+    },
+    {
+     "database": "OrthoDB",
+     "id": "5915660at2759"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005813"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000785"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005737"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005829"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005783"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005759"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005739"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0016363"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005730"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005654"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005634"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0016605"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0032991"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005667"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0017053"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0071889"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0036310"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0003682"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000987"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005507"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001046"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0097718"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0003677"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001228"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0003700"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000981"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001227"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0019899"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0140296"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0042826"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0042802"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0097371"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0140693"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0140677"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0003730"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0002039"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1990841"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0002020"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0046982"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051721"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051087"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0030971"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000978"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0061629"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001094"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000976"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001223"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0031625"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0008270"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006914"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0048539"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0072717"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0071480"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0042149"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0071456"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0071479"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0034644"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0071466"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0090398"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0048512"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0008340"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006974"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0030330"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0043153"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006983"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0002244"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0060218"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0008104"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0097193"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0072332"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0042771"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0070059"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0031571"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0009299"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0043066"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0030308"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0008285"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045892"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0048147"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1903451"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051097"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1905856"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0032211"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000122"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006289"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0097252"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0090403"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0043065"
+    },
+    {
+     "database": "GO",
+     "id": "GO:2000774"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045893"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1900119"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0010628"
+    },
+    {
+     "database": "GO",
+     "id": "GO:2001244"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1902895"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0062100"
+    },
+    {
+     "database": "GO",
+     "id": "GO:2000379"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0090200"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045899"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0070245"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045944"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051262"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0065003"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0007265"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0042981"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051726"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1902749"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006355"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006357"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0090399"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0046677"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0010332"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0072331"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045815"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0033209"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0060333"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0016032"
+    }
+   ],
+   "ncbiGeneIds": [
+    "7157"
+   ],
+   "go": [
+    {
+     "goId": "GO:0005813",
+     "name": "centrosome",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000785",
+     "name": "chromatin",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005737",
+     "name": "cytoplasm",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005829",
+     "name": "cytosol",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005783",
+     "name": "endoplasmic reticulum",
+     "aspect": "cellular_component",
+     "evidenceCode": "EXP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005759",
+     "name": "mitochondrial matrix",
+     "aspect": "cellular_component",
+     "evidenceCode": "EXP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005739",
+     "name": "mitochondrion",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0016363",
+     "name": "nuclear matrix",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005730",
+     "name": "nucleolus",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005654",
+     "name": "nucleoplasm",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005634",
+     "name": "nucleus",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0016605",
+     "name": "PML body",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0032991",
+     "name": "protein-containing complex",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005667",
+     "name": "transcription regulator complex",
+     "aspect": "cellular_component",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0017053",
+     "name": "transcription repressor complex",
+     "aspect": "cellular_component",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0071889",
+     "name": "14-3-3 protein binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "EXP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0036310",
+     "name": "ATP-dependent DNA/DNA annealing activity",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0003682",
+     "name": "chromatin binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000987",
+     "name": "cis-regulatory region sequence-specific DNA binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005507",
+     "name": "copper ion binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001046",
+     "name": "core promoter sequence-specific DNA binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0097718",
+     "name": "disordered domain specific binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0003677",
+     "name": "DNA binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001228",
+     "name": "DNA-binding transcription activator activity, RNA polymerase II-specific",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0003700",
+     "name": "DNA-binding transcription factor activity",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000981",
+     "name": "DNA-binding transcription factor activity, RNA polymerase II-specific",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001227",
+     "name": "DNA-binding transcription repressor activity, RNA polymerase II-specific",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0019899",
+     "name": "enzyme binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0140296",
+     "name": "general transcription initiation factor binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0042826",
+     "name": "histone deacetylase binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0042802",
+     "name": "identical protein binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0097371",
+     "name": "MDM2/MDM4 family protein binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IEA",
+     "automatic": true
+    },
+    {
+     "goId": "GO:0140693",
+     "name": "molecular condensate scaffold activity",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0140677",
+     "name": "molecular function activator activity",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0003730",
+     "name": "mRNA 3'-UTR binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0002039",
+     "name": "p53 binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1990841",
+     "name": "promoter-specific chromatin binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0002020",
+     "name": "protease binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0046982",
+     "name": "protein heterodimerization activity",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051721",
+     "name": "protein phosphatase 2A binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051087",
+     "name": "protein-folding chaperone binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0030971",
+     "name": "receptor tyrosine kinase binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000978",
+     "name": "RNA polymerase II cis-regulatory region sequence-specific DNA binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0061629",
+     "name": "RNA polymerase II-specific DNA-binding transcription factor binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001094",
+     "name": "TFIID-class transcription factor complex binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000976",
+     "name": "transcription cis-regulatory region binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001223",
+     "name": "transcription coactivator binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0031625",
+     "name": "ubiquitin protein ligase binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0008270",
+     "name": "zinc ion binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "TAS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006914",
+     "name": "autophagy",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0048539",
+     "name": "bone marrow development",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0072717",
+     "name": "cellular response to actinomycin D",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0071480",
+     "name": "cellular response to gamma radiation",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0042149",
+     "name": "cellular response to glucose starvation",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0071456",
+     "name": "cellular response to hypoxia",
+     "aspect": "biological_process",
+     "evidenceCode": "IEP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0071479",
+     "name": "cellular response to ionizing radiation",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0034644",
+     "name": "cellular response to UV",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0071466",
+     "name": "cellular response to xenobiotic stimulus",
+     "aspect": "biological_process",
+     "evidenceCode": "IEP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0090398",
+     "name": "cellular senescence",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0048512",
+     "name": "circadian behavior",
+     "aspect": "biological_process",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0008340",
+     "name": "determination of adult lifespan",
+     "aspect": "biological_process",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006974",
+     "name": "DNA damage response",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0030330",
+     "name": "DNA damage response, signal transduction by p53 class mediator",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0043153",
+     "name": "entrainment of circadian clock by photoperiod",
+     "aspect": "biological_process",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006983",
+     "name": "ER overload response",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0002244",
+     "name": "hematopoietic progenitor cell differentiation",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0060218",
+     "name": "hematopoietic stem cell differentiation",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0008104",
+     "name": "intracellular protein localization",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0097193",
+     "name": "intrinsic apoptotic signaling pathway",
+     "aspect": "biological_process",
+     "evidenceCode": "TAS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0072332",
+     "name": "intrinsic apoptotic signaling pathway by p53 class mediator",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0042771",
+     "name": "intrinsic apoptotic signaling pathway in response to DNA damage by p53 class mediator",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0070059",
+     "name": "intrinsic apoptotic signaling pathway in response to endoplasmic reticulum stress",
+     "aspect": "biological_process",
+     "evidenceCode": "IEA",
+     "automatic": true
+    },
+    {
+     "goId": "GO:0031571",
+     "name": "mitotic G1 DNA damage checkpoint signaling",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0009299",
+     "name": "mRNA transcription",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0043066",
+     "name": "negative regulation of apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0030308",
+     "name": "negative regulation of cell growth",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0008285",
+     "name": "negative regulation of cell population proliferation",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045892",
+     "name": "negative regulation of DNA-templated transcription",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0048147",
+     "name": "negative regulation of fibroblast proliferation",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1903451",
+     "name": "negative regulation of G1 to G0 transition",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051097",
+     "name": "negative regulation of helicase activity",
+     "aspect": "biological_process",
+     "evidenceCode": "TAS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1905856",
+     "name": "negative regulation of pentose-phosphate shunt",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0032211",
+     "name": "negative regulation of telomere maintenance via telomerase",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000122",
+     "name": "negative regulation of transcription by RNA polymerase II",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006289",
+     "name": "nucleotide-excision repair",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0097252",
+     "name": "oligodendrocyte apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0090403",
+     "name": "oxidative stress-induced premature senescence",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0043065",
+     "name": "positive regulation of apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:2000774",
+     "name": "positive regulation of cellular senescence",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045893",
+     "name": "positive regulation of DNA-templated transcription",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1900119",
+     "name": "positive regulation of execution phase of apoptosis",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0010628",
+     "name": "positive regulation of gene expression",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:2001244",
+     "name": "positive regulation of intrinsic apoptotic signaling pathway",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1902895",
+     "name": "positive regulation of miRNA transcription",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0062100",
+     "name": "positive regulation of programmed necrotic cell death",
+     "aspect": "biological_process",
+     "evidenceCode": "IEA",
+     "automatic": true
+    },
+    {
+     "goId": "GO:2000379",
+     "name": "positive regulation of reactive oxygen species metabolic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0090200",
+     "name": "positive regulation of release of cytochrome c from mitochondria",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045899",
+     "name": "positive regulation of RNA polymerase II transcription preinitiation complex assembly",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0070245",
+     "name": "positive regulation of thymocyte apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045944",
+     "name": "positive regulation of transcription by RNA polymerase II",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051262",
+     "name": "protein tetramerization",
+     "aspect": "biological_process",
+     "evidenceCode": "IEA",
+     "automatic": true
+    },
+    {
+     "goId": "GO:0065003",
+     "name": "protein-containing complex assembly",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0007265",
+     "name": "Ras protein signal transduction",
+     "aspect": "biological_process",
+     "evidenceCode": "IEP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0042981",
+     "name": "regulation of apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051726",
+     "name": "regulation of cell cycle",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1902749",
+     "name": "regulation of cell cycle G2/M phase transition",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006355",
+     "name": "regulation of DNA-templated transcription",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006357",
+     "name": "regulation of transcription by RNA polymerase II",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0090399",
+     "name": "replicative senescence",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0046677",
+     "name": "response to antibiotic",
+     "aspect": "biological_process",
+     "evidenceCode": "IEP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0010332",
+     "name": "response to gamma radiation",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0072331",
+     "name": "signal transduction by p53 class mediator",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045815",
+     "name": "transcription initiation-coupled chromatin remodeling",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0033209",
+     "name": "tumor necrosis factor-mediated signaling pathway",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0060333",
+     "name": "type II interferon-mediated signaling pathway",
+     "aspect": "biological_process",
+     "evidenceCode": "IEA",
+     "automatic": true
+    },
+    {
+     "goId": "GO:0016032",
+     "name": "viral process",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    }
+   ]
+  },
+  "source": "UniProt",
+  "recordId": "P04637",
+  "fetchedAt": 1700000000000,
+  "url": "https://example.test/fixture"
+ }
+}

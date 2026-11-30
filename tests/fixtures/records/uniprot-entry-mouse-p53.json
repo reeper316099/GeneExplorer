@@ -1,0 +1,2312 @@
+{
+ "kind": "active",
+ "record": {
+  "value": {
+   "accession": "P02340",
+   "entryName": "P53_MOUSE",
+   "reviewed": true,
+   "proteinExistence": "1: Evidence at protein level",
+   "annotationScore": 5,
+   "proteinName": "Cellular tumor antigen p53",
+   "geneNames": {
+    "primary": "Tp53",
+    "synonyms": [
+     "P53",
+     "Trp53"
+    ]
+   },
+   "taxon": {
+    "id": 10090,
+    "scientificName": "Mus musculus",
+    "commonName": "Mouse"
+   },
+   "lineage": [
+    "Eukaryota",
+    "Metazoa",
+    "Chordata",
+    "Craniata",
+    "Vertebrata",
+    "Euteleostomi",
+    "Mammalia",
+    "Eutheria",
+    "Euarchontoglires",
+    "Glires",
+    "Rodentia",
+    "Myomorpha",
+    "Muroidea",
+    "Muridae",
+    "Murinae",
+    "Mus",
+    "Mus"
+   ],
+   "sequence": "MTAMEESQSDISLELPLSQETFSGLWKLLPPEDILPSPHCMDDLLLPQDVEEFFEGPSEALRVSGAPAAQDPVTETPGPVAPAPATPWPLSSFVPSQKTYQGNYGFHLGFLQSGTAKSVMCTYSPPLNKLFCQLAKTCPVQLWVSATPPAGSRVRAMAIYKKSQHMTEVVRRCPHHERCSDGDGLAPPQHLIRVEGNLYPEYLEDRQTFRHSVVVPYEPPEAGSEYTTIHYKYMCNSSCMGGMNRRPILTIITLEDSSGNLLGRDSFEVRVCACPGRDRRTEEENFRKKEVLCPELPPGSAKRALPTCTSASPPQKKKPLDGEYFTLKIRGRKRFEMFRELNEALELKDAHATEESGDSRAHSSYLKTKKGQSTSRHKKTMVKKVGPDSD",
+   "sequenceLength": 390,
+   "sequenceVersion": 4,
+   "entryVersion": 277,
+   "lastAnnotationUpdate": "2026-11-04",
+   "functionText": "Multifunctional transcription factor that induces cell cycle arrest, DNA repair or apoptosis upon binding to its target DNA sequence (PubMed:19556538, PubMed:20673990, PubMed:22726440). Acts as a tumor suppressor in many tumor types; induces growth arrest or apoptosis depending on the physiological circumstances and cell type. Negatively regulates cell division by controlling expression of a set of genes required for this process. One of the activated genes is an inhibitor of cyclin-dependent kinases. Apoptosis induction seems to be mediated either by stimulation of BAX and FAS antigen expression, or by repression of Bcl-2 expression. Its pro-apoptotic activity is activated via its interaction with PPP1R13B/ASPP1 or TP53BP2/ASPP2 (By similarity). However, this activity is inhibited when the interaction with PPP1R13B/ASPP1 or TP53BP2/ASPP2 is displaced by PPP1R13L/iASPP (By similarity). In cooperation with mitochondrial PPIF is involved in activating oxidative stress-induced necrosis; the function is largely independent of transcription. Prevents CDK7 kinase activity when associated to CAK complex in response to DNA damage, thus stopping cell cycle progression (By similarity). Induces the transcription of long intergenic non-coding RNA p21 (lincRNA-p21) and lincRNA-Mkln1. LincRNA-p21 participates in TP53-dependent transcriptional repression leading to apoptosis, but seems to have to effect on cell-cycle regulation. Regulates the circadian clock by repressing CLOCK-BMAL1-mediated transcriptional activation of PER2 (PubMed:24051492)",
+   "subcellularLocations": [
+    "Cytoplasm",
+    "Nucleus",
+    "Nucleus, PML body",
+    "Endoplasmic reticulum",
+    "Mitochondrion matrix",
+    "Cytoplasm, cytoskeleton, microtubule organizing center, centrosome"
+   ],
+   "features": [
+    {
+     "type": "DNA binding",
+     "description": "",
+     "start": 99,
+     "end": 289
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with CCAR2",
+     "start": 4,
+     "end": 317
+    },
+    {
+     "type": "Region",
+     "description": "Transcription activation (acidic)",
+     "start": 4,
+     "end": 45
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with WWOX",
+     "start": 63,
+     "end": 107
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with HIPK1",
+     "start": 97,
+     "end": 367
+    },
+    {
+     "type": "Region",
+     "description": "Required for interaction with ZNF385A",
+     "start": 97,
+     "end": 297
+    },
+    {
+     "type": "Region",
+     "description": "Required for interaction with FBXO42",
+     "start": 110,
+     "end": 233
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with AXIN1",
+     "start": 113,
+     "end": 289
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with E4F1",
+     "start": 256,
+     "end": 294
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with DNA",
+     "start": 270,
+     "end": 277
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with HIPK2",
+     "start": 316,
+     "end": 357
+    },
+    {
+     "type": "Region",
+     "description": "Oligomerization",
+     "start": 322,
+     "end": 353
+    },
+    {
+     "type": "Region",
+     "description": "Disordered",
+     "start": 348,
+     "end": 390
+    },
+    {
+     "type": "Region",
+     "description": "Interaction with USP7",
+     "start": 356,
+     "end": 360
+    },
+    {
+     "type": "Region",
+     "description": "Basic (repression of DNA-binding)",
+     "start": 365,
+     "end": 384
+    },
+    {
+     "type": "Motif",
+     "description": "Bipartite nuclear localization signal",
+     "start": 302,
+     "end": 318
+    },
+    {
+     "type": "Motif",
+     "description": "Nuclear export signal",
+     "start": 336,
+     "end": 347
+    },
+    {
+     "type": "Motif",
+     "description": "[KR]-[STA]-K motif",
+     "start": 367,
+     "end": 369
+    }
+   ],
+   "isoforms": [],
+   "xrefs": [
+    {
+     "database": "RefSeq",
+     "id": "NP_001120705.1"
+    },
+    {
+     "database": "RefSeq",
+     "id": "NP_035770.2"
+    },
+    {
+     "database": "RefSeq",
+     "id": "XP_006533220.1"
+    },
+    {
+     "database": "PDB",
+     "id": "1HU8"
+    },
+    {
+     "database": "PDB",
+     "id": "2GEQ"
+    },
+    {
+     "database": "PDB",
+     "id": "2IOI"
+    },
+    {
+     "database": "PDB",
+     "id": "2IOM"
+    },
+    {
+     "database": "PDB",
+     "id": "2IOO"
+    },
+    {
+     "database": "PDB",
+     "id": "2P52"
+    },
+    {
+     "database": "PDB",
+     "id": "3EXJ"
+    },
+    {
+     "database": "PDB",
+     "id": "3EXL"
+    },
+    {
+     "database": "AlphaFoldDB",
+     "id": "P02340"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENSMPUT00000009092"
+    },
+    {
+     "database": "Ensembl",
+     "id": "ENSMUST00000108658.10"
+    },
+    {
+     "database": "GeneID",
+     "id": "22059"
+    },
+    {
+     "database": "OrthoDB",
+     "id": "5915660at2759"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005813"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000785"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005737"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005829"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005783"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005759"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005739"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0016363"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005730"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005654"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005634"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0016605"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0032991"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005657"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0090575"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0035861"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005667"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0017053"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0071889"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0036310"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0003682"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000987"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0005507"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001046"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0097718"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0003677"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001228"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0003700"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000981"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001227"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0019899"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0140296"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0042826"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0035033"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0042802"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0097371"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0140693"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0140677"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0003730"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0002039"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1990841"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0002020"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0046982"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051721"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051087"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0030971"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000978"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000977"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0061629"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0043565"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001094"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000976"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001223"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001221"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0044325"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0031625"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006915"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0097190"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006914"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0002326"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0048539"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0060411"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0072717"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0071480"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0042149"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0071479"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0034614"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0033554"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0034644"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0071494"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0071466"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0090398"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0007417"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0021549"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051276"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0048512"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0007623"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0008340"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006974"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0030330"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006281"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006302"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0009792"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0048568"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0043153"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006983"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0048144"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0007369"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0010467"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0007507"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0002244"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0060218"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001701"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0008104"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0072332"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0042771"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0070059"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1990144"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0043504"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0031571"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0009299"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0035264"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0070266"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0043066"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0030308"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0008285"
+    },
+    {
+     "database": "GO",
+     "id": "GO:2000279"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0008156"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045892"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0048147"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1903451"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0010629"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1904024"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1903799"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1901525"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045930"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0007406"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1905856"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045861"
+    },
+    {
+     "database": "GO",
+     "id": "GO:2000378"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0048662"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0032211"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0000122"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0030512"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051402"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006289"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0097252"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0090403"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0043065"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0010666"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045787"
+    },
+    {
+     "database": "GO",
+     "id": "GO:2000774"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045893"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1900119"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0010628"
+    },
+    {
+     "database": "GO",
+     "id": "GO:2001244"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0002687"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1902895"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0035794"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0043525"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0062100"
+    },
+    {
+     "database": "GO",
+     "id": "GO:2000379"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0090200"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045899"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0070245"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045944"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006606"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0050821"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051262"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0065003"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0007265"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0042981"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051726"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1902749"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0042127"
+    },
+    {
+     "database": "GO",
+     "id": "GO:2000772"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0043516"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006355"
+    },
+    {
+     "database": "GO",
+     "id": "GO:2000269"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0051453"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1902253"
+    },
+    {
+     "database": "GO",
+     "id": "GO:1902108"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0007346"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0043523"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0070243"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0034103"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006357"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001836"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0090399"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0010332"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0002931"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0006979"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0009651"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0009411"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0010165"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0009410"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0009303"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0072331"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0001756"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0007283"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0033077"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0002360"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0002309"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0045815"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0007179"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0033209"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0060333"
+    },
+    {
+     "database": "GO",
+     "id": "GO:0016032"
+    }
+   ],
+   "ncbiGeneIds": [
+    "22059"
+   ],
+   "go": [
+    {
+     "goId": "GO:0005813",
+     "name": "centrosome",
+     "aspect": "cellular_component",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000785",
+     "name": "chromatin",
+     "aspect": "cellular_component",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005737",
+     "name": "cytoplasm",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005829",
+     "name": "cytosol",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005783",
+     "name": "endoplasmic reticulum",
+     "aspect": "cellular_component",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005759",
+     "name": "mitochondrial matrix",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005739",
+     "name": "mitochondrion",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0016363",
+     "name": "nuclear matrix",
+     "aspect": "cellular_component",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005730",
+     "name": "nucleolus",
+     "aspect": "cellular_component",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005654",
+     "name": "nucleoplasm",
+     "aspect": "cellular_component",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005634",
+     "name": "nucleus",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0016605",
+     "name": "PML body",
+     "aspect": "cellular_component",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0032991",
+     "name": "protein-containing complex",
+     "aspect": "cellular_component",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005657",
+     "name": "replication fork",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0090575",
+     "name": "RNA polymerase II transcription regulator complex",
+     "aspect": "cellular_component",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0035861",
+     "name": "site of double-strand break",
+     "aspect": "cellular_component",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005667",
+     "name": "transcription regulator complex",
+     "aspect": "cellular_component",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0017053",
+     "name": "transcription repressor complex",
+     "aspect": "cellular_component",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0071889",
+     "name": "14-3-3 protein binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0036310",
+     "name": "ATP-dependent DNA/DNA annealing activity",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0003682",
+     "name": "chromatin binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000987",
+     "name": "cis-regulatory region sequence-specific DNA binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0005507",
+     "name": "copper ion binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001046",
+     "name": "core promoter sequence-specific DNA binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0097718",
+     "name": "disordered domain specific binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0003677",
+     "name": "DNA binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001228",
+     "name": "DNA-binding transcription activator activity, RNA polymerase II-specific",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0003700",
+     "name": "DNA-binding transcription factor activity",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000981",
+     "name": "DNA-binding transcription factor activity, RNA polymerase II-specific",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001227",
+     "name": "DNA-binding transcription repressor activity, RNA polymerase II-specific",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0019899",
+     "name": "enzyme binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0140296",
+     "name": "general transcription initiation factor binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0042826",
+     "name": "histone deacetylase binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0035033",
+     "name": "histone deacetylase regulator activity",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0042802",
+     "name": "identical protein binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0097371",
+     "name": "MDM2/MDM4 family protein binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0140693",
+     "name": "molecular condensate scaffold activity",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0140677",
+     "name": "molecular function activator activity",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0003730",
+     "name": "mRNA 3'-UTR binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0002039",
+     "name": "p53 binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1990841",
+     "name": "promoter-specific chromatin binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0002020",
+     "name": "protease binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0046982",
+     "name": "protein heterodimerization activity",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051721",
+     "name": "protein phosphatase 2A binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051087",
+     "name": "protein-folding chaperone binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0030971",
+     "name": "receptor tyrosine kinase binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000978",
+     "name": "RNA polymerase II cis-regulatory region sequence-specific DNA binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000977",
+     "name": "RNA polymerase II transcription regulatory region sequence-specific DNA binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0061629",
+     "name": "RNA polymerase II-specific DNA-binding transcription factor binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0043565",
+     "name": "sequence-specific DNA binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001094",
+     "name": "TFIID-class transcription factor complex binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000976",
+     "name": "transcription cis-regulatory region binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001223",
+     "name": "transcription coactivator binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001221",
+     "name": "transcription coregulator binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0044325",
+     "name": "transmembrane transporter binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0031625",
+     "name": "ubiquitin protein ligase binding",
+     "aspect": "molecular_function",
+     "evidenceCode": "IPI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006915",
+     "name": "apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0097190",
+     "name": "apoptotic signaling pathway",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006914",
+     "name": "autophagy",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0002326",
+     "name": "B cell lineage commitment",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0048539",
+     "name": "bone marrow development",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0060411",
+     "name": "cardiac septum morphogenesis",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0072717",
+     "name": "cellular response to actinomycin D",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0071480",
+     "name": "cellular response to gamma radiation",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0042149",
+     "name": "cellular response to glucose starvation",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0071479",
+     "name": "cellular response to ionizing radiation",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0034614",
+     "name": "cellular response to reactive oxygen species",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0033554",
+     "name": "cellular response to stress",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0034644",
+     "name": "cellular response to UV",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0071494",
+     "name": "cellular response to UV-C",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0071466",
+     "name": "cellular response to xenobiotic stimulus",
+     "aspect": "biological_process",
+     "evidenceCode": "IEA",
+     "automatic": true
+    },
+    {
+     "goId": "GO:0090398",
+     "name": "cellular senescence",
+     "aspect": "biological_process",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0007417",
+     "name": "central nervous system development",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0021549",
+     "name": "cerebellum development",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051276",
+     "name": "chromosome organization",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0048512",
+     "name": "circadian behavior",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0007623",
+     "name": "circadian rhythm",
+     "aspect": "biological_process",
+     "evidenceCode": "IEP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0008340",
+     "name": "determination of adult lifespan",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006974",
+     "name": "DNA damage response",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0030330",
+     "name": "DNA damage response, signal transduction by p53 class mediator",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006281",
+     "name": "DNA repair",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006302",
+     "name": "double-strand break repair",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0009792",
+     "name": "embryo development ending in birth or egg hatching",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0048568",
+     "name": "embryonic organ development",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0043153",
+     "name": "entrainment of circadian clock by photoperiod",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006983",
+     "name": "ER overload response",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0048144",
+     "name": "fibroblast proliferation",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0007369",
+     "name": "gastrulation",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0010467",
+     "name": "gene expression",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0007507",
+     "name": "heart development",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0002244",
+     "name": "hematopoietic progenitor cell differentiation",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0060218",
+     "name": "hematopoietic stem cell differentiation",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001701",
+     "name": "in utero embryonic development",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0008104",
+     "name": "intracellular protein localization",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0072332",
+     "name": "intrinsic apoptotic signaling pathway by p53 class mediator",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0042771",
+     "name": "intrinsic apoptotic signaling pathway in response to DNA damage by p53 class mediator",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0070059",
+     "name": "intrinsic apoptotic signaling pathway in response to endoplasmic reticulum stress",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1990144",
+     "name": "intrinsic apoptotic signaling pathway in response to hypoxia",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0043504",
+     "name": "mitochondrial DNA repair",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0031571",
+     "name": "mitotic G1 DNA damage checkpoint signaling",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0009299",
+     "name": "mRNA transcription",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0035264",
+     "name": "multicellular organism growth",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0070266",
+     "name": "necroptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0043066",
+     "name": "negative regulation of apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0030308",
+     "name": "negative regulation of cell growth",
+     "aspect": "biological_process",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0008285",
+     "name": "negative regulation of cell population proliferation",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:2000279",
+     "name": "negative regulation of DNA biosynthetic process",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0008156",
+     "name": "negative regulation of DNA replication",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045892",
+     "name": "negative regulation of DNA-templated transcription",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0048147",
+     "name": "negative regulation of fibroblast proliferation",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1903451",
+     "name": "negative regulation of G1 to G0 transition",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0010629",
+     "name": "negative regulation of gene expression",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1904024",
+     "name": "negative regulation of glucose catabolic process to lactate via pyruvate",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1903799",
+     "name": "negative regulation of miRNA processing",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1901525",
+     "name": "negative regulation of mitophagy",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045930",
+     "name": "negative regulation of mitotic cell cycle",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0007406",
+     "name": "negative regulation of neuroblast proliferation",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1905856",
+     "name": "negative regulation of pentose-phosphate shunt",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045861",
+     "name": "negative regulation of proteolysis",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:2000378",
+     "name": "negative regulation of reactive oxygen species metabolic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0048662",
+     "name": "negative regulation of smooth muscle cell proliferation",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0032211",
+     "name": "negative regulation of telomere maintenance via telomerase",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0000122",
+     "name": "negative regulation of transcription by RNA polymerase II",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0030512",
+     "name": "negative regulation of transforming growth factor beta receptor signaling pathway",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051402",
+     "name": "neuron apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006289",
+     "name": "nucleotide-excision repair",
+     "aspect": "biological_process",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0097252",
+     "name": "oligodendrocyte apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0090403",
+     "name": "oxidative stress-induced premature senescence",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0043065",
+     "name": "positive regulation of apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0010666",
+     "name": "positive regulation of cardiac muscle cell apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045787",
+     "name": "positive regulation of cell cycle",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:2000774",
+     "name": "positive regulation of cellular senescence",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045893",
+     "name": "positive regulation of DNA-templated transcription",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1900119",
+     "name": "positive regulation of execution phase of apoptosis",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0010628",
+     "name": "positive regulation of gene expression",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:2001244",
+     "name": "positive regulation of intrinsic apoptotic signaling pathway",
+     "aspect": "biological_process",
+     "evidenceCode": "ISS",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0002687",
+     "name": "positive regulation of leukocyte migration",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1902895",
+     "name": "positive regulation of miRNA transcription",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0035794",
+     "name": "positive regulation of mitochondrial membrane permeability",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0043525",
+     "name": "positive regulation of neuron apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0062100",
+     "name": "positive regulation of programmed necrotic cell death",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:2000379",
+     "name": "positive regulation of reactive oxygen species metabolic process",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0090200",
+     "name": "positive regulation of release of cytochrome c from mitochondria",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045899",
+     "name": "positive regulation of RNA polymerase II transcription preinitiation complex assembly",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0070245",
+     "name": "positive regulation of thymocyte apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045944",
+     "name": "positive regulation of transcription by RNA polymerase II",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006606",
+     "name": "protein import into nucleus",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0050821",
+     "name": "protein stabilization",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051262",
+     "name": "protein tetramerization",
+     "aspect": "biological_process",
+     "evidenceCode": "IEA",
+     "automatic": true
+    },
+    {
+     "goId": "GO:0065003",
+     "name": "protein-containing complex assembly",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0007265",
+     "name": "Ras protein signal transduction",
+     "aspect": "biological_process",
+     "evidenceCode": "IEA",
+     "automatic": true
+    },
+    {
+     "goId": "GO:0042981",
+     "name": "regulation of apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051726",
+     "name": "regulation of cell cycle",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1902749",
+     "name": "regulation of cell cycle G2/M phase transition",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0042127",
+     "name": "regulation of cell population proliferation",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:2000772",
+     "name": "regulation of cellular senescence",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0043516",
+     "name": "regulation of DNA damage response, signal transduction by p53 class mediator",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006355",
+     "name": "regulation of DNA-templated transcription",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:2000269",
+     "name": "regulation of fibroblast apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0051453",
+     "name": "regulation of intracellular pH",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1902253",
+     "name": "regulation of intrinsic apoptotic signaling pathway by p53 class mediator",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:1902108",
+     "name": "regulation of mitochondrial membrane permeability involved in apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0007346",
+     "name": "regulation of mitotic cell cycle",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0043523",
+     "name": "regulation of neuron apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0070243",
+     "name": "regulation of thymocyte apoptotic process",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0034103",
+     "name": "regulation of tissue remodeling",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006357",
+     "name": "regulation of transcription by RNA polymerase II",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001836",
+     "name": "release of cytochrome c from mitochondria",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0090399",
+     "name": "replicative senescence",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0010332",
+     "name": "response to gamma radiation",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0002931",
+     "name": "response to ischemia",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0006979",
+     "name": "response to oxidative stress",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0009651",
+     "name": "response to salt stress",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0009411",
+     "name": "response to UV",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0010165",
+     "name": "response to X-ray",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0009410",
+     "name": "response to xenobiotic stimulus",
+     "aspect": "biological_process",
+     "evidenceCode": "IDA",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0009303",
+     "name": "rRNA transcription",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0072331",
+     "name": "signal transduction by p53 class mediator",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0001756",
+     "name": "somitogenesis",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0007283",
+     "name": "spermatogenesis",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0033077",
+     "name": "T cell differentiation in thymus",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0002360",
+     "name": "T cell lineage commitment",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0002309",
+     "name": "T cell proliferation involved in immune response",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0045815",
+     "name": "transcription initiation-coupled chromatin remodeling",
+     "aspect": "biological_process",
+     "evidenceCode": "IEA",
+     "automatic": true
+    },
+    {
+     "goId": "GO:0007179",
+     "name": "transforming growth factor beta receptor signaling pathway",
+     "aspect": "biological_process",
+     "evidenceCode": "IGI",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0033209",
+     "name": "tumor necrosis factor-mediated signaling pathway",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0060333",
+     "name": "type II interferon-mediated signaling pathway",
+     "aspect": "biological_process",
+     "evidenceCode": "IMP",
+     "automatic": false
+    },
+    {
+     "goId": "GO:0016032",
+     "name": "viral process",
+     "aspect": "biological_process",
+     "evidenceCode": "ISO",
+     "automatic": false
+    }
+   ]
+  },
+  "source": "UniProt",
+  "recordId": "P02340",
+  "fetchedAt": 1700000000000,
+  "url": "https://example.test/fixture"
+ }
+}

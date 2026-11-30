@@ -1,5 +1,5 @@
-// The renderer's gateway to data: an API client over the preload bridge, with per-session cancellation so results
-// the user no longer needs (they searched again, opened another gene) stop costing server requests.
+// The UI's gateway to data: an API client over the Go bridge, with per-session cancellation so results the user no
+// longer needs (they searched again, opened another gene) stop costing server requests.
 import { GeneApi } from '../api/client';
 import type { Transport } from '../api/client';
 import type { FetchMeta, GoDataResult } from '../shared/types';
@@ -21,7 +21,7 @@ export function observeNet(o: NetObserver): void {
 export class Session {
   readonly api: GeneApi;
   private readonly active = new Set<string>();
-  /** URLs this session has loaded successfully (the Go app saves them with the gene). */
+  /** URLs this session has loaded successfully (saved with the gene when its page opens). */
   readonly loadedUrls: string[] = [];
   private cancelled = false;
 
@@ -36,34 +36,19 @@ export class Session {
         this.active.delete(id);
       }
     };
-    /** Records successful fetches (status bar, and the URLs the Go app saves with the gene). */
+    /** Records successful fetches (status bar, and the URLs saved with the gene). */
     const fetched = (metas: readonly FetchMeta[]): void => {
       for (const m of metas) {
         this.loadedUrls.push(m.url);
         observer?.onFetched(m);
       }
     };
-    const goData = bridge.goData;
     const transport: Transport = {
-      fetchJson: async (id, spec) => {
-        const r = await track(id, () => bridge.fetchJson(id, spec));
-        if (r.ok) fetched([r.value.meta]);
+      goData: async (id, method, args): Promise<GoDataResult> => {
+        const r = await track(id, () => bridge.goData(method, [id, ...args]));
+        fetched(r.fetched);
         return r;
       },
-      fetchText: async (id, spec) => {
-        const r = await track(id, () => bridge.fetchText(id, spec));
-        if (r.ok) fetched([r.value.meta]);
-        return r;
-      },
-      ...(goData
-        ? {
-            goData: async (id, method, args): Promise<GoDataResult> => {
-              const r = await track(id, () => goData(method, [id, ...args]));
-              fetched(r.fetched);
-              return r;
-            },
-          }
-        : {}),
     };
     this.api = new GeneApi(transport, `s${++sessionCounter}`);
   }

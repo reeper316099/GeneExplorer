@@ -1,4 +1,4 @@
-// Shared types used by main, preload, renderer and workers, so every message boundary is checked on both sides.
+// Types shared by the UI and the Go bridge (whose JSON matches them field for field).
 import type { AlignResult } from '../bio/align';
 
 /** Where a fact came from. Extended in Phase 3 with the orthology sources. */
@@ -104,7 +104,7 @@ export interface CacheInfo {
 export interface AppInfo {
   name: string;
   version: string;
-  /** The desktop shell and its version, e.g. "Electron 45.3.4" or "Wails 2.17.1 · Go 1.27.4". */
+  /** The desktop shell and its version, e.g. "Wails 2.17.1 · Go 1.27.4". */
   runtime: string;
   platform: string;
   userAgent: string;
@@ -120,7 +120,7 @@ export interface SaveFileSpec {
 
 export type SaveResult = { saved: true; path: string } | { saved: false };
 
-/** Commands the main process (menu/shortcuts) sends to the renderer. */
+/** Commands the Go side (menu and shortcuts) sends to the UI. */
 export type MenuCommand =
   | 'focus-search'
   | 'tab-1'
@@ -136,7 +136,10 @@ export type MenuCommand =
   | 'nav-back'
   | 'nav-forward'
   | 'show-about'
-  | 'show-sources';
+  | 'show-sources'
+  | 'zoom-in'
+  | 'zoom-out'
+  | 'zoom-reset';
 
 /** How the saved-genes dashboard is sorted. */
 export type LibrarySort = 'recent' | 'name' | 'size' | 'oldest';
@@ -192,7 +195,7 @@ export interface SavedGeneInfo {
   species: string;
 }
 
-/** Science code that runs in Go (Go app only). Under Electron the alignment runs in a Web Worker instead. */
+/** Science code that runs in Go. */
 export interface ScienceApi {
   /** Aligns two protein sequences; resolves null if cancelled. */
   align(jobId: string, a: string, b: string): Promise<AlignResult | null>;
@@ -201,7 +204,7 @@ export interface ScienceApi {
   onAlignProgress(handler: (jobId: string, fraction: number) => void): () => void;
 }
 
-/** Saved genes and folders. Only the Go app has this; under Electron it is absent and the dashboard is hidden. */
+/** Saved genes and folders. */
 export interface LibraryApi {
   view(folderId: string, sort: LibrarySort): Promise<IpcResult<LibraryView>>;
   openGene(gene: SavedGeneInfo, loadedUrls: string[]): Promise<IpcResult<null>>;
@@ -257,37 +260,22 @@ export type GoDataMethod =
 export type GoDataResult =
   { ok: true; value: unknown; fetched: FetchMeta[] } | { ok: false; error: AppError; fetched: FetchMeta[] };
 
-/** The only surface the preload script exposes to the renderer as `window.geneExplorer`. */
+/** What the Go bridge offers the UI as `window.geneExplorer` (built by src/platform/wails-bridge.ts). */
 export interface GeneExplorerApi {
-  fetchJson(requestId: string, spec: FetchSpec): Promise<IpcResult<FetchedPayload<unknown>>>;
-  fetchText(requestId: string, spec: FetchSpec): Promise<IpcResult<FetchedPayload<string>>>;
   cancel(requestId: string): Promise<void>;
   cacheInfo(): Promise<CacheInfo>;
   clearCache(): Promise<IpcResult<CacheStats>>;
   saveFile(spec: SaveFileSpec): Promise<IpcResult<SaveResult>>;
-  printPdf(suggestedName: string): Promise<IpcResult<SaveResult>>;
+  /** Opens the system print dialog for the report the page is showing (macOS offers "Save as PDF" there). */
+  printReport(): Promise<IpcResult<null>>;
   openExternal(url: string): Promise<IpcResult<true>>;
   getAppInfo(): Promise<AppInfo>;
   /** Receive-only channel for menu/shortcut commands; returns an unsubscribe function. */
   onMenuCommand(handler: (command: MenuCommand) => void): () => void;
-  /** Saved genes and folders (Go app only). */
-  library?: LibraryApi;
-  /** Alignment in Go (Go app only). */
-  science?: ScienceApi;
-  /** Data methods in Go (Go app only); args follow the Go method's parameters. */
-  goData?: (method: GoDataMethod, args: readonly unknown[]) => Promise<GoDataResult>;
+  /** Saved genes and folders. */
+  library: LibraryApi;
+  /** Alignment in Go. */
+  science: ScienceApi;
+  /** Data methods in Go; args follow the Go method's parameters (after the request ID). */
+  goData: (method: GoDataMethod, args: readonly unknown[]) => Promise<GoDataResult>;
 }
-
-/** IPC channel names, shared so main and preload cannot drift apart. */
-export const IPC = {
-  fetchJson: 'net:fetchJson',
-  fetchText: 'net:fetchText',
-  cancel: 'net:cancel',
-  cacheInfo: 'cache:info',
-  clearCache: 'cache:clear',
-  saveFile: 'file:save',
-  printPdf: 'file:printPdf',
-  openExternal: 'shell:openExternal',
-  getAppInfo: 'app:info',
-  menuCommand: 'menu:command',
-} as const;

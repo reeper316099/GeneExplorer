@@ -19,12 +19,6 @@ import (
 	"github.com/reeper316099/GeneExplorer/goport/internal/webguard"
 )
 
-// workerURL is the worker reference in align-client.ts; the bundle serves the worker next to it.
-const (
-	workerSource = "new URL('../workers/align.worker.ts', import.meta.url)"
-	workerBuilt  = "new URL('./align.worker.js', import.meta.url)"
-)
-
 // main parses flags, builds, and prints a size summary.
 func main() {
 	root := flag.String("root", "..", "repository root (holds src/)")
@@ -44,7 +38,7 @@ func main() {
 	fmt.Printf("buildui ok: %s, %.1f KB in %s\n", *out, float64(total)/1024, time.Since(start).Round(time.Millisecond))
 }
 
-// build cleans the output folder, bundles the app and the worker, and writes index.html.
+// build cleans the output folder, bundles the app, and writes index.html.
 func build(root, out, vendor string) error {
 	src := filepath.Join(root, "src")
 	threeDmol, err := filepath.Abs(filepath.Join(vendor, "3dmol", "3Dmol.es6-min.js"))
@@ -75,21 +69,11 @@ func build(root, out, vendor string) error {
 	app.Splitting = true // 3Dmol is loaded on demand into its own chunk
 	app.EntryNames = "[name]"
 	app.ChunkNames = "chunk-[hash]"
-	srcAbs, err := filepath.Abs(src)
-	if err != nil {
-		return err
-	}
-	app.Plugins = []api.Plugin{goModulesPlugin(srcAbs), vendorPlugin(map[string]string{"3dmol": threeDmol}), workerPlugin()}
+	app.Plugins = []api.Plugin{vendorPlugin(map[string]string{"3dmol": threeDmol})}
 	if err := run(app); err != nil {
 		return err
 	}
 
-	worker := common
-	worker.EntryPoints = []string{filepath.Join(src, "workers", "align.worker.ts")}
-	worker.Outfile = filepath.Join(assets, "align.worker.js")
-	if err := run(worker); err != nil {
-		return err
-	}
 	return writeIndex(filepath.Join(src, "index.html"), filepath.Join(out, "index.html"))
 }
 
@@ -101,35 +85,6 @@ func run(o api.BuildOptions) error {
 	}
 	msgs := api.FormatMessages(r.Errors, api.FormatMessagesOptions{Kind: api.ErrorMessage})
 	return errors.New(strings.Join(msgs, "\n"))
-}
-
-// goModules are the UI modules the Go app replaces with Go-backed versions of the same functions:
-// the data layer, gene lookup, the panel loaders, and the comparison and overlay all run in Go.
-var goModules = map[string]string{
-	"api/client.ts":   "platform/go/client.ts",
-	"core/resolve.ts": "platform/go/resolve.ts",
-	"core/loaders.ts": "platform/go/loaders.ts",
-	"ui/compute.ts":   "platform/go/compute.ts",
-}
-
-// goModulesPlugin points imports of the modules in goModules at their Go-backed versions.
-func goModulesPlugin(src string) api.Plugin {
-	swap := map[string]string{}
-	for from, to := range goModules {
-		swap[filepath.Join(src, from)] = filepath.Join(src, to)
-	}
-	return api.Plugin{Name: "go-modules", Setup: func(b api.PluginBuild) {
-		b.OnResolve(api.OnResolveOptions{Filter: `^\.\.?/`}, func(a api.OnResolveArgs) (api.OnResolveResult, error) {
-			target := filepath.Join(a.ResolveDir, a.Path)
-			if filepath.Ext(target) == "" {
-				target += ".ts"
-			}
-			if to, ok := swap[target]; ok && a.Importer != to {
-				return api.OnResolveResult{Path: to}, nil
-			}
-			return api.OnResolveResult{}, nil
-		})
-	}}
 }
 
 // vendorPlugin resolves bare imports ("3dmol") to the vendored files, and fails the build
@@ -144,25 +99,6 @@ func vendorPlugin(files map[string]string) api.Plugin {
 				return api.OnResolveResult{}, nil // inside a vendored file: let esbuild handle it
 			}
 			return api.OnResolveResult{}, fmt.Errorf("bare import %q is not vendored in goport/uivendor", a.Path)
-		})
-	}}
-}
-
-// workerPlugin points the alignment worker URL at the separately built worker file. Temporary: the
-// aligner moves to Go in phase G3 and the worker goes away.
-func workerPlugin() api.Plugin {
-	return api.Plugin{Name: "worker", Setup: func(b api.PluginBuild) {
-		b.OnLoad(api.OnLoadOptions{Filter: `align-client\.ts$`}, func(a api.OnLoadArgs) (api.OnLoadResult, error) {
-			raw, err := os.ReadFile(a.Path)
-			if err != nil {
-				return api.OnLoadResult{}, err
-			}
-			text := string(raw)
-			if !strings.Contains(text, workerSource) {
-				return api.OnLoadResult{}, fmt.Errorf("%s: worker URL not found; update cmd/buildui", a.Path)
-			}
-			text = strings.Replace(text, workerSource, workerBuilt, 1)
-			return api.OnLoadResult{Contents: &text, Loader: api.LoaderTS}, nil
 		})
 	}}
 }

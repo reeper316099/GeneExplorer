@@ -75,6 +75,9 @@ func (s *shell) SaveDialog(name string, filters []bridge.FileFilter) (string, er
 // OpenURL opens a link that the bridge has already checked against the allowlist.
 func (s *shell) OpenURL(url string) { runtime.BrowserOpenURL(s.ctx, url) }
 
+// Print opens the system print dialog for the page.
+func (s *shell) Print() { runtime.WindowPrint(s.ctx) }
+
 // Progress forwards an alignment's progress to the UI.
 func (s *shell) Progress(jobID string, fraction float64) {
 	runtime.EventsEmit(s.ctx, "align:progress", jobID, fraction)
@@ -101,7 +104,7 @@ func (s *shell) clearCacheWithConfirm(*menu.CallbackData) {
 	}
 }
 
-// menu builds the app menu: the same items and shortcuts as the Electron app, except zoom.
+// menu builds the app menu and its shortcuts; every command is handled by the UI.
 func (s *shell) menu() *menu.Menu {
 	m := menu.NewMenu()
 	isMac := goruntime.GOOS == "darwin"
@@ -110,7 +113,7 @@ func (s *shell) menu() *menu.Menu {
 	}
 
 	file := m.AddSubmenu("File")
-	file.AddText("Export Report (PDF)", keys.CmdOrCtrl("p"), s.send("export-report"))
+	file.AddText("Export Report (Print / PDF)…", keys.CmdOrCtrl("p"), s.send("export-report"))
 	file.AddText("Export Table (CSV)", nil, s.send("export-csv"))
 	file.AddText("Export Sequences (FASTA)", nil, s.send("export-fasta"))
 	file.AddText("Export Image (PNG)", nil, s.send("export-png"))
@@ -131,6 +134,11 @@ func (s *shell) menu() *menu.Menu {
 	view.AddCheckbox("Work Offline (use cache only)", false, nil, func(d *menu.CallbackData) {
 		s.net.SetOffline(d.MenuItem.Checked)
 	})
+	view.AddSeparator()
+	// Wails v2 has no zoom roles, so the UI zooms itself (CSS zoom) on these commands.
+	view.AddText("Zoom In", keys.CmdOrCtrl("="), s.send("zoom-in"))
+	view.AddText("Zoom Out", keys.CmdOrCtrl("-"), s.send("zoom-out"))
+	view.AddText("Actual Size", keys.CmdOrCtrl("0"), s.send("zoom-reset"))
 	view.AddSeparator()
 	for n := 1; n <= 5; n++ {
 		view.AddText(fmt.Sprintf("Tab %d", n), keys.CmdOrCtrl(fmt.Sprint(n)), s.send(fmt.Sprintf("tab-%d", n)))

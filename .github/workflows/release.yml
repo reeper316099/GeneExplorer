@@ -1,5 +1,5 @@
-# Runs when a tag like v0.1.0 is pushed. Builds installers on Linux, Windows and macOS and attaches them to a GitHub Release.
-# Windows and macOS builds are UNSIGNED (see README). Uses only the built-in GITHUB_TOKEN.
+# Runs when a tag like v0.2.0 is pushed: builds the macOS, Windows and Linux packages of the Go app and attaches them,
+# with a SHA256SUMS file, to a GitHub Release. Builds are UNSIGNED (see README). Uses only the built-in GITHUB_TOKEN.
 name: Release
 on:
   push:
@@ -11,46 +11,53 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        include:
+          - { os: macos-latest, platform: macos }
+          - { os: windows-latest, platform: windows }
+          - { os: ubuntu-24.04, platform: linux }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: goport
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-go@v5
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run build
-      - name: Package and publish installers to the GitHub Release
-        run: npx electron-builder --publish always ${{ matrix.os == 'ubuntu-latest' && '--linux' || matrix.os == 'windows-latest' && '--win' || '--mac' }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Keep copies for the checksum file
-        uses: actions/upload-artifact@v4
+          go-version-file: goport/go.mod
+          cache: false
+      - name: Install the Wails CLI (same version as go.mod)
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
+      - name: Linux build libraries (GTK 3, WebKitGTK 4.1)
+        if: matrix.platform == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+      - name: NSIS for the Windows installer
+        if: matrix.platform == 'windows'
+        run: |
+          if ! command -v makensis >/dev/null; then choco install nsis -y; fi
+          echo "C:/Program Files (x86)/NSIS" >> "$GITHUB_PATH"
+      - name: Build and package
+        run: VERSION="${GITHUB_REF_NAME#v}" scripts/package.sh ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
         with:
-          name: installers-${{ matrix.os }}
-          path: |
-            release/*.exe
-            release/*.dmg
-            release/*.AppImage
-            release/*.deb
+          name: packages-${{ matrix.platform }}
+          path: goport/build/release/GeneExplorer-*
           if-no-files-found: error
-  checksums:
+  release:
     needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          path: installers
+          path: packages
           merge-multiple: true
-      - name: Write SHA256SUMS and attach it to the release
+      - name: Write SHA256SUMS and publish the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
-          cd installers
-          sha256sum * > SHA256SUMS
+          cd packages
+          sha256sum GeneExplorer-* > SHA256SUMS
           cat SHA256SUMS
-          gh release upload "${GITHUB_REF_NAME}" SHA256SUMS --clobber
+          gh release create "${GITHUB_REF_NAME}" --title "GeneExplorer ${GITHUB_REF_NAME}" --generate-notes GeneExplorer-* SHA256SUMS

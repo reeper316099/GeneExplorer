@@ -25,6 +25,7 @@ type fakeDesktop struct {
 	asked    string
 	mu       sync.Mutex
 	progress []float64
+	prints   int
 }
 
 // SaveDialog returns the preset answer.
@@ -35,6 +36,13 @@ func (f *fakeDesktop) SaveDialog(name string, _ []FileFilter) (string, error) {
 
 // OpenURL records the URL.
 func (f *fakeDesktop) OpenURL(u string) { f.opened = append(f.opened, u) }
+
+// Print records a print request.
+func (f *fakeDesktop) Print() {
+	f.mu.Lock()
+	f.prints++
+	f.mu.Unlock()
+}
 
 // Progress records progress reports.
 func (f *fakeDesktop) Progress(_ string, fraction float64) {
@@ -239,7 +247,14 @@ func TestCancelAndClear(t *testing.T) {
 	if !r.OK || r.Value.Entries != 0 {
 		t.Fatalf("%+v", r)
 	}
-	if p := b.PrintPDF("x.pdf"); p.OK {
-		t.Fatal("PDF export should report it is not available")
+}
+
+func TestPrintReportOpensTheDialog(t *testing.T) {
+	b, d := newBridge(t, 200, "{}")
+	if r := b.PrintReport(); !r.OK {
+		t.Fatalf("print = %+v", r)
+	}
+	if d.prints != 1 {
+		t.Fatalf("print dialog opened %d times", d.prints)
 	}
 }

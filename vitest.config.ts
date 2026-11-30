@@ -1,14 +1,14 @@
-// Vitest runs unit/property/contract tests in Node.
+// Vitest runs the UI's unit and property tests in Node (CI only; building and running the app needs no Node).
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
-    exclude: ['tests/e2e/**', 'node_modules/**'],
+    exclude: ['node_modules/**'],
     coverage: {
       provider: 'v8',
-      include: ['src/api/**', 'src/bio/**', 'src/core/**', 'electron/net.ts', 'electron/cache.ts'],
+      include: ['src/core/**', 'src/ui/**'],
       reporter: ['text', 'json-summary'],
       reportsDirectory: 'scratch/coverage',
     },

@@ -1,7 +1,6 @@
 {
-  // Tests run in Node (Vitest) and import both electron/ and src/ code.
+  // Unit tests run in Node (Vitest, CI only) against the UI code in src/.
   "extends": "./tsconfig.json",
   "compilerOptions": { "lib": ["ES2023", "DOM"], "types": ["node"] },
-  "include": ["tests/**/*.ts", "electron/**/*.ts", "src/**/*.ts"],
-  "exclude": ["src/workers/**"]
+  "include": ["tests/**/*.ts", "src/**/*.ts", "vitest.config.ts"]
 }

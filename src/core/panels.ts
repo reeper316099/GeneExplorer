@@ -1,6 +1,6 @@
 // Types and pure helpers of the gene page's slow panels, shared by GeneView, OrthologState, the loaders and the Go
 // app's replacement loaders.
-import type { OrthoDbGroupHit, OrthoDbGroupInfo } from '../api/parse';
+import type { OrthoDbGroupHit, OrthoDbGroupInfo } from '../api/types';
 import type { Residue, StructureRecord } from '../shared/domain';
 import type { OrthoDbGroupId } from '../shared/ids';
 import type { Sourced } from '../shared/types';

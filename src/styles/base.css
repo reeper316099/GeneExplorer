@@ -504,70 +504,101 @@ th {
   z-index: 50;
 }
 
-/* ---- print (PDF report) ---- */
-.report-sheet {
+/* ---- report (preview on screen, then the system print dialog; "Save as PDF" there) ---- */
+.report-sheet,
+.report-bar {
   display: none;
+}
+body.report-open {
+  overflow: auto;
+}
+body.report-open #app {
+  display: none;
+}
+body.report-open .report-bar {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-hover);
+}
+.report-bar .muted {
+  flex: 1 1 280px;
+}
+/* The report is a white page in both themes: it shows what will be printed. */
+body.report-open .report-sheet {
+  --text: #14202e;
+  --text-muted: #46566a;
+  --surface: #fff;
+  --surface-2: #eaf0f7;
+  --border: #ccd6e2;
+  --accent: #1e5aa8;
+  --highlight: #e11d74;
+  --cat-1: #0072b2;
+  display: block;
+  max-width: 900px;
+  margin: 18px auto 40px;
+  padding: 28px 34px;
+  background: #fff;
+  color: #000;
+  font-size: 11pt;
+  line-height: 1.4;
+  box-shadow: var(--shadow-hover);
+}
+.report-sheet h1 {
+  font-size: 20pt;
+  margin: 0 0 4px;
+}
+.report-sheet h2 {
+  font-size: 14pt;
+  border-bottom: 1px solid #888;
+  margin: 18px 0 6px;
+}
+.report-sheet .rep-sec {
+  break-inside: avoid-page;
+}
+.report-sheet table,
+.report-sheet svg,
+.report-sheet img {
+  break-inside: avoid;
+  max-width: 100%;
+}
+.report-sheet .muted {
+  color: #444;
+}
+.report-sheet .kv {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 2px 12px;
+}
+.report-sheet th,
+.report-sheet td {
+  border-bottom: 1px solid #ccc;
+  font-size: 10pt;
 }
 @media print {
   @page {
     margin: 14mm;
   }
-  :root,
-  :root[data-theme='dark'],
-  :root:not([data-theme='light']) {
-    --text: #14202e;
-    --text-muted: #46566a;
-    --surface: #fff;
-    --surface-2: #eaf0f7;
-    --border: #ccd6e2;
-    --accent: #1e5aa8;
-    --highlight: #e11d74;
-    --cat-1: #0072b2;
-  }
-  body.printing {
+  body.report-open {
     overflow: visible;
     height: auto;
     background: #fff;
     color: #000;
   }
-  body.printing #app {
+  body.report-open .report-bar {
     display: none;
   }
-  body.printing .report-sheet {
-    display: block;
-    font-size: 11pt;
-    line-height: 1.4;
-    color: #000;
-  }
-  .report-sheet h1 {
-    font-size: 20pt;
-    margin: 0 0 4px;
-  }
-  .report-sheet h2 {
-    font-size: 14pt;
-    border-bottom: 1px solid #888;
-    margin: 18px 0 6px;
-  }
-  .report-sheet .rep-sec {
-    break-inside: avoid-page;
-  }
-  .report-sheet table,
-  .report-sheet svg,
-  .report-sheet img {
-    break-inside: avoid;
-    max-width: 100%;
-  }
-  .report-sheet .muted {
-    color: #444;
-  }
-  .report-sheet .kv {
-    display: grid;
-    grid-template-columns: 170px 1fr;
-    gap: 2px 12px;
-  }
-  .report-sheet th,
-  .report-sheet td {
-    border-bottom: 1px solid #ccc;
-    font-size: 10pt;
+  body.report-open .report-sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
   }
 }

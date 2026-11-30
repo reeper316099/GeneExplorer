@@ -1,4 +1,4 @@
-"""Independent spot-check of the facts the app shows (scratch/spotcheck-app.json from tools/spotcheck.ts) against OTHER endpoints:
+"""Independent spot-check of the facts the app shows (scratch/spotcheck-app.json from `go run ./cmd/devtool spotcheck` in goport/) against OTHER endpoints:
 NCBI E-utilities (esummary/elink; the app uses the Datasets API), UniProt FASTA (length), and the AlphaFold PDB file's own B-factor
 column (mean pLDDT computed independently). Prints a markdown table and PASS/FAIL per field. Run: python3 tools/spotcheck.py"""
 import json, time, urllib.request, urllib.parse, sys

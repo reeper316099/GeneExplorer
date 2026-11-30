@@ -92,7 +92,7 @@ type Saved struct {
 	Path  string `json:"path,omitempty"`
 }
 
-// SaveResult is the result of SaveFile and PrintPDF.
+// SaveResult is the result of SaveFile.
 type SaveResult struct {
 	OK    bool                `json:"ok"`
 	Value *Saved              `json:"value,omitempty"`
@@ -123,6 +123,8 @@ type Desktop interface {
 	OpenURL(url string)
 	// Progress reports how far a long job (an alignment) has got, 0-1.
 	Progress(jobID string, fraction float64)
+	// Print opens the system print dialog for the page (where macOS offers "Save as PDF").
+	Print()
 }
 
 // Bridge is bound to the UI by Wails; its exported methods are window.go.bridge.Bridge.*.
@@ -252,9 +254,11 @@ func (b *Bridge) OpenExternal(url string) OpenResult {
 // AppInfo returns the name, version, shell and user agent.
 func (b *Bridge) AppInfo() AppInfo { return b.info }
 
-// PrintPDF is not available yet in the Go version (Wails has no print-to-PDF); see docs/go-port/PLAN.md.
-func (b *Bridge) PrintPDF(suggestedName string) SaveResult {
-	return SaveResult{Error: invalid("PDF export is not available in the Go version yet.")}
+// PrintReport opens the system print dialog for the report the page is showing. Wails has no silent
+// print-to-PDF, so the user saves the PDF from the dialog ("Save as PDF" on macOS).
+func (b *Bridge) PrintReport() DoneResult {
+	b.desktop.Print()
+	return DoneResult{OK: true}
 }
 
 // SafeName reduces a suggested file name to a plain base name: no folders, no control characters.

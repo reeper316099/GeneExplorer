@@ -18,11 +18,13 @@ export const TABS = ['Overview', 'Location', 'Protein & Structure', 'Species', '
 
 export interface GenePage {
   el: HTMLElement;
-  /** Switches to tab index 0-2. */
+  /** Switches to tab index 0-4. */
   selectTab(i: number): void;
   dispose(): void;
-  /** Builds the printable report and saves it as a PDF through the native dialog. */
+  /** Shows the printable report with a button that opens the print dialog (where it can be saved as PDF). */
   exportReport(): Promise<void>;
+  /** Opens the sources drawer for this gene. */
+  showSources(): void;
   /** The entry that identifies this gene in recents/favorites. */
   entry: PrefEntry;
 }
@@ -59,25 +61,50 @@ export function genePage(ctx: AppCtx, view: GeneView, initialTab = 0): GenePage 
     gone = true;
     orthoApi.cancel();
   });
-  /** Renders the report off-screen content, prints it to PDF, and restores the normal page. */
+  /** Shows the report as a page preview with a print button; the system print dialog saves it as PDF. */
   const exportReport = async (): Promise<void> => {
     ctx.toast('Preparing the report…');
     const sheet = await buildReport({ view, ortho, hub, appVersion: ctx.appVersion });
-    document.body.append(sheet);
-    document.body.classList.add('printing');
-    try {
-      const r = await window.geneExplorer.printPdf(`${symbol}-report.pdf`);
-      ctx.toast(
-        r.ok
-          ? r.value.saved
-            ? `Report saved to ${r.value.path}`
-            : 'Report cancelled.'
-          : `Could not save the report: ${r.error.message}`,
-      );
-    } finally {
-      document.body.classList.remove('printing');
+    if (gone) return;
+    const close = (): void => {
+      document.body.classList.remove('report-open');
+      document.removeEventListener('keydown', onKey);
+      bar.remove();
       sheet.remove();
-    }
+    };
+    /** Escape closes the preview. */
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') close();
+    };
+    const print = h(
+      'button',
+      {
+        class: 'btn primary',
+        type: 'button',
+        onclick: () =>
+          void window.geneExplorer.printReport().then((r) => {
+            if (!r.ok) ctx.toast(`Could not open the print dialog: ${r.error.message}`);
+          }),
+      },
+      'Print or save as PDF…',
+    );
+    const bar = h(
+      'div',
+      { class: 'report-bar', role: 'toolbar', 'aria-label': 'Report' },
+      h('strong', {}, `Report: ${symbol}`),
+      h(
+        'span',
+        { class: 'muted' },
+        'To save a PDF, choose "Save as PDF" in the print dialog. Paper orientation is under Show Details.',
+      ),
+      print,
+      h('button', { class: 'btn', type: 'button', onclick: close }, 'Close report'),
+    );
+    document.body.append(bar, sheet);
+    document.body.classList.add('report-open');
+    document.addEventListener('keydown', onKey);
+    scope.add(close);
+    print.focus();
   };
 
   const star = h(
@@ -263,6 +290,7 @@ export function genePage(ctx: AppCtx, view: GeneView, initialTab = 0): GenePage 
     el: root,
     selectTab: (i) => selectTab(i),
     exportReport,
+    showSources: () => ctx.showSources(view),
     dispose: () => {
       tabScope.dispose();
       scope.dispose();

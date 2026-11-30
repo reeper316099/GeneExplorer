@@ -1,9 +1,7 @@
 // Tests for the DOM-free logic used by the UI: prefs storage, transcript choice, FASTA, scales, packing, time text.
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
-import { parseNcbiProducts } from '../../src/api/parse';
 import { chooseTranscript, parseFasta } from '../../src/core/gene-view';
-import { parseNcbiGeneId } from '../../src/shared/ids';
 import type { TranscriptSet } from '../../src/shared/domain';
 import { ago } from '../../src/ui/dom';
 import { toFasta } from '../../src/ui/exports';
@@ -12,7 +10,7 @@ import type { PrefEntry } from '../../src/ui/prefs';
 import { structureStats } from '../../src/ui/svg/gene-structure';
 import { fmtBp, niceLength, packRows } from '../../src/ui/svg/scale';
 import { forced } from '../../src/ui/views/search';
-import { fixtureJson, meta, need } from '../helpers/fixtures';
+import { record } from '../helpers/fixtures';
 
 /** In-memory Storage stand-in. */
 function memStorage(initial?: string): Pick<Storage, 'getItem' | 'setItem'> & { data: Map<string, string> } {
@@ -84,12 +82,7 @@ describe('prefs storage', () => {
 });
 
 describe('transcript choice and stats', () => {
-  const id = need(parseNcbiGeneId('7157'));
-  const set = (): TranscriptSet => {
-    const r = parseNcbiProducts(fixtureJson('ncbi-product-tp53'), id, meta());
-    if (!r.ok) throw new Error(r.error.message);
-    return r.value;
-  };
+  const set = (): TranscriptSet => record<TranscriptSet>('ncbi-product-tp53');
   it('prefers MANE Select and says why', () => {
     const c = chooseTranscript(set());
     expect(set().value.transcripts[c.index]?.accession).toBe('NM_000546.6');

@@ -1,6 +1,6 @@
 """Independent cross-check of the app's alignment and superposition against Biopython, on FRESH data fetched now from
-UniProt and AlphaFold DB (not the stored fixtures). Prepares inputs, runs the app's code (tools/crosscheck.ts), compares.
-Run: python tools/crosscheck.py prepare; node scripts/run-tool.mjs tools/crosscheck.ts scratch/crosscheck-in.json scratch/crosscheck-out.json; python tools/crosscheck.py compare
+UniProt and AlphaFold DB (not the stored fixtures). Prepares inputs, runs the app's code (goport/cmd/devtool crosscheck), compares.
+Run: python tools/crosscheck.py prepare; (cd goport && go run ./cmd/devtool crosscheck ../scratch/crosscheck-in.json ../scratch/crosscheck-out.json); python tools/crosscheck.py compare
 (compare re-fetches and re-runs Biopython, so both halves use the same fresh data)."""
 import json, subprocess, sys, urllib.request, datetime
 import numpy as np
@@ -76,7 +76,7 @@ def main(mode):
     open("scratch/crosscheck-in.json", "w").write(json.dumps({"pairs": pairs_in, "structures": structs_in}))
     open("scratch/crosscheck-bio.json", "w").write(json.dumps({"when": when, "scores": bio_scores, "rms": bio_rms}))
     if mode == "prepare":
-        print("prepared scratch/crosscheck-in.json; now run: node scripts/run-tool.mjs tools/crosscheck.ts scratch/crosscheck-in.json scratch/crosscheck-out.json")
+        print("prepared scratch/crosscheck-in.json; now run (in goport/): go run ./cmd/devtool crosscheck ../scratch/crosscheck-in.json ../scratch/crosscheck-out.json")
         return
     out = json.load(open("scratch/crosscheck-out.json"))
     print(f"Independent cross-check, run {when}, Biopython {__import__('Bio').__version__}")

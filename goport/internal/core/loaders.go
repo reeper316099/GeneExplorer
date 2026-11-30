@@ -266,3 +266,29 @@ func LoadOrthoDB(c *api.Client, acc ids.UniProtAccession, wanted ids.OrthoDBGrou
 	}
 	return Panel[OrthoDBResult]{Ready: true, Data: res, FetchedAt: at}, nil
 }
+
+// ChooseTranscript is the default transcript: MANE Select, then RefSeq Select, then the longest with
+// exon data, then the first listed (the same rule as the UI's chooseTranscript). It returns the index.
+func ChooseTranscript(list []domain.Transcript) int {
+	for _, want := range []string{"MANE_SELECT", "REFSEQ_SELECT"} {
+		for i, t := range list {
+			if t.SelectCategory == want {
+				return i
+			}
+		}
+	}
+	best, length := -1, -1.0
+	for i, t := range list {
+		l := 0.0
+		if t.Length != nil {
+			l = *t.Length
+		}
+		if len(t.Exons) > 0 && l > length {
+			best, length = i, l
+		}
+	}
+	if best >= 0 {
+		return best
+	}
+	return 0
+}

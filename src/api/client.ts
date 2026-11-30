@@ -1,60 +1,29 @@
-// Typed API client. It never touches the network itself: it calls an injected fetch function (the preload bridge in the
-// app, a fixture server in tests), validates every response with zod, and returns records with provenance.
+// The data client. Every request is built, sent, checked and parsed in Go (goport/internal/api and core); this class
+// only passes arguments to the Go data methods and hands back the finished records, typed.
 import type {
-  GeneRecord,
+  NcbiGenesParsed,
+  NcbiTaxon,
+  OrthoDbGroupHit,
+  OrthoDbGroupInfo,
+  UniProtParsed,
+  UniProtSearchHit,
+} from './types';
+import type {
   OrthologCall,
-  ProteinRecord,
   SequenceInfo,
   StructureRecord,
   TaxonCandidate,
   TranscriptSet,
 } from '../shared/domain';
 import type { EnsemblGeneId, NcbiGeneId, OrthoDbGroupId, TaxonId, UniProtAccession } from '../shared/ids';
-import type {
-  FetchSpec,
-  FetchedPayload,
-  GoDataMethod,
-  GoDataResult,
-  IpcResult,
-  Priority,
-  Sourced,
-} from '../shared/types';
-import { endpoints } from './endpoints';
-import {
-  parseAlphaFoldModels,
-  parseAlphaFold,
-  parseNcbiGenes,
-  parseNcbiOrthologs,
-  parseNcbiProducts,
-  parseNcbiSequenceReport,
-  parseNcbiTaxa,
-  parseNcbiTaxon,
-  parseNcbiTaxonSuggest,
-  parseOrthoDbGroup,
-  parseOrthoDbOrthologs,
-  parseOrthoDbSearch,
-  parseUniProtEntry,
-  parseUniProtSearch,
-  parseUniProtTaxonomy,
-} from './parse';
-import type {
-  NcbiGenesParsed,
-  OrthoDbGroupHit,
-  OrthoDbGroupInfo,
-  UniProtParsed,
-  UniProtSearchHit,
-} from './parse';
+import type { FetchedPayload, GoDataMethod, GoDataResult, IpcResult, Sourced } from '../shared/types';
 
-/** The two fetch functions the preload bridge exposes (request ID first, as in GeneExplorerApi). */
+/** How the client reaches Go: one data method under a request ID, so it is tracked and cancellable. */
 export interface Transport {
-  fetchJson(requestId: string, spec: FetchSpec): Promise<IpcResult<FetchedPayload<unknown>>>;
-  fetchText(requestId: string, spec: FetchSpec): Promise<IpcResult<FetchedPayload<string>>>;
-  /** Go app only: runs one Go data method under a request ID, so it is tracked and cancellable like a fetch. */
-  goData?(requestId: string, method: GoDataMethod, args: readonly unknown[]): Promise<GoDataResult>;
+  goData(requestId: string, method: GoDataMethod, args: readonly unknown[]): Promise<GoDataResult>;
 }
 
 export interface CallOptions {
-  priority?: Priority;
   /** Request ID used for cancellation through the bridge; one is generated when omitted. */
   requestId?: string;
 }
@@ -62,49 +31,28 @@ export interface CallOptions {
 export class GeneApi {
   private counter = 0;
 
-  /** Creates a client over a transport; `prefix` keeps request IDs unique per client. */
+  /** Creates a client over a transport that reaches Go; `prefix` keeps request IDs unique. */
   constructor(
     private readonly transport: Transport,
     private readonly prefix = 'api',
   ) {}
 
-  /** Makes a request ID that satisfies the bridge's ID rules. */
-  private nextId(o?: CallOptions): string {
-    return o?.requestId ?? `${this.prefix}-${++this.counter}`;
-  }
-
-  /** Fetches JSON and parses it; a validation failure becomes a bad_response error. */
-  private async json<T>(
-    url: string,
-    o: CallOptions | undefined,
-    parse: (raw: unknown, meta: FetchedPayload<unknown>['meta']) => IpcResult<T>,
-  ): Promise<IpcResult<T>> {
-    const r = await this.transport.fetchJson(this.nextId(o), { url, priority: o?.priority ?? 'user' });
-    if (!r.ok) return r;
-    return parse(r.value.data, r.value.meta);
-  }
-
-  /** NCBI answers HTTP 400 for IDs it does not know; present that as not_found with a helpful message. */
-  private static ncbiNotFound<T>(r: IpcResult<T>, what: string): IpcResult<T> {
-    if (
-      !r.ok &&
-      (r.error.kind === 'not_found' || (r.error.kind === 'bad_response' && r.error.status === 400))
-    ) {
+  /** Calls one Go data method under a fresh (or given) request ID. The value is typed by the caller. */
+  async call<T>(method: GoDataMethod, args: readonly unknown[], o?: CallOptions): Promise<IpcResult<T>> {
+    if (!this.transport.goData) {
       return {
         ok: false,
-        error: {
-          ...r.error,
-          kind: 'not_found',
-          message: `NCBI does not recognise ${what}. It may be discontinued, merged or mistyped.`,
-        },
+        error: { kind: 'invalid_request', message: 'The Go data methods are not available.' },
       };
     }
-    return r;
+    const id = o?.requestId ?? `${this.prefix}-${++this.counter}`;
+    const r = await this.transport.goData(id, method, args);
+    return r.ok ? { ok: true, value: r.value as T } : { ok: false, error: r.error };
   }
 
   /** Looks up one UniProtKB entry (active, or inactive with replacements). */
   getUniProt(acc: UniProtAccession, o?: CallOptions): Promise<IpcResult<UniProtParsed>> {
-    return this.json(endpoints.uniprotEntry(acc), o, (raw, m) => parseUniProtEntry(raw, m));
+    return this.call('ApiGetUniProt', [acc], o);
   }
 
   /** Free-text UniProt search (gene or protein name), optionally within one species. */
@@ -113,174 +61,136 @@ export class GeneApi {
     taxon?: TaxonId,
     o?: CallOptions,
   ): Promise<IpcResult<Sourced<UniProtSearchHit[]>>> {
-    return this.json(endpoints.uniprotSearchText(text, taxon), o, (raw, m) => parseUniProtSearch(raw, m));
+    return this.call('ApiSearchUniProtText', [text, taxon ?? 0], o);
   }
 
-  /** Searches UniProt for an exact gene symbol in any species (reviewed entries first, one result list across species). */
+  /** Searches UniProt for an exact gene symbol in any species (reviewed entries first). */
   searchUniProtSymbolAny(symbol: string, o?: CallOptions): Promise<IpcResult<Sourced<UniProtSearchHit[]>>> {
-    return this.json(endpoints.uniprotSearchSymbolAny(symbol), o, (raw, m) => parseUniProtSearch(raw, m));
+    return this.call('ApiSearchUniProtSymbolAny', [symbol], o);
   }
 
-  /** Finds UniProt entries that cross-reference an NCBI Gene ID (reviewed entries first). */
+  /** Finds UniProt entries that cross-reference an NCBI Gene ID. */
   searchUniProtGeneId(id: NcbiGeneId, o?: CallOptions): Promise<IpcResult<Sourced<UniProtSearchHit[]>>> {
-    return this.json(endpoints.uniprotSearchGeneId(id), o, (raw, m) => parseUniProtSearch(raw, m));
+    return this.call('ApiSearchUniProtGeneId', [id], o);
   }
 
   /** Finds UniProt entries that cross-reference an Ensembl gene ID. */
   searchUniProtEnsembl(id: EnsemblGeneId, o?: CallOptions): Promise<IpcResult<Sourced<UniProtSearchHit[]>>> {
-    return this.json(endpoints.uniprotSearchEnsembl(id), o, (raw, m) => parseUniProtSearch(raw, m));
+    return this.call('ApiSearchUniProtEnsembl', [id], o);
   }
 
-  /** Transcripts and exon coordinates for a gene (NCBI product report). */
+  /** Transcripts and exon coordinates of a gene (NCBI product report). */
   getTranscripts(id: NcbiGeneId, o?: CallOptions): Promise<IpcResult<TranscriptSet>> {
-    return this.json(endpoints.ncbiProductReport(id), o, (raw, m) => parseNcbiProducts(raw, id, m));
+    return this.call('ApiGetTranscripts', [id], o);
   }
 
-  /** Length and type of one genomic sequence; resolves to ok(null) when NCBI does not list it. */
+  /** Length and type of one genomic sequence; null when NCBI does not list it. */
   getSequenceInfo(
     assembly: string,
     chromosome: string | null,
     accession: string,
     o?: CallOptions,
   ): Promise<IpcResult<SequenceInfo | null>> {
-    return this.json(endpoints.ncbiSequenceReport(assembly, chromosome), o, (raw) =>
-      parseNcbiSequenceReport(raw, accession),
-    );
+    return this.call('ApiGetSequenceInfo', [assembly, chromosome ?? '', accession], o);
   }
 
-  /** Downloads the FASTA of one UniProt isoform (used when the user switches isoform). */
+  /** Downloads the FASTA of one UniProt isoform. */
   getIsoformFasta(isoform: string, o?: CallOptions): Promise<IpcResult<FetchedPayload<string>>> {
-    return this.transport.fetchText(this.nextId(o), {
-      url: endpoints.uniprotIsoformFasta(isoform),
-      priority: o?.priority ?? 'user',
-    });
+    return this.call('ApiGetIsoformFasta', [isoform], o);
   }
 
-  /** Searches UniProt by exact gene symbol within one taxon (reviewed entries come first). */
+  /** Searches UniProt by exact gene symbol within one species. */
   searchUniProtSymbol(
     symbol: string,
     taxon: TaxonId,
     o?: CallOptions,
   ): Promise<IpcResult<Sourced<UniProtSearchHit[]>>> {
-    return this.json(endpoints.uniprotSearchSymbol(symbol, taxon), o, (raw, m) => parseUniProtSearch(raw, m));
+    return this.call('ApiSearchUniProtSymbol', [symbol, taxon], o);
   }
 
-  /** Species autocomplete (NCBI taxon_suggest): it matches common names well ("mouse" gives Mus musculus first). */
+  /** Species autocomplete (NCBI taxon_suggest). */
   searchTaxa(text: string, o?: CallOptions): Promise<IpcResult<Sourced<TaxonCandidate[]>>> {
-    return this.json(endpoints.ncbiTaxonSuggest(text.trim()), o, (raw, m) => parseNcbiTaxonSuggest(raw, m));
+    return this.call('ApiSearchTaxa', [text], o);
   }
 
-  /** Species search through UniProt taxonomy (kept for reference; it ranks common names poorly). */
+  /** Species search through UniProt taxonomy. */
   searchTaxaUniProt(text: string, o?: CallOptions): Promise<IpcResult<Sourced<TaxonCandidate[]>>> {
-    return this.json(endpoints.uniprotTaxonomySearch(text), o, (raw, m) => parseUniProtTaxonomy(raw, m));
+    return this.call('ApiSearchTaxaUniProt', [text], o);
   }
 
   /** Looks up an NCBI gene by Gene ID. */
-  async getNcbiGene(id: NcbiGeneId, o?: CallOptions): Promise<IpcResult<NcbiGenesParsed>> {
-    return GeneApi.ncbiNotFound(
-      await this.json(endpoints.ncbiGeneById(id), o, (raw, m) => parseNcbiGenes(raw, m)),
-      `Gene ID ${id}`,
-    );
+  getNcbiGene(id: NcbiGeneId, o?: CallOptions): Promise<IpcResult<NcbiGenesParsed>> {
+    return this.call('ApiGetNcbiGene', [id], o);
   }
 
-  /** Looks up NCBI genes by symbol in one species; may return alias matches, so callers must check the symbol. */
-  async getNcbiGeneBySymbol(
-    symbol: string,
-    taxon: TaxonId,
-    o?: CallOptions,
-  ): Promise<IpcResult<NcbiGenesParsed>> {
-    return GeneApi.ncbiNotFound(
-      await this.json(endpoints.ncbiGeneBySymbol(symbol, taxon), o, (raw, m) => parseNcbiGenes(raw, m)),
-      `symbol ${symbol} in taxon ${taxon}`,
-    );
+  /** Looks up NCBI genes by symbol in one species (alias matches included). */
+  getNcbiGeneBySymbol(symbol: string, taxon: TaxonId, o?: CallOptions): Promise<IpcResult<NcbiGenesParsed>> {
+    return this.call('ApiGetNcbiGeneBySymbol', [symbol, taxon], o);
   }
 
   /** Looks up NCBI genes by RefSeq accession. */
-  async getNcbiGeneByAccession(accession: string, o?: CallOptions): Promise<IpcResult<NcbiGenesParsed>> {
-    return GeneApi.ncbiNotFound(
-      await this.json(endpoints.ncbiGeneByAccession(accession), o, (raw, m) => parseNcbiGenes(raw, m)),
-      `accession ${accession}`,
-    );
+  getNcbiGeneByAccession(accession: string, o?: CallOptions): Promise<IpcResult<NcbiGenesParsed>> {
+    return this.call('ApiGetNcbiGeneByAccession', [accession], o);
   }
 
-  /** Fetches NCBI ortholog calls for a gene, limited to the given species (payloads are large without a filter). */
+  /** NCBI ortholog calls for a gene, limited to the given species when any are given. */
   getNcbiOrthologs(
     id: NcbiGeneId,
     taxa: readonly TaxonId[],
     o?: CallOptions,
   ): Promise<IpcResult<OrthologCall[]>> {
-    return this.json(endpoints.ncbiOrthologs(id, taxa), o, (raw, m) => parseNcbiOrthologs(raw, m));
+    return this.call('ApiGetNcbiOrthologs', [id, taxa], o);
   }
 
-  /** Fetches an NCBI taxonomy node with its lineage IDs. */
-  getNcbiTaxon(
-    id: TaxonId,
-    o?: CallOptions,
-  ): Promise<IpcResult<ReturnType<typeof parseNcbiTaxon> extends IpcResult<infer V> ? V : never>> {
-    return this.json(endpoints.ncbiTaxon(id), o, (raw) => parseNcbiTaxon(raw));
+  /** An NCBI taxonomy node with its lineage IDs. */
+  getNcbiTaxon(id: TaxonId, o?: CallOptions): Promise<IpcResult<NcbiTaxon>> {
+    return this.call('ApiGetNcbiTaxon', [id], o);
   }
 
-  /** Looks up lineages for many taxa (100 per request, one after another to stay polite). */
+  /** Lineages of many species (100 per request, in Go), as a map in the order NCBI answered. */
   async getTaxaLineages(
     ids: readonly TaxonId[],
     o?: CallOptions,
   ): Promise<IpcResult<Map<TaxonId, readonly TaxonId[]>>> {
-    const out = new Map<TaxonId, readonly TaxonId[]>();
-    // Sorted so the same species list always produces the same requests (better cache hits, deterministic tests).
-    const unique = [...new Set(ids)].sort((a, b) => a - b);
-    for (let i = 0; i < unique.length; i += 100) {
-      const r = await this.json(endpoints.ncbiTaxa(unique.slice(i, i + 100)), o, (raw) => parseNcbiTaxa(raw));
-      if (!r.ok) return r;
-      for (const [k, v] of r.value) out.set(k, v.lineageIds);
-    }
-    return { ok: true, value: out };
+    const r = await this.call<[TaxonId, TaxonId[]][]>('ApiGetTaxaLineages', [ids], o);
+    return r.ok ? { ok: true, value: new Map(r.value) } : r;
   }
 
-  /** Fetches the AlphaFold model record; resolves to ok(null) when AlphaFold has no model (HTTP 404). */
-  async getAlphaFold(acc: UniProtAccession, o?: CallOptions): Promise<IpcResult<StructureRecord | null>> {
-    const r = await this.json(endpoints.alphafoldPrediction(acc), o, (raw, m) => parseAlphaFold(raw, acc, m));
-    if (!r.ok && r.error.kind === 'not_found') return { ok: true, value: null };
-    return r;
+  /** The first AlphaFold model of an accession, or null when there is none. */
+  getAlphaFold(acc: UniProtAccession, o?: CallOptions): Promise<IpcResult<StructureRecord | null>> {
+    return this.call('ApiGetAlphaFold', [acc], o);
   }
 
-  /** Fetches all AlphaFold models (fragments) for an accession; an empty list means AlphaFold has none. */
-  async getAlphaFoldModels(acc: UniProtAccession, o?: CallOptions): Promise<IpcResult<StructureRecord[]>> {
-    const r = await this.json(endpoints.alphafoldPrediction(acc), o, (raw, m) =>
-      parseAlphaFoldModels(raw, acc, m),
-    );
-    if (!r.ok && r.error.kind === 'not_found') return { ok: true, value: [] };
-    return r;
+  /** Every AlphaFold model (fragment) of an accession; empty when there is none. */
+  getAlphaFoldModels(acc: UniProtAccession, o?: CallOptions): Promise<IpcResult<StructureRecord[]>> {
+    return this.call('ApiGetAlphaFoldModels', [acc], o);
   }
 
-  /** Downloads an AlphaFold structure file (PDB text); the URL must come from a StructureRecord. */
-  async getStructureFile(url: string, o?: CallOptions): Promise<IpcResult<FetchedPayload<string>>> {
-    return this.transport.fetchText(this.nextId(o), { url, priority: o?.priority ?? 'user' });
+  /** Downloads an AlphaFold structure file; the URL must come from a structure record. */
+  getStructureFile(url: string, o?: CallOptions): Promise<IpcResult<FetchedPayload<string>>> {
+    return this.call('ApiGetStructureFile', [url], o);
   }
 
-  /** Searches OrthoDB for orthologous groups containing a UniProt accession. */
+  /** OrthoDB groups that contain a UniProt accession. */
   searchOrthoDb(
     acc: UniProtAccession,
     species?: TaxonId,
     o?: CallOptions,
   ): Promise<IpcResult<Sourced<OrthoDbGroupHit[]>>> {
-    return this.json(endpoints.orthodbSearch(acc, species), o, (raw, m) => parseOrthoDbSearch(raw, m));
+    return this.call('ApiSearchOrthoDb', [acc, species ?? 0], o);
   }
 
-  /** Fetches details of one OrthoDB group (name, level, size, EC numbers, InterPro domains). */
+  /** Details of one OrthoDB group. */
   getOrthoDbGroup(group: OrthoDbGroupId, o?: CallOptions): Promise<IpcResult<Sourced<OrthoDbGroupInfo>>> {
-    return this.json(endpoints.orthodbGroup(group), o, (raw, m) => parseOrthoDbGroup(raw, m));
+    return this.call('ApiGetOrthoDbGroup', [group], o);
   }
 
-  /** Fetches the members of an OrthoDB group, limited to the given species (full groups can be 7 MB). */
+  /** Members of an OrthoDB group, limited to the given species when any are given. */
   getOrthoDbOrthologs(
     group: OrthoDbGroupId,
     species: readonly TaxonId[],
     o?: CallOptions,
   ): Promise<IpcResult<OrthologCall[]>> {
-    return this.json(endpoints.orthodbOrthologs(group, species), o, (raw, m) =>
-      parseOrthoDbOrthologs(raw, group, m),
-    );
+    return this.call('ApiGetOrthoDbOrthologs', [group, species], o);
   }
 }
-
-export type { GeneRecord, ProteinRecord };

@@ -1,0 +1,38 @@
+[
+ {
+  "value": {
+   "geneId": "22059",
+   "symbol": "Trp53",
+   "description": "transformation related protein 53",
+   "taxon": {
+    "id": 10090,
+    "scientificName": "Mus musculus",
+    "commonName": "house mouse"
+   },
+   "method": "NCBI Orthologs",
+   "uniprotAccession": "P02340"
+  },
+  "source": "NCBI",
+  "recordId": "22059",
+  "fetchedAt": 1700000000000,
+  "url": "https://example.test/fixture"
+ },
+ {
+  "value": {
+   "geneId": "30590",
+   "symbol": "tp53",
+   "description": "tumor protein p53",
+   "taxon": {
+    "id": 7955,
+    "scientificName": "Danio rerio",
+    "commonName": "zebrafish"
+   },
+   "method": "NCBI Orthologs",
+   "uniprotAccession": "P79734"
+  },
+  "source": "NCBI",
+  "recordId": "30590",
+  "fetchedAt": 1700000000000,
+  "url": "https://example.test/fixture"
+ }
+]

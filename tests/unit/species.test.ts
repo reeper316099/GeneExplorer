@@ -2,14 +2,8 @@
 // hand-built cases for every field status.
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
-import {
-  parseNcbiOrthologs,
-  parseNcbiTaxa,
-  parseOrthoDbOrthologs,
-  parseUniProtEntry,
-  parseNcbiGenes,
-} from '../../src/api/parse';
-import { alignGlobal } from '../../src/bio/align';
+import type { NcbiGenesParsed, UniProtParsed } from '../../src/api/types';
+import type { AlignResult } from '../../src/bio/align';
 import { csvCell, toCsv } from '../../src/core/csv';
 import {
   classify,
@@ -32,31 +26,23 @@ import {
   sortRows,
   summarize,
 } from '../../src/core/ortholog-table';
-import type { ProteinRecord } from '../../src/shared/domain';
-import { parseOrthoDbGroupId } from '../../src/shared/ids';
+import type { OrthologCall, ProteinRecord } from '../../src/shared/domain';
 import type { TaxonId } from '../../src/shared/ids';
-import { fixtureJson, meta, need } from '../helpers/fixtures';
-
-/** Unwraps an ok result or fails the test. */
-function ok<T>(r: { ok: true; value: T } | { ok: false; error: { message: string } }): T {
-  if (!r.ok) throw new Error(r.error.message);
-  return r.value;
-}
+import { record } from '../helpers/fixtures';
 
 /** Lineage map from the recorded batch taxonomy answers. */
 function lineages(): Map<TaxonId, readonly TaxonId[]> {
   const m = new Map<TaxonId, readonly TaxonId[]>();
   for (let i = 0; i < 7; i++)
-    for (const [k, v] of ok(parseNcbiTaxa(fixtureJson(`ncbi-taxa-tp53-batch${i}`)))) m.set(k, v.lineageIds);
+    for (const [k, v] of record<[TaxonId, { lineageIds: TaxonId[] }][]>(`ncbi-taxa-tp53-batch${i}`))
+      m.set(k, v.lineageIds);
   return m;
 }
 
 describe('batch taxonomy lineages', () => {
   it('covers every species in the TP53 ortholog list', () => {
     // The app drops the query gene itself (human TP53) before looking up lineages, so the tests do the same.
-    const calls = ok(parseNcbiOrthologs(fixtureJson('ncbi-orthologs-tp53-all'), meta())).filter(
-      (c) => c.value.geneId !== '7157',
-    );
+    const calls = record<OrthologCall[]>('ncbi-orthologs-tp53-all').filter((c) => c.value.geneId !== '7157');
     const l = lineages();
     expect(calls.length).toBeGreaterThan(600);
     const missing = calls.filter((c) => !l.has(c.value.taxon.id));
@@ -66,9 +52,7 @@ describe('batch taxonomy lineages', () => {
 
 describe('NCBI ortholog table (human TP53)', () => {
   // The app drops the query gene itself (human TP53) before looking up lineages, so the tests do the same.
-  const calls = ok(parseNcbiOrthologs(fixtureJson('ncbi-orthologs-tp53-all'), meta())).filter(
-    (c) => c.value.geneId !== '7157',
-  );
+  const calls = record<OrthologCall[]>('ncbi-orthologs-tp53-all').filter((c) => c.value.geneId !== '7157');
   const rows = buildRows(calls, lineages());
   it('groups species into lineage groups and finds no unclassified species', () => {
     expect(rows.every((r) => r.clade.key !== 'unclassified')).toBe(true);
@@ -120,9 +104,8 @@ describe('NCBI ortholog table (human TP53)', () => {
 });
 
 describe('OrthoDB ortholog table', () => {
-  it('parses all members of the recorded Eukaryota group and keeps them labelled as OrthoDB', () => {
-    const g = need(parseOrthoDbGroupId('4289813at2759'));
-    const calls = ok(parseOrthoDbOrthologs(fixtureJson('orthodb-orthologs-tp53-all'), g, meta()));
+  it('has all members of the recorded Eukaryota group, labelled as OrthoDB', () => {
+    const calls = record<OrthologCall[]>('orthodb-orthologs-tp53-all');
     expect(calls.length).toBeGreaterThan(200);
     expect(calls.every((c) => c.source === 'OrthoDB' && c.value.method.includes('4289813at2759'))).toBe(true);
   });
@@ -152,12 +135,12 @@ describe('comparison table statuses', () => {
     expect(classify(null, null)).toBe('not_comparable');
   });
   const prot = (id: string): ProteinRecord => {
-    const p = ok(parseUniProtEntry(fixtureJson(id), meta()));
+    const p = record<UniProtParsed>(id);
     if (p.kind !== 'active') throw new Error('inactive');
     return p.record;
   };
-  const human = ok(parseNcbiGenes(fixtureJson('ncbi-gene-human-tp53'), meta())).genes[0] ?? null;
-  const mouse = ok(parseNcbiGenes(fixtureJson('ncbi-gene-mouse-trp53'), meta())).genes[0] ?? null;
+  const human = record<NcbiGenesParsed>('ncbi-gene-human-tp53').genes[0] ?? null;
+  const mouse = record<NcbiGenesParsed>('ncbi-gene-mouse-trp53').genes[0] ?? null;
   const A: CompareSubject = {
     gene: human,
     protein: prot('uniprot-tp53-entry'),
@@ -222,19 +205,10 @@ describe('comparison table statuses', () => {
 });
 
 describe('alignment views', () => {
-  const aln = ok(
-    alignGlobal('MKTAYIAKQRQISFVKSHFSRQ', 'MKTAYIAQRQISFSHFSRQLL').ok
-      ? {
-          ok: true as const,
-          value: (
-            alignGlobal('MKTAYIAKQRQISFVKSHFSRQ', 'MKTAYIAQRQISFSHFSRQLL') as {
-              ok: true;
-              alignment: { alignedA: string; alignedB: string };
-            }
-          ).alignment,
-        }
-      : { ok: false as const, error: { message: 'align failed' } },
-  );
+  // Aligned by the Go aligner (tests/fixtures/records/alignment-small.json).
+  const small = record<AlignResult>('alignment-small');
+  if (!small.ok) throw new Error('align failed');
+  const aln = small.alignment;
   it('wraps into three-line blocks with numbering that matches the sequences', () => {
     const lines = wrapAlignment(aln.alignedA, aln.alignedB, 10);
     expect(lines.map((l) => l.a).join('')).toBe(aln.alignedA);
@@ -261,17 +235,6 @@ describe('alignment views', () => {
   it('writes aligned FASTA with both records', () => {
     expect(alignmentFasta({ header: 'A', aligned: 'MK-V' }, { header: 'B', aligned: 'MKLV' })).toBe(
       '>A\nMK-V\n>B\nMKLV\n',
-    );
-  });
-  it('reports progress while aligning and finishes at the same score', () => {
-    const seen: number[] = [];
-    const a = 'ACDEFGHIKLMNPQRSTVWY'.repeat(10);
-    const withProgress = alignGlobal(a, a.split('').reverse().join(''), { onProgress: (f) => seen.push(f) });
-    const without = alignGlobal(a, a.split('').reverse().join(''));
-    expect(seen.length).toBeGreaterThan(3);
-    expect(seen.every((f, i) => f > 0 && f <= 1 && (i === 0 || f >= (seen[i - 1] ?? 0)))).toBe(true);
-    expect(withProgress.ok && without.ok && withProgress.alignment.score === without.alignment.score).toBe(
-      true,
     );
   });
 });

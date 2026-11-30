@@ -5,16 +5,16 @@ import tseslint from 'typescript-eslint';
 export default tseslint.config(
   {
     ignores: [
+      // Old Electron build output that may still be on disk.
       'dist/**',
       'dist-electron/**',
+      'release/**',
       'goport/frontend/**',
       'goport/build/**',
       'goport/uivendor/**',
-      'release/**',
       'scratch/**',
       'node_modules/**',
       'coverage/**',
-      'build/**',
       'docs/**',
     ],
   },
@@ -23,12 +23,7 @@ export default tseslint.config(
   {
     languageOptions: {
       parserOptions: {
-        project: [
-          './tsconfig.renderer.json',
-          './tsconfig.node.json',
-          './tsconfig.worker.json',
-          './tsconfig.test.json',
-        ],
+        project: ['./tsconfig.renderer.json', './tsconfig.test.json'],
         tsconfigRootDir: import.meta.dirname,
       },
     },

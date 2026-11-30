@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.2.0 (unreleased): the Go app
+
+GeneExplorer is now a Go program (Wails) with the same TypeScript UI, instead of Electron and Node. The port and its measurements are in [docs/go-port/](docs/go-port/PLAN.md).
+
+- **Much smaller.** About 23 MB installed on macOS for one app that runs on Apple Silicon and Intel (10.5 MB download), instead of about 260 MB per architecture with Electron.
+- **Saved genes and folders.** Every gene you open is saved on your computer and opens offline from then on, at any age. Nested folders, sizes, Refresh, Delete and Delete all, and a home screen dashboard.
+- **The report** opens as a preview; "Print or save as PDF…" opens the system print dialog (macOS: "Save as PDF" there).
+- **Zoom** in the View menu (Cmd/Ctrl + =, -, 0). The File menu's Export Table, Sequences and Image, and Help's About and Data sources, now work.
+- **Everything else works as before**, with results identical to the TypeScript version (checked on every recorded response and test input).
+- Packages: universal macOS `.dmg`, Windows installer and portable `.exe`, Linux `.tar.gz` (the `.AppImage` and `.deb` are gone).
+
 ## v0.1.0 (first release)
 
 First public version of GeneExplorer, a desktop app (Windows, macOS, Linux) for exploring a gene in any species.

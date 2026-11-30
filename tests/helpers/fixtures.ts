@@ -25,3 +25,8 @@ export function need<T>(v: T | null | undefined): T {
   if (v === null || v === undefined) throw new Error('test setup: expected a value');
   return v;
 }
+
+/** Reads a parsed record written by the Go parsers (tests/fixtures/records, refreshed by `go run ./cmd/devtool records`). */
+export function record<T>(name: string): T {
+  return JSON.parse(readFileSync(path.resolve('tests/fixtures/records', `${name}.json`), 'utf8')) as T;
+}

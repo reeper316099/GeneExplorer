@@ -1,13 +1,11 @@
-// Go (Wails) shell only: provides `window.geneExplorer` on top of the Go bindings, with exactly the same
-// surface the Electron preload exposes. Under Electron the preload has already defined it, so this does nothing.
+// Provides `window.geneExplorer` on top of the Go (Wails) bindings: every call the UI makes to the Go side goes
+// through here, and failures come back as error results, never as thrown exceptions.
 import type { AlignResult } from '../bio/align';
 import type {
   AppError,
   AppInfo,
   CacheInfo,
   CacheStats,
-  FetchSpec,
-  FetchedPayload,
   FolderPicker,
   GeneExplorerApi,
   GoDataMethod,
@@ -25,13 +23,11 @@ import type {
 
 /** The methods the Go `bridge.Bridge` struct exposes (see goport/internal/bridge). */
 interface GoBridge {
-  FetchJSON(requestId: string, spec: FetchSpec): Promise<IpcResult<FetchedPayload<unknown>>>;
-  FetchText(requestId: string, spec: FetchSpec): Promise<IpcResult<FetchedPayload<string>>>;
   Cancel(requestId: string): Promise<void>;
   CacheInfo(): Promise<CacheInfo>;
   ClearCache(): Promise<IpcResult<CacheStats>>;
   SaveFile(spec: SaveFileSpec): Promise<IpcResult<SaveResult>>;
-  PrintPDF(suggestedName: string): Promise<IpcResult<SaveResult>>;
+  PrintReport(): Promise<GoDone>;
   OpenExternal(url: string): Promise<IpcResult<true>>;
   AppInfo(): Promise<AppInfo>;
   LibraryView(folderId: string, sort: LibrarySort): Promise<IpcResult<LibraryView>>;
@@ -150,6 +146,9 @@ const MENU_COMMANDS: readonly MenuCommand[] = [
   'nav-forward',
   'show-about',
   'show-sources',
+  'zoom-in',
+  'zoom-out',
+  'zoom-reset',
 ];
 
 /** True if the value is one of the known menu commands. */
@@ -185,13 +184,11 @@ async function asResult<T>(call: () => Promise<IpcResult<T>>): Promise<IpcResult
 /** Builds the GeneExplorerApi on top of the Go bindings (looked up on each call, so load order does not matter). */
 export function createWailsApi(): GeneExplorerApi {
   return {
-    fetchJson: (id, spec) => asResult(() => goBridge().FetchJSON(id, spec)),
-    fetchText: (id, spec) => asResult(() => goBridge().FetchText(id, spec)),
     cancel: (id) => goBridge().Cancel(id),
     cacheInfo: () => goBridge().CacheInfo(),
     clearCache: () => asResult(() => goBridge().ClearCache()),
     saveFile: (spec) => asResult(() => goBridge().SaveFile(spec)),
-    printPdf: (name) => asResult(() => goBridge().PrintPDF(name)),
+    printReport: () => asDone(() => goBridge().PrintReport()),
     openExternal: (url) => asResult(() => goBridge().OpenExternal(url)),
     getAppInfo: () => goBridge().AppInfo(),
     onMenuCommand: (handler) => {
@@ -207,5 +204,4 @@ export function createWailsApi(): GeneExplorerApi {
   };
 }
 
-const host = window as unknown as { geneExplorer?: GeneExplorerApi; go?: unknown };
-if (host.geneExplorer === undefined && host.go !== undefined) host.geneExplorer = createWailsApi();
+window.geneExplorer = createWailsApi();

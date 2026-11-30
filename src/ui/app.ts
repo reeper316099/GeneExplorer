@@ -1,5 +1,5 @@
 // Application controller: shell layout, routing (with back/forward), the search flow, loading a gene, theme, toasts.
-import type { UniProtSearchHit } from '../api/parse';
+import type { UniProtSearchHit } from '../api/types';
 import { GeneView } from '../core/gene-view';
 import { resolveQuery } from '../core/resolve';
 import type { Resolution } from '../core/resolve';
@@ -450,6 +450,26 @@ export async function startApp(root: HTMLElement): Promise<void> {
   }
   drawRail();
 
+  // ---- zoom (View menu: Cmd+= / Cmd+- / Cmd+0), remembered on this computer
+  const ZOOM_KEY = 'geneexplorer.zoom';
+  let zoom = 1;
+  /** Sets the page zoom (50%-200%) and remembers it. */
+  function setZoom(z: number): void {
+    zoom = Math.round(Math.min(2, Math.max(0.5, z)) * 10) / 10;
+    document.documentElement.style.setProperty('zoom', String(zoom));
+    try {
+      localStorage.setItem(ZOOM_KEY, String(zoom));
+    } catch {
+      // storage blocked: the zoom still applies for this session
+    }
+  }
+  try {
+    const saved = Number(localStorage.getItem(ZOOM_KEY));
+    if (saved >= 0.5 && saved <= 2) setZoom(saved);
+  } catch {
+    // storage blocked: start at 100%
+  }
+
   // ---- menu commands
   window.geneExplorer.onMenuCommand((c: MenuCommand) => {
     if (c === 'focus-search') {
@@ -458,11 +478,30 @@ export async function startApp(root: HTMLElement): Promise<void> {
     } else if (c === 'nav-back') step(-1);
     else if (c === 'nav-forward') step(1);
     else if (c === 'toggle-dark') toggleTheme();
-    else if (c === 'export-report') void page?.exportReport();
-    else if (c === 'tab-1' || c === 'tab-2' || c === 'tab-3' || c === 'tab-4' || c === 'tab-5')
+    else if (c === 'export-report') {
+      if (page) void page.exportReport();
+      else toast('Open a gene first; the report is about one gene.');
+    } else if (c === 'tab-1' || c === 'tab-2' || c === 'tab-3' || c === 'tab-4' || c === 'tab-5')
       page?.selectTab(Number(c.slice(4)) - 1);
-    else toast('That command is not available in this milestone yet.');
+    else if (c === 'show-about') go({ kind: 'about' });
+    else if (c === 'show-sources') {
+      if (page) page.showSources();
+      else toast('Open a gene first to see the sources of its records.');
+    } else if (c === 'export-csv') clickExport(/\(CSV\)$/, 'a table');
+    else if (c === 'export-fasta') clickExport(/FASTA\)?$/, 'a sequence or alignment');
+    else if (c === 'export-png') clickExport(/PNG$/, 'a structure or diagram');
+    else if (c === 'zoom-in') setZoom(zoom + 0.1);
+    else if (c === 'zoom-out') setZoom(zoom - 0.1);
+    else if (c === 'zoom-reset') setZoom(1);
   });
+
+  /** Runs the first visible export button on screen whose label matches, or says what to open first. */
+  function clickExport(label: RegExp, what: string): void {
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('main button')];
+    const b = buttons.find((x) => x.offsetParent !== null && label.test(x.textContent.trim()));
+    if (b) b.click();
+    else toast(`Nothing to export here: open a tab that shows ${what}.`);
+  }
   window.addEventListener('keydown', (e) => {
     if (e.altKey && e.key === 'ArrowLeft') step(-1);
     if (e.altKey && e.key === 'ArrowRight') step(1);

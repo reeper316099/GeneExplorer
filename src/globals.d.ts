@@ -1,5 +1,4 @@
-/// <reference types="vite/client" />
-// The preload script exposes this object on window (see electron/preload.ts).
+// The Go bridge object on window (built by src/platform/wails-bridge.ts from the Wails bindings).
 import type { GeneExplorerApi } from './shared/types';
 
 declare global {

@@ -1,0 +1,1893 @@
+{
+ "value": {
+  "geneId": "7157",
+  "transcripts": [
+   {
+    "accession": "NM_000546.6",
+    "name": "transcript variant 1",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_000537.3",
+     "name": "cellular tumor antigen p53",
+     "length": 393
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2512,
+    "selectCategory": "MANE_SELECT",
+    "cds": {
+     "begin": 143,
+     "end": 1324
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 11,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001126112.3",
+    "name": "transcript variant 2",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001119584.1",
+     "name": "cellular tumor antigen p53",
+     "length": 393
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2509,
+    "cds": {
+     "begin": 140,
+     "end": 1321
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676619
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 11,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001126113.3",
+    "name": "transcript variant 4",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001119585.1",
+     "name": "cellular tumor antigen p53",
+     "length": 346
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2572,
+    "cds": {
+     "begin": 143,
+     "end": 1183
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7673207,
+      "end": 7673266
+     },
+     {
+      "order": 11,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 12,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001126114.3",
+    "name": "transcript variant 3",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001119586.1",
+     "name": "cellular tumor antigen p53",
+     "length": 341
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2645,
+    "cds": {
+     "begin": 143,
+     "end": 1168
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7673207,
+      "end": 7673339
+     },
+     {
+      "order": 11,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 12,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001126115.2",
+    "name": "transcript variant 5",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001119587.1",
+     "name": "cellular tumor antigen p53",
+     "length": 261
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2003,
+    "cds": {
+     "begin": 30,
+     "end": 815
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7675053,
+      "end": 7675244
+     },
+     {
+      "order": 2,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 3,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 4,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 5,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 6,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 7,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001126116.2",
+    "name": "transcript variant 6",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001119588.1",
+     "name": "cellular tumor antigen p53",
+     "length": 209
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2136,
+    "cds": {
+     "begin": 30,
+     "end": 659
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7675053,
+      "end": 7675244
+     },
+     {
+      "order": 2,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 3,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 4,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 5,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 6,
+      "begin": 7673207,
+      "end": 7673339
+     },
+     {
+      "order": 7,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 8,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001126117.2",
+    "name": "transcript variant 7",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001119589.1",
+     "name": "cellular tumor antigen p53",
+     "length": 214
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2063,
+    "cds": {
+     "begin": 30,
+     "end": 674
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7675053,
+      "end": 7675244
+     },
+     {
+      "order": 2,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 3,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 4,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 5,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 6,
+      "begin": 7673207,
+      "end": 7673266
+     },
+     {
+      "order": 7,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 8,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001126118.2",
+    "name": "transcript variant 8",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001119590.1",
+     "name": "cellular tumor antigen p53",
+     "length": 354
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2629,
+    "cds": {
+     "begin": 377,
+     "end": 1441
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676382,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 4,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 5,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 6,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 7,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 8,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 9,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 10,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001276695.3",
+    "name": "transcript variant 4",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001263624.1",
+     "name": "cellular tumor antigen p53",
+     "length": 307
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2572,
+    "cds": {
+     "begin": 260,
+     "end": 1183
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7673207,
+      "end": 7673266
+     },
+     {
+      "order": 11,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 12,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001276696.3",
+    "name": "transcript variant 3",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001263625.1",
+     "name": "cellular tumor antigen p53",
+     "length": 302
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2645,
+    "cds": {
+     "begin": 260,
+     "end": 1168
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7673207,
+      "end": 7673339
+     },
+     {
+      "order": 11,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 12,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001276697.3",
+    "name": "transcript variant 5",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001263626.1",
+     "name": "cellular tumor antigen p53",
+     "length": 234
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2003,
+    "cds": {
+     "begin": 111,
+     "end": 815
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7675053,
+      "end": 7675244
+     },
+     {
+      "order": 2,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 3,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 4,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 5,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 6,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 7,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001276698.3",
+    "name": "transcript variant 6",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001263627.1",
+     "name": "cellular tumor antigen p53",
+     "length": 182
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2136,
+    "cds": {
+     "begin": 111,
+     "end": 659
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7675053,
+      "end": 7675244
+     },
+     {
+      "order": 2,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 3,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 4,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 5,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 6,
+      "begin": 7673207,
+      "end": 7673339
+     },
+     {
+      "order": 7,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 8,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001276699.3",
+    "name": "transcript variant 7",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001263628.1",
+     "name": "cellular tumor antigen p53",
+     "length": 187
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2063,
+    "cds": {
+     "begin": 111,
+     "end": 674
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7675053,
+      "end": 7675244
+     },
+     {
+      "order": 2,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 3,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 4,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 5,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 6,
+      "begin": 7673207,
+      "end": 7673266
+     },
+     {
+      "order": 7,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 8,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001276760.3",
+    "name": "transcript variant 1",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001263689.1",
+     "name": "cellular tumor antigen p53",
+     "length": 354
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2512,
+    "cds": {
+     "begin": 260,
+     "end": 1324
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 11,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001276761.3",
+    "name": "transcript variant 2",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001263690.1",
+     "name": "cellular tumor antigen p53",
+     "length": 354
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2509,
+    "cds": {
+     "begin": 257,
+     "end": 1321
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676619
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 11,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001407262.1",
+    "name": "transcript variant 9",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001394191.1",
+     "name": "cellular tumor antigen p53",
+     "length": 393
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2615,
+    "cds": {
+     "begin": 246,
+     "end": 1427
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7677325,
+      "end": 7677427
+     },
+     {
+      "order": 3,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 4,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 5,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 6,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 7,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 8,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 9,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 10,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 11,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 12,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001407263.1",
+    "name": "transcript variant 9",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001394192.1",
+     "name": "cellular tumor antigen p53",
+     "length": 354
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2615,
+    "cds": {
+     "begin": 363,
+     "end": 1427
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7677325,
+      "end": 7677427
+     },
+     {
+      "order": 3,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 4,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 5,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 6,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 7,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 8,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 9,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 10,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 11,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 12,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001407264.1",
+    "name": "transcript variant 10",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001394193.1",
+     "name": "cellular tumor antigen p53",
+     "length": 393
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2522,
+    "cds": {
+     "begin": 153,
+     "end": 1334
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7677325,
+      "end": 7677451
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676619
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 11,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001407265.1",
+    "name": "transcript variant 10",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001394194.1",
+     "name": "cellular tumor antigen p53",
+     "length": 354
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2522,
+    "cds": {
+     "begin": 270,
+     "end": 1334
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7677325,
+      "end": 7677451
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676619
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 11,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001407266.1",
+    "name": "transcript variant 11",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001394195.1",
+     "name": "cellular tumor antigen p53",
+     "length": 393
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2525,
+    "cds": {
+     "begin": 156,
+     "end": 1337
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7677325,
+      "end": 7677451
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 11,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001407267.1",
+    "name": "transcript variant 11",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001394196.1",
+     "name": "cellular tumor antigen p53",
+     "length": 354
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2525,
+    "cds": {
+     "begin": 273,
+     "end": 1337
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7677325,
+      "end": 7677451
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 11,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001407268.1",
+    "name": "transcript variant 12",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001394197.1",
+     "name": "cellular tumor antigen p53",
+     "length": 341
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2642,
+    "cds": {
+     "begin": 140,
+     "end": 1165
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676619
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7673207,
+      "end": 7673339
+     },
+     {
+      "order": 11,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 12,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001407269.1",
+    "name": "transcript variant 12",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001394198.1",
+     "name": "cellular tumor antigen p53",
+     "length": 302
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2642,
+    "cds": {
+     "begin": 257,
+     "end": 1165
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676619
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7673207,
+      "end": 7673339
+     },
+     {
+      "order": 11,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 12,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001407270.1",
+    "name": "transcript variant 13",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001394199.1",
+     "name": "cellular tumor antigen p53",
+     "length": 341
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2658,
+    "cds": {
+     "begin": 156,
+     "end": 1181
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7677325,
+      "end": 7677451
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7673207,
+      "end": 7673339
+     },
+     {
+      "order": 11,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 12,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NM_001407271.1",
+    "name": "transcript variant 13",
+    "proteinOnly": false,
+    "protein": {
+     "accession": "NP_001394200.1",
+     "name": "cellular tumor antigen p53",
+     "length": 302
+    },
+    "type": "PROTEIN_CODING",
+    "length": 2658,
+    "cds": {
+     "begin": 273,
+     "end": 1181
+    },
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7677325,
+      "end": 7677451
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674859,
+      "end": 7674971
+     },
+     {
+      "order": 7,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 8,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 9,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 10,
+      "begin": 7673207,
+      "end": 7673339
+     },
+     {
+      "order": 11,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 12,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   },
+   {
+    "accession": "NR_176326.1",
+    "name": "transcript variant 14",
+    "proteinOnly": false,
+    "type": "NON_CODING",
+    "length": 2399,
+    "sequenceAccession": "NC_000017.11",
+    "strand": "minus",
+    "exons": [
+     {
+      "order": 1,
+      "begin": 7687377,
+      "end": 7687490
+     },
+     {
+      "order": 2,
+      "begin": 7676521,
+      "end": 7676622
+     },
+     {
+      "order": 3,
+      "begin": 7676382,
+      "end": 7676403
+     },
+     {
+      "order": 4,
+      "begin": 7675994,
+      "end": 7676272
+     },
+     {
+      "order": 5,
+      "begin": 7675053,
+      "end": 7675236
+     },
+     {
+      "order": 6,
+      "begin": 7674181,
+      "end": 7674290
+     },
+     {
+      "order": 7,
+      "begin": 7673701,
+      "end": 7673837
+     },
+     {
+      "order": 8,
+      "begin": 7673535,
+      "end": 7673608
+     },
+     {
+      "order": 9,
+      "begin": 7670609,
+      "end": 7670715
+     },
+     {
+      "order": 10,
+      "begin": 7668421,
+      "end": 7669690
+     }
+    ]
+   }
+  ]
+ },
+ "source": "NCBI",
+ "recordId": "7157 product report",
+ "fetchedAt": 1700000000000,
+ "url": "https://example.test/fixture"
+}

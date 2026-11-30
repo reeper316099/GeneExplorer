@@ -28,18 +28,15 @@ The rules from the original project still apply:
 | G3    | Science code in Go: BLOSUM62, the aligner, PDB reading and writing, superposition. Checked against Biopython and checked identical to the TypeScript results. The Go app aligns in Go instead of a Web Worker; superposition and PDB get wired in with G4 | Done   |
 | G4    | Data and logic in Go: endpoints, response checks and parsing (zod removed from the Go app), gene lookup, identity, lineage, the panel loaders (structure, isoforms, NCBI and OrthoDB orthologs), comparison and overlay. The Go app's UI gets finished records; `cmd/buildui` swaps four modules for Go-backed versions. Checked identical to the TypeScript results on every recorded response, 1,400 broken responses and all test inputs. Display helpers (sorting, CSV, alignment wrapping) stay in the UI | Done   |
 | G5    | Saved-genes dashboard in the VariantScope style. Genes save automatically when opened, and saved data is used offline at any age. Includes Refresh, two-click Delete and Delete all; folders with breadcrumbs, "New folder", "Folders…", "Move to…", delete dialogs and drag-and-drop; sizes on gene and folder cards; and a top bar where clicking the brand goes home, with no arrow buttons. Done before G3/G4 at your request | Done   |
-| G6    | Ship: end-to-end tests against the Wails app, packaging (macOS dmg, Windows installer, Linux), release workflow, docs. Then switch over and remove Electron                                                                                                                                                                                                                                 |        |
+| G6    | Switch-over: Electron, Playwright and the TypeScript copies of the Go code removed; end-to-end tests in Go (chromedp, headless, 33 tests); report preview with the system print dialog; zoom; menu commands; packaging for macOS (universal .dmg), Windows (installer and portable) and Linux (.tar.gz); CI and release workflows; docs | Done   |
 
 ## Where Node is still needed
 
-| What                         | Why                                                                                                      | Goes away in                                                    |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Type checking and linting the UI | `tsc` and ESLint are Node programs                                                                     | To decide in G6 (see below)                                     |
-| Electron app and its tests   | Still the reference version                                                                              | G6 switch-over                                                  |
+Only in CI, for the TypeScript UI: type check (`tsc`), lint (ESLint), format check (Prettier), unit tests (Vitest) and the palette check. Building, running, testing end to end and packaging the app need only Go and the Wails CLI.
 
-## Known gaps to decide later
+## Decided in G6
 
-- **PDF report.** Electron has `printToPDF`. Wails v2 only has `WindowPrint`, which opens the system print dialog: landscape, no margins, and it returns before printing finishes, so the report page is gone by then. For now the Go app says PDF export is not available yet. Options are a fixed print flow (keep the report page open until the dialog closes) or building the PDF in Go. To decide in G6.
-- **Type checking the UI without Node.** Options: keep `tsc` in CI only, so Node is never needed on your machine or in the app; or make the UI thin enough that type checking it matters less (after G4 the Go app's UI no longer checks or parses data, but it still has the views and display helpers). To decide in G6.
-- **End-to-end tests.** On macOS, Wails always brings the app to the front at launch, even with a hidden window, so tests on the real app would steal focus. G2 added `cmd/uiserve`, a test-only server that serves the real UI and calls the real Go bridge over JSON, as `wails dev` does. It can be driven from a normal browser. The plan for G6 is end-to-end tests through it with a Go browser driver (chromedp), so no Node is needed.
-- **Zoom in/out menu items.** Wails v2 has no zoom roles. Not done.
+- **PDF report:** a preview page with a button that opens the system print dialog ("Save as PDF" there).
+- **Type checking the UI:** stays in CI only.
+- **End-to-end tests:** in Go with chromedp, through `internal/uiharness`.
+- **Zoom:** View menu items; the UI applies CSS zoom.

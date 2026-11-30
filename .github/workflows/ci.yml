@@ -1,4 +1,5 @@
 # Runs on every pull request and every push to main. Uses recorded fixtures only: no live network calls.
+# The app is Go (Wails). Node is used here only for the TypeScript checks of the UI (type check, lint, format, unit tests).
 name: CI
 on:
   pull_request:
@@ -10,9 +11,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  test:
+  ui-checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,39 +24,14 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
-      - name: Unit and property tests
+      - name: UI unit and property tests
         run: npm test
-      - name: Contract tests (fixtures only, offline)
-        run: npx vitest run tests/contract
-      - name: Allow Chromium's sandbox on the runner
-        # Ubuntu 24.04 restricts unprivileged user namespaces, which Electron's sandbox needs. Runner-only change.
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Electron end-to-end tests (virtual display, fixtures only)
-        run: xvfb-run -a npm run test:e2e
-      - name: Upload e2e failure details
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-results
-          path: test-results
-          if-no-files-found: ignore
-  package-check:
+      - name: Colour contrast and colour-blind separation of the design tokens
+        run: npm run check:palette
+
+  go:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Build an unpacked Linux app
-        run: npm run pack -- --linux
-      - name: Confirm no test-mode code or fixtures are packaged
-        run: npm run verify:package -- release/linux-unpacked/resources/app.asar
-  go-port:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: goport
@@ -69,15 +45,17 @@ jobs:
         run: test -z "$(gofmt -l .)"
       - name: Build the UI with Go (no Node)
         run: go run ./cmd/buildui
-      # The Wails app itself (package main) needs the system webview to compile; it is built on macOS below.
+      # The Wails app itself (package main) needs the system webview to compile; it is built in the packages job.
       - run: go vet ./internal/... ./cmd/...
-      - run: go vet -tags testmode ./internal/testmode ./cmd/uiserve
+      - run: go vet -tags testmode ./internal/testmode ./internal/uiharness ./cmd/uiserve ./e2e
       - name: Tests with the race detector
         run: go test -race -cover ./internal/... ./cmd/...
       - name: Go matches the TypeScript results (full run; the race run above checks a sample)
         run: go test -count=1 ./internal/core
       - name: Fixture mode (every recorded fixture is served)
         run: go test -tags testmode ./internal/testmode
+      - name: End-to-end tests (real UI and Go bridge in headless Chrome, recorded fixtures)
+        run: go test -tags testmode -count=1 ./e2e
       - name: Short fuzz runs (storage sanitizers, PDB reader, aligner, API parsers)
         run: |
           go test ./internal/folders -run '^$' -fuzz FuzzSanitize -fuzztime 20s
@@ -86,12 +64,21 @@ jobs:
           go test ./internal/bio -run '^$' -fuzz FuzzAlign -fuzztime 20s
           go test ./internal/api -run '^$' -fuzz FuzzParsers -fuzztime 20s
 
-  go-app-build:
-    runs-on: macos-latest
-    timeout-minutes: 20
+  packages:
+    # Builds the same packages as a release (unsigned), so packaging breaks here, not on release day.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, platform: macos }
+          - { os: windows-latest, platform: windows }
+          - { os: ubuntu-24.04, platform: linux }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: goport
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -100,12 +87,21 @@ jobs:
           cache: false
       - name: Install the Wails CLI (same version as go.mod)
         run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
-      - name: Build the Go app (UI built by cmd/buildui, no Node)
-        run: wails build -clean -ldflags "-X main.version=0.1.0"
-      - name: Fixture mode must not be in the release binary
+      - name: Linux build libraries (GTK 3, WebKitGTK 4.1)
+        if: matrix.platform == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+      - name: NSIS for the Windows installer
+        if: matrix.platform == 'windows'
         run: |
-          if strings build/bin/GeneExplorer.app/Contents/MacOS/GeneExplorer | grep -E 'GENEEXPLORER_TEST_MODE|GENEEXPLORER_FIXTURES|no fixture recorded'; then
-            echo "test-mode code found in the release build"; exit 1
-          fi
-      - name: App size
-        run: du -sh build/bin/GeneExplorer.app
+          if ! command -v makensis >/dev/null; then choco install nsis -y; fi
+          echo "C:/Program Files (x86)/NSIS" >> "$GITHUB_PATH"
+      - name: Build and package (also checks that no test-mode code is in the binary)
+        run: VERSION=0.0.0-ci scripts/package.sh ${{ matrix.platform }}
+      - name: Package sizes
+        run: ls -l build/release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.platform }}
+          path: goport/build/release/GeneExplorer-*
+          retention-days: 7
+          if-no-files-found: error

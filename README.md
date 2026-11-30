@@ -14,21 +14,23 @@ GeneExplorer is a desktop app (Windows, macOS, Linux) for exploring a gene in an
 
 Get an installer from the [Releases page](https://github.com/reeper316099/GeneExplorer/releases) (there is no release until the first `v0.1.0` tag is pushed) and check it against `SHA256SUMS` on the same page.
 
-| OS      | File                                           |
-| ------- | ---------------------------------------------- |
-| Windows | `.exe` installer or portable `.exe` (x64)      |
-| macOS   | `.dmg` (Apple Silicon `arm64`, or Intel `x64`) |
-| Linux   | `.AppImage` or `.deb` (x64)                    |
+| OS      | File                                                                          |
+| ------- | ----------------------------------------------------------------------------- |
+| Windows | `-windows-x64-setup.exe` installer, or `-windows-x64-portable.exe`            |
+| macOS   | `-macos-universal.dmg` (one app for Apple Silicon and Intel)                  |
+| Linux   | `-linux-x64.tar.gz` (needs GTK 3 and WebKitGTK 4.1, standard on Ubuntu 24.04) |
+
+The app is about 23 MB installed on macOS (10.5 MB download). It is a Go program with the system's own web view (Wails); it does not bundle a browser.
 
 ### Unsigned apps (please read)
 
 Windows and macOS builds are **UNSIGNED** (signing needs paid certificates). Your OS will warn you; that is expected for an unsigned app and not proof of a problem. Compare the file's SHA-256 with `SHA256SUMS` first.
 
 - **Windows (SmartScreen):** "Windows protected your PC" → **More info** → **Run anyway**.
-- **macOS (Gatekeeper):** drag the app to Applications. If it "can't be opened" or is "damaged", right-click the app → **Open** → **Open**. If that is not offered, run `xattr -dr com.apple.quarantine /Applications/GeneExplorer.app` once in Terminal (removes the download quarantine flag from this one app).
-- **Linux:** `chmod +x GeneExplorer-*.AppImage` then run it, or `sudo apt install ./GeneExplorer-*.deb`.
+- **macOS (Gatekeeper):** open the `.dmg` and drag the app to Applications. If it "can't be opened" or is "damaged", right-click the app → **Open** → **Open**. If that is not offered, run `xattr -dr com.apple.quarantine /Applications/GeneExplorer.app` once in Terminal (removes the download quarantine flag from this one app).
+- **Linux:** unpack the `.tar.gz` and run `./GeneExplorer` (if it does not start: `sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0`). The folder has a `.desktop` file and an icon for your app menu.
 
-There is no auto-update; download new versions manually. The app needs the internet; viewed genes are cached on disk for a limited time.
+There is no auto-update; download new versions manually. The app needs the internet for new genes. Every gene you open is saved on your computer (see "Your saved genes" on the home screen) and opens offline from then on.
 
 ## Features
 
@@ -36,26 +38,27 @@ There is no auto-update; download new versions manually. The app needs the inter
 - Gene overview, genome location and exon structure, UniProt protein features, AlphaFold 3D structure coloured by confidence (pLDDT).
 - Orthologs from NCBI and OrthoDB, shown separately and never merged, with clade grouping, filters and CSV export.
 - Compare two genes: field table, protein alignment, identity windows, FASTA/CSV export, and 3D overlay with RMSD.
-- JSON export and a printable PDF report. Light and dark themes.
+- Saved genes with nested folders: every gene you open is kept for offline use, with sizes, refresh and delete.
+- JSON export and a printable report (the system print dialog saves it as PDF). Light and dark themes, and zoom.
 
 ## How it works
 
 ```text
- UI (sandboxed page, vanilla TypeScript, no network access)
-   |  typed IPC (preload bridge, validated messages)
+ UI (vanilla TypeScript + 3Dmol.js, in the system web view; strict CSP, makes no network requests)
+   |  window.geneExplorer -> Wails bindings (typed; errors come back as data)
    v
- Main process: net layer
-   allowlist -> per-host rate limit -> in-flight de-dupe -> disk cache (TTL, SHA-256) -> retry/backoff
+ Go
+   bridge     every argument checked; 30 data methods, each cancellable by request ID
+   core       gene lookup (identity via cross-references), panel loaders, comparison, structure overlay
+   api        URL builders, response checks (like zod: required/optional/null, first bad path), parsers -> Sourced<T>
+   bio        global alignment (Gotoh, BLOSUM62), PDB reading, superposition (Horn)
+   netclient  allowlist -> per-host rate limit -> in-flight de-dupe -> saved genes / disk cache -> retry/backoff
    |
    v
  Public APIs: UniProt | NCBI Datasets | AlphaFold DB | OrthoDB
-   |
-   v  each response parsed with zod -> Sourced<T> (value + database + record ID + fetch time)
- Core logic: identity via cross-references -> canonical isoform/transcript -> orthologs per source
- Workers: alignment, superposition      3D: 3Dmol.js
 ```
 
-Identity mapping, ranking, alignment, superposition and the cache design are written up in [ALGORITHMS.md](ALGORITHMS.md). Sources, licences and citations are in [DATA-SOURCES.md](DATA-SOURCES.md) and on the app's About page.
+The code is in `goport/` (Go) and `src/` (UI). Identity mapping, ranking, alignment, superposition and the cache design are written up in [ALGORITHMS.md](ALGORITHMS.md). Sources, licences and citations are in [DATA-SOURCES.md](DATA-SOURCES.md) and on the app's About page.
 
 ## Honest-science notes
 
@@ -66,63 +69,58 @@ Identity mapping, ranking, alignment, superposition and the cache design are wri
 
 ## Validation
 
-Run on 2026-11-18/19; details and tables in [docs/PHASE7-REPORT.md](docs/PHASE7-REPORT.md).
+The app was first built in TypeScript/Electron (validated 2026-11-18/19, [docs/PHASE7-REPORT.md](docs/PHASE7-REPORT.md)) and then ported to Go phase by phase ([docs/go-port/](docs/go-port/PLAN.md)). The Go code was checked against the TypeScript results before the TypeScript copies were removed.
 
-| Check                                                                                        | Data                                                | Result                               |
-| -------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------ |
-| Unit and property tests                                                                      | offline, fixtures                                   | 271 passed                           |
-| Live contract checks                                                                         | real servers                                        | 58 passed                            |
-| End-to-end in real Electron app                                                              | recorded fixtures                                   | 41 passed                            |
-| Aligner vs Biopython 1.86                                                                    | 38 reference cases, plus 8 fresh real protein pairs | scores identical (max difference 0)  |
-| Aligner vs brute force                                                                       | tiny inputs                                         | passed                               |
-| Superposition vs Biopython                                                                   | 17 reference cases, plus 4 fresh structure pairs    | max RMSD difference 3.3e-16 angstrom |
-| Spot-check vs NCBI E-utilities, UniProt FASTA, AlphaFold files, Alliance of Genome Resources | live, 9 genes in 8 species                          | 76 PASS, 0 FAIL, 14 informational    |
-| Coverage (api, bio, core, net, cache)                                                        | unit tests                                          | 90.9% statements, 94.1% lines        |
-
-Not validated: Windows and Linux installers and the CI workflows had not run when this was written (see [docs/PHASE8-REPORT.md](docs/PHASE8-REPORT.md)).
+| Check                                                                                        | Data                                                | Result                                                    |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------- |
+| Go unit, property and fuzz tests                                                             | offline, fixtures                                   | all pass, race detector on                                |
+| Go vs the TypeScript version (parsers, 1,400 broken responses, lookups, comparison, overlay) | recorded responses                                  | identical, down to error messages (G4)                    |
+| End-to-end: real UI and Go bridge in headless Chrome                                         | recorded fixtures                                   | 33 passed                                                 |
+| UI unit and property tests (Vitest, CI only)                                                 | records written by the Go parsers                   | 65 passed                                                 |
+| Aligner vs Biopython 1.86                                                                    | 38 reference cases, plus 8 fresh real protein pairs | scores identical                                          |
+| Aligner vs brute force                                                                       | 400 small random pairs                              | identical scores                                          |
+| Superposition vs Biopython                                                                   | 17 reference cases, plus 4 fresh structure pairs    | RMSD within 1e-6; bit-identical to the TypeScript version |
+| Spot-check vs NCBI E-utilities, UniProt FASTA, AlphaFold files, Alliance of Genome Resources | live, 9 genes in 8 species (TypeScript version)     | 76 PASS, 0 FAIL, 14 informational                         |
 
 ## Run it yourself
 
-Needs Node 22 and npm.
+Needs Go 1.27 and the Wails CLI (`go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1`). No Node is needed to build or run the app. All commands run in `goport/`.
 
 ```bash
-npm ci
-npm run dev                    # build and run with live rebuilds
-npm run lint && npm run typecheck && npm run format:check
-npm test                       # unit + property tests (offline)
-npm run test:e2e               # Electron end-to-end tests on recorded fixtures (hidden window)
-npm run test:contract          # real servers vs our parsers (needs internet)
-npm run smoke:live             # one real request per source for 8 genes (needs internet)
-npm run fixtures:record        # re-record fixtures from the real servers
-npm run ref:generate           # regenerate Biopython references (needs tools/requirements.txt in a venv)
-npm run pack                   # unpacked app in release/
-npm run dist                   # installers for your own OS in release/
+wails dev                                    # run with live rebuilds
+wails build                                  # build the app into build/bin
+scripts/package.sh macos                     # release package (macos, windows or linux; on that OS)
+go test ./internal/... ./cmd/...             # unit, property and comparison tests (offline)
+go test -tags testmode ./e2e                 # end-to-end tests: real UI in headless Chrome (needs Chrome)
+go run -tags testmode ./cmd/uiserve          # the UI with recorded data at http://127.0.0.1:34199
+go run ./cmd/devtool smoke                   # one real request per source for 8 genes (needs internet)
+go run ./cmd/devtool record                  # re-record the fixtures from the real servers
+go run ./cmd/devtool records                 # refresh the parsed records the UI's unit tests read
 ```
+
+The UI's TypeScript checks run in CI (Node 22): `npm ci && npm run lint && npm run typecheck && npm run format:check && npm test`. Biopython references: `npm run ref:generate` (needs `tools/requirements.txt` in a venv).
 
 ## Security
 
-Context isolation on, Node integration off, sandbox on, strict Content-Security-Policy, no `eval`, and the page makes no network requests; the main process fetches from an allowlist. Navigation and new windows are blocked; external links open only for allowlisted `https` hosts. Test-only code is compiled out of release builds and `npm run verify:package` checks the packaged app for it.
+The page has a strict Content-Security-Policy (no `eval`, no network access); only the Go side fetches, from an allowlist of `https` hosts, with size caps and timeouts. Every argument the UI sends is checked in Go, and errors come back as data. External links open only for allowlisted hosts. Fixture (test) mode exists only in builds made with `-tags testmode`; the packaging script and CI check that a release binary does not contain it.
 
 ## Limitations
 
-- Windows/macOS builds unsigned; no auto-update.
+- Windows/macOS builds unsigned (macOS: ad-hoc signed only); no auto-update.
 - Ensembl is not used (unreachable from the development network). Ensembl IDs, HGNC IDs, OrthoDB group IDs and free-text name search are not searchable yet.
 - NCBI lists at most one ortholog per species, so the "pick one of several" flow is covered by logic tests only.
-- No per-domain superposition. PDF layout was checked by text extraction, not by viewing it.
-- Large compares use about 850-890 MB of memory and cause a few short (under 215 ms) main-thread pauses while drawing.
+- No per-domain superposition.
+- The report is printed through the system print dialog ("Save as PDF" there); macOS opens it in landscape, so pick portrait under Show Details if you prefer.
+- The Windows and Linux packages are built and checked in CI only; they have not been run by hand.
 
-## Publish it (exact steps)
+## Release a version
 
-1. On GitHub create an empty repository `reeper316099/GeneExplorer` (no README, no licence, no .gitignore).
-2. In the project folder: `git add -A && git commit -m "GeneExplorer v0.1.0" && git branch -M main && git remote add origin https://github.com/reeper316099/GeneExplorer.git` (skip `remote add` if `origin` already exists), then `git push -u origin main`.
-3. Open the **Actions** tab and wait for **CI** to go green. Fix anything red before releasing.
-4. Create and push the tag: `git tag v0.1.0 && git push origin v0.1.0`. This starts the **Release** workflow.
-5. When it finishes (it builds on three operating systems), open **Releases** → **v0.1.0**. The installers and `SHA256SUMS` are listed under Assets.
-6. Download one for your OS and run the checklist at the end of [docs/PHASE8-REPORT.md](docs/PHASE8-REPORT.md).
+1. Make sure **CI** is green on `main` (it also builds the three packages).
+2. Tag and push: `git tag v0.2.0 && git push origin v0.2.0`. The **Release** workflow builds the packages on macOS, Windows and Linux and publishes them with `SHA256SUMS` under **Releases**.
 
 ## Stretch features, ranked by impact versus effort
 
-1. **Scheduled live-contract check that opens an issue on API drift** (high impact, low effort). The contract tests already exist; add a weekly workflow.
+1. **Scheduled live check that opens an issue on API drift** (high impact, low effort). `go run ./cmd/devtool smoke` already reports drift; add a weekly workflow.
 2. **PAE viewer** (high impact, medium effort). AlphaFold's predicted aligned error shows which parts of a model are placed confidently relative to each other.
 3. **Code signing, notarization and auto-update** (high impact, high effort, costs money). Removes the OS warnings.
 4. **Gene neighbourhood / synteny view** (medium impact, medium effort). Shows neighbouring genes across species.

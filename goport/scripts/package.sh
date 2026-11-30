@@ -18,7 +18,9 @@ mkdir -p "$out"
 # for the build and put the file back afterwards.
 cp wails.json "$out/.wails.json.orig"
 trap 'mv "$out/.wails.json.orig" wails.json' EXIT
-sed -i.tmp "s/\"productVersion\": *\"[^\"]*\"/\"productVersion\": \"${version}\"/" wails.json && rm -f wails.json.tmp
+# Those fields must be numbers (the Windows installer refuses "0.2.0-dev"): use the part before any "-".
+numeric="${version%%-*}"
+sed -i.tmp "s/\"productVersion\": *\"[^\"]*\"/\"productVersion\": \"${numeric}\"/" wails.json && rm -f wails.json.tmp
 
 # fail if a release binary contains fixture-mode code (it exists only in -tags testmode builds)
 check_no_testmode() {

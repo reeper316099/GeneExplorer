@@ -1,4 +1,5 @@
 // Renderer entry point: loads styles and starts the app. The renderer never makes network requests itself.
+import './platform/wails-bridge'; // Go shell only; must run before the app reads window.geneExplorer
 import './styles/tokens.css';
 import './styles/base.css';
 import { startApp } from './ui/app';

@@ -8,3 +8,6 @@ docs
 package-lock.json
 tests/fixtures
 test-results
+goport/frontend
+goport/build
+goport/uivendor

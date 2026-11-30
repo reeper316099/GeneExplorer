@@ -1,0 +1,18 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "GeneExplorer",
+  "outputfilename": "GeneExplorer",
+  "frontend:dir": ".",
+  "frontend:install": "",
+  "frontend:build": "go run ./cmd/buildui",
+  "wailsjsdir": "./frontend",
+  "author": {
+    "name": "reeper316099"
+  },
+  "info": {
+    "productName": "GeneExplorer",
+    "productVersion": "0.1.0",
+    "copyright": "MIT License",
+    "comments": "Gene explorer for any species"
+  }
+}

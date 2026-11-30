@@ -7,6 +7,9 @@ export default tseslint.config(
     ignores: [
       'dist/**',
       'dist-electron/**',
+      'goport/frontend/**',
+      'goport/build/**',
+      'goport/uivendor/**',
       'release/**',
       'scratch/**',
       'node_modules/**',

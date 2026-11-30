@@ -131,7 +131,7 @@ function registerIpc(): void {
   ipcMain.handle(IPC.getAppInfo, () => ({
     name: app.getName(),
     version: app.getVersion(),
-    electron: process.versions.electron,
+    runtime: `Electron ${process.versions.electron}`,
     platform: process.platform,
     userAgent: userAgent(),
   }));

@@ -103,7 +103,8 @@ export interface CacheInfo {
 export interface AppInfo {
   name: string;
   version: string;
-  electron: string;
+  /** The desktop shell and its version, e.g. "Electron 45.3.4" or "Wails 2.17.1 · Go 1.27.4". */
+  runtime: string;
   platform: string;
   userAgent: string;
 }

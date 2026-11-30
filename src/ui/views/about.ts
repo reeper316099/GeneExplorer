@@ -280,7 +280,7 @@ export function aboutPage(ctx: AppCtx, info: AppInfo, view: GeneView | null): HT
     h(
       'p',
       { class: 'muted' },
-      `${info.name} ${info.version} · Electron ${info.electron} · ${info.platform}. Network requests identify as "${info.userAgent}" and contain nothing personal.`,
+      `${info.name} ${info.version} · ${info.runtime} · ${info.platform}. Network requests identify as "${info.userAgent}" and contain nothing personal.`,
     ),
   );
   root.append(cache);

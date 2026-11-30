@@ -8,3 +8,7 @@ playwright-report
 dist-electron/
 release/
 coverage/
+
+# Go port build output
+goport/build/bin/
+goport/frontend/

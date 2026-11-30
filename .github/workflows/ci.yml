@@ -67,10 +67,40 @@ jobs:
           cache: false
       - name: gofmt
         run: test -z "$(gofmt -l .)"
-      - run: go vet ./...
+      - name: Build the UI with Go (no Node)
+        run: go run ./cmd/buildui
+      # The Wails app itself (package main) needs the system webview to compile; it is built on macOS below.
+      - run: go vet ./internal/... ./cmd/...
+      - run: go vet -tags testmode ./internal/testmode ./cmd/uiserve
       - name: Tests with the race detector
-        run: go test -race -cover ./...
+        run: go test -race -cover ./internal/... ./cmd/...
+      - name: Fixture mode (every recorded fixture is served)
+        run: go test -tags testmode ./internal/testmode
       - name: Short fuzz runs on the storage sanitizers
         run: |
           go test ./internal/folders -run '^$' -fuzz FuzzSanitize -fuzztime 20s
           go test ./internal/library -run '^$' -fuzz FuzzSanitize -fuzztime 20s
+
+  go-app-build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: goport
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: goport/go.mod
+          cache: false
+      - name: Install the Wails CLI (same version as go.mod)
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
+      - name: Build the Go app (UI built by cmd/buildui, no Node)
+        run: wails build -clean -ldflags "-X main.version=0.1.0"
+      - name: Fixture mode must not be in the release binary
+        run: |
+          if strings build/bin/GeneExplorer.app/Contents/MacOS/GeneExplorer | grep -E 'GENEEXPLORER_TEST_MODE|GENEEXPLORER_FIXTURES|no fixture recorded'; then
+            echo "test-mode code found in the release build"; exit 1
+          fi
+      - name: App size
+        run: du -sh build/bin/GeneExplorer.app

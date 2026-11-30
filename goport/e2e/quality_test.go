@@ -243,3 +243,34 @@ func TestAlignmentProgressReachesThePage(t *testing.T) {
 		}
 	}
 }
+
+func TestZoomKeepsTheWholeAppInTheWindow(t *testing.T) {
+	t.Parallel()
+	p := Open(t)
+	waitListening(t, p)
+	p.OpenExample("TP53 · human", "TP53")
+	for _, cmd := range []string{"zoom-in", "zoom-in", "zoom-in", "zoom-in", "zoom-in"} { // 150%
+		p.H.Emit("menu:command", cmd)
+	}
+	p.WaitJS(`document.documentElement.style.zoom === '1.5'`, "zoom 150%")
+	for _, z := range []string{"zoom-in", "zoom-out"} {
+		var fit struct {
+			StatusBottom, Window float64
+			MainScrolls          bool
+		}
+		p.Eval(`(async () => {
+		  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+		  const s = document.querySelector('.statusbar').getBoundingClientRect();
+		  const m = document.querySelector('main');
+		  return { StatusBottom: s.bottom, Window: window.innerHeight, MainScrolls: m.scrollHeight > m.clientHeight };
+		})()`, &fit)
+		// The status bar (the last row of the app) is inside the window, and the gene page scrolls inside main.
+		if fit.StatusBottom > fit.Window+1 || fit.StatusBottom < fit.Window-60 {
+			t.Errorf("zoomed: status bar ends at %.0f px in a %.0f px window", fit.StatusBottom, fit.Window)
+		}
+		if !fit.MainScrolls {
+			t.Error("zoomed: the gene page cannot scroll")
+		}
+		p.H.Emit("menu:command", z)
+	}
+}

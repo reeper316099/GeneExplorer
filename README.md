@@ -75,7 +75,7 @@ The app was first built in TypeScript/Electron (validated 2026-11-18/19, [docs/P
 | -------------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------- |
 | Go unit, property and fuzz tests                                                             | offline, fixtures                                   | all pass, race detector on                                |
 | Go vs the TypeScript version (parsers, 1,400 broken responses, lookups, comparison, overlay) | recorded responses                                  | identical, down to error messages (G4)                    |
-| End-to-end: real UI and Go bridge in headless Chrome                                         | recorded fixtures                                   | 33 passed                                                 |
+| End-to-end: real UI and Go bridge in headless Chrome                                         | recorded fixtures                                   | 34 passed                                                 |
 | UI unit and property tests (Vitest, CI only)                                                 | records written by the Go parsers                   | 65 passed                                                 |
 | Aligner vs Biopython 1.86                                                                    | 38 reference cases, plus 8 fresh real protein pairs | scores identical                                          |
 | Aligner vs brute force                                                                       | 400 small random pairs                              | identical scores                                          |

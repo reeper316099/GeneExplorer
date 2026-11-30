@@ -457,6 +457,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
   function setZoom(z: number): void {
     zoom = Math.round(Math.min(2, Math.max(0.5, z)) * 10) / 10;
     document.documentElement.style.setProperty('zoom', String(zoom));
+    document.documentElement.style.setProperty('--zoom', String(zoom)); // the layout divides by it (base.css #app)
     try {
       localStorage.setItem(ZOOM_KEY, String(zoom));
     } catch {

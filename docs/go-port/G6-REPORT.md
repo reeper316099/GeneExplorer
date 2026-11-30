@@ -2,7 +2,7 @@
 
 **Status:** done (2026-11-30).
 - **Electron and Node are gone from the app.** Building, running and packaging GeneExplorer need only Go and the Wails CLI. Node remains only in CI, for type-checking, linting, formatting and unit-testing the TypeScript UI (your choice).
-- **The end-to-end tests run in Go:** 33 tests with chromedp in headless Chrome, against the real UI and the real Go bridge. No window opens and nothing takes focus. They take about 25 s.
+- **The end-to-end tests run in Go:** 34 tests with chromedp in headless Chrome, against the real UI and the real Go bridge. No window opens and nothing takes focus. They take about 25 s.
 - **Packages for all three systems:** a universal macOS `.dmg`, a Windows installer and portable `.exe`, and a Linux `.tar.gz`. CI builds all three on every push; a tag publishes them.
 
 ## What changed
@@ -55,9 +55,9 @@
 
 ## End-to-end tests
 
-The Electron suite had 41 tests. The Go suite has 33:
+The Electron suite had 41 tests. The Go suite has 34:
 - **Ported:** 36 of the old tests, in 30 Go tests. Some were merged; for example, title, every identifier type, symbol search, Ensembl and free-text search, exports and the clean console are now one main-flow test. The PDF test became the report-preview-and-print test.
-- **New:** 3 tests: menu commands, zoom, and alignment progress reaching the page.
+- **New:** 4 tests: menu commands, zoom (remembered, and fitting the window), and alignment progress reaching the page.
 - **Not ported:** 5 tests checked Electron itself, which no longer exists:
   - the hidden window;
   - Electron's web preferences;
@@ -74,7 +74,7 @@ How the tests work:
 | Suite                     | Tests | Time                     | Needs                          |
 | ------------------------- | ----- | ------------------------ | ------------------------------ |
 | Electron + Playwright     | 41    | 40–46 s                  | Node, Electron, a display (CI) |
-| Go + chromedp (this)      | 33    | 25 s (8 tabs in parallel) | Go, Chrome                     |
+| Go + chromedp (this)      | 34    | 25 s (8 tabs in parallel) | Go, Chrome                     |
 
 Run in a row, the Go suite takes about 96 s: each test starts a fresh app and opens TP53 from scratch, where the Electron suite shared one app per file. The tests are fully independent, so they now run in parallel. That took them to 25 s, and they passed 3 runs in a row that way.
 

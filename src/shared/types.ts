@@ -220,6 +220,43 @@ export interface LibraryApi {
   moveGene(geneId: string, fromId: string, toId: string): Promise<IpcResult<null>>;
 }
 
+/** Data methods the Go bridge offers (Go app only): the GeneApi requests, gene lookup, panel loaders, comparison and overlay. */
+export type GoDataMethod =
+  | 'ApiGetUniProt'
+  | 'ApiSearchUniProtText'
+  | 'ApiSearchUniProtSymbolAny'
+  | 'ApiSearchUniProtGeneId'
+  | 'ApiSearchUniProtEnsembl'
+  | 'ApiSearchUniProtSymbol'
+  | 'ApiGetTranscripts'
+  | 'ApiGetSequenceInfo'
+  | 'ApiGetIsoformFasta'
+  | 'ApiSearchTaxa'
+  | 'ApiSearchTaxaUniProt'
+  | 'ApiGetNcbiGene'
+  | 'ApiGetNcbiGeneBySymbol'
+  | 'ApiGetNcbiGeneByAccession'
+  | 'ApiGetNcbiOrthologs'
+  | 'ApiGetNcbiTaxon'
+  | 'ApiGetTaxaLineages'
+  | 'ApiGetAlphaFold'
+  | 'ApiGetAlphaFoldModels'
+  | 'ApiGetStructureFile'
+  | 'ApiSearchOrthoDb'
+  | 'ApiGetOrthoDbGroup'
+  | 'ApiGetOrthoDbOrthologs'
+  | 'Resolve'
+  | 'LoadStructure'
+  | 'LoadIsoformSequence'
+  | 'LoadNcbiOrthologs'
+  | 'LoadOrthoDb'
+  | 'Compare'
+  | 'Overlay';
+
+/** What a Go data method returns: the finished value (or an error) plus every fetch it made. */
+export type GoDataResult =
+  { ok: true; value: unknown; fetched: FetchMeta[] } | { ok: false; error: AppError; fetched: FetchMeta[] };
+
 /** The only surface the preload script exposes to the renderer as `window.geneExplorer`. */
 export interface GeneExplorerApi {
   fetchJson(requestId: string, spec: FetchSpec): Promise<IpcResult<FetchedPayload<unknown>>>;
@@ -237,6 +274,8 @@ export interface GeneExplorerApi {
   library?: LibraryApi;
   /** Alignment in Go (Go app only). */
   science?: ScienceApi;
+  /** Data methods in Go (Go app only); args follow the Go method's parameters. */
+  goData?: (method: GoDataMethod, args: readonly unknown[]) => Promise<GoDataResult>;
 }
 
 /** IPC channel names, shared so main and preload cannot drift apart. */

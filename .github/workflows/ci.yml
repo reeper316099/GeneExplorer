@@ -74,14 +74,17 @@ jobs:
       - run: go vet -tags testmode ./internal/testmode ./cmd/uiserve
       - name: Tests with the race detector
         run: go test -race -cover ./internal/... ./cmd/...
+      - name: Go matches the TypeScript results (full run; the race run above checks a sample)
+        run: go test -count=1 ./internal/core
       - name: Fixture mode (every recorded fixture is served)
         run: go test -tags testmode ./internal/testmode
-      - name: Short fuzz runs (storage sanitizers, PDB reader, aligner)
+      - name: Short fuzz runs (storage sanitizers, PDB reader, aligner, API parsers)
         run: |
           go test ./internal/folders -run '^$' -fuzz FuzzSanitize -fuzztime 20s
           go test ./internal/library -run '^$' -fuzz FuzzSanitize -fuzztime 20s
           go test ./internal/bio -run '^$' -fuzz FuzzParseResidues -fuzztime 20s
           go test ./internal/bio -run '^$' -fuzz FuzzAlign -fuzztime 20s
+          go test ./internal/api -run '^$' -fuzz FuzzParsers -fuzztime 20s
 
   go-app-build:
     runs-on: macos-latest

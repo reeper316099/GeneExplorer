@@ -137,6 +137,8 @@ type Bridge struct {
 	mu      sync.Mutex
 	current genekey.GeneID                // the gene page that is open; its downloads are saved under it ("" = none)
 	jobs    map[string]context.CancelFunc // running alignments by job ID
+
+	structures structureMemo // parsed AlphaFold models, for the overlay
 }
 
 // New builds the bridge. dash may be nil (no saved genes); saveDir is empty except in test runs.

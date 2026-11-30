@@ -10,6 +10,8 @@ import type {
   FetchedPayload,
   FolderPicker,
   GeneExplorerApi,
+  GoDataMethod,
+  GoDataResult,
   IpcResult,
   LibraryApi,
   LibrarySort,
@@ -49,6 +51,20 @@ interface GoBridge {
   GeneMove(geneId: string, from: string, to: string): Promise<GoDone>;
   Align(jobId: string, a: string, b: string): Promise<GoAlign>;
   AlignCancel(jobId: string): Promise<void>;
+}
+
+/** The Go data methods, called by name: each takes the arguments listed in GoDataMethod's Go counterpart. */
+type GoDataBridge = Record<GoDataMethod, (...args: unknown[]) => Promise<GoDataResult>>;
+
+/** Calls one Go data method; a rejected call (bad arguments, missing runtime) becomes an error result. */
+async function goData(method: GoDataMethod, args: readonly unknown[]): Promise<GoDataResult> {
+  try {
+    const fn = (goBridge() as unknown as GoDataBridge)[method];
+    return await fn(...args);
+  } catch (e) {
+    const message = e instanceof Error ? e.message : typeof e === 'string' ? e : 'The request was rejected.';
+    return { ok: false, error: { kind: 'invalid_request', message }, fetched: [] };
+  }
 }
 
 /** The Go alignment result: the TypeScript AlignResult, plus reason "cancelled". */
@@ -187,6 +203,7 @@ export function createWailsApi(): GeneExplorerApi {
     },
     library: createLibraryApi(),
     science: createScienceApi(),
+    goData,
   };
 }
 

@@ -2,7 +2,7 @@
 // the user no longer needs (they searched again, opened another gene) stop costing server requests.
 import { GeneApi } from '../api/client';
 import type { Transport } from '../api/client';
-import type { FetchMeta } from '../shared/types';
+import type { FetchMeta, GoDataResult } from '../shared/types';
 
 export interface NetObserver {
   /** Called after each successful fetch with its metadata (feeds the status bar). */
@@ -36,23 +36,34 @@ export class Session {
         this.active.delete(id);
       }
     };
+    /** Records successful fetches (status bar, and the URLs the Go app saves with the gene). */
+    const fetched = (metas: readonly FetchMeta[]): void => {
+      for (const m of metas) {
+        this.loadedUrls.push(m.url);
+        observer?.onFetched(m);
+      }
+    };
+    const goData = bridge.goData;
     const transport: Transport = {
       fetchJson: async (id, spec) => {
         const r = await track(id, () => bridge.fetchJson(id, spec));
-        if (r.ok) {
-          this.loadedUrls.push(r.value.meta.url);
-          observer?.onFetched(r.value.meta);
-        }
+        if (r.ok) fetched([r.value.meta]);
         return r;
       },
       fetchText: async (id, spec) => {
         const r = await track(id, () => bridge.fetchText(id, spec));
-        if (r.ok) {
-          this.loadedUrls.push(r.value.meta.url);
-          observer?.onFetched(r.value.meta);
-        }
+        if (r.ok) fetched([r.value.meta]);
         return r;
       },
+      ...(goData
+        ? {
+            goData: async (id, method, args): Promise<GoDataResult> => {
+              const r = await track(id, () => goData(method, [id, ...args]));
+              fetched(r.fetched);
+              return r;
+            },
+          }
+        : {}),
     };
     this.api = new GeneApi(transport, `s${++sessionCounter}`);
   }

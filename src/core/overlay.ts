@@ -73,7 +73,7 @@ export function buildOverlay(
     return {
       ok: false,
       reason: 'dissimilar',
-      message: `Sequence identity is ${identity === null ? 'not defined' : `${(identity * 100).toFixed(1)}%`}, below the ${MIN_IDENTITY * 100}% needed for residue pairing to be meaningful. Below that, an alignment of two proteins does not show they share a fold, so no superposition is made.`,
+      message: `Sequence identity is ${identity === null ? 'not defined' : `${(identity * 100).toFixed(1)}%`}, below the ${Math.round(MIN_IDENTITY * 100)}% needed for residue pairing to be meaningful. Below that, an alignment of two proteins does not show they share a fold, so no superposition is made.`,
       identity,
       used: 0,
       aligned: alignment.stats.alignedColumns,

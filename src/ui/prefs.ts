@@ -1,28 +1,67 @@
 // Typed, corruption-safe preference storage (theme, recent searches, favorites) in the renderer's localStorage.
 // Anything that fails to parse or validate is discarded (a copy is kept under a ".corrupt" key) and defaults are used.
-import { z } from 'zod';
+export interface Target {
+  kind: 'ncbi_gene' | 'uniprot';
+  id: string;
+}
 
-export const TargetSchema = z.object({
-  kind: z.enum(['ncbi_gene', 'uniprot']),
-  id: z.string().min(1).max(30),
-});
-export type Target = z.infer<typeof TargetSchema>;
+export interface PrefEntry {
+  target: Target;
+  label: string;
+  sub: string;
+  at: number;
+}
 
-const EntrySchema = z.object({
-  target: TargetSchema,
-  label: z.string().max(80),
-  sub: z.string().max(160),
-  at: z.number(),
-});
-export type PrefEntry = z.infer<typeof EntrySchema>;
+export interface Prefs {
+  version: 1;
+  theme: 'light' | 'dark' | 'system';
+  recents: PrefEntry[];
+  favorites: PrefEntry[];
+}
 
-const PrefsSchema = z.object({
-  version: z.literal(1),
-  theme: z.enum(['light', 'dark', 'system']),
-  recents: z.array(EntrySchema).max(20),
-  favorites: z.array(EntrySchema).max(200),
-});
-export type Prefs = z.infer<typeof PrefsSchema>;
+/** A plain object (not null, not an array). */
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+/** Checks a stored target; returns a clean copy (unknown keys dropped) or null. */
+export function parseTarget(v: unknown): Target | null {
+  if (!isRecord(v) || (v.kind !== 'ncbi_gene' && v.kind !== 'uniprot')) return null;
+  if (typeof v.id !== 'string' || v.id.length < 1 || v.id.length > 30) return null;
+  return { kind: v.kind, id: v.id };
+}
+
+/** Checks a stored recent or favorite entry. */
+function parseEntry(v: unknown): PrefEntry | null {
+  if (!isRecord(v)) return null;
+  const target = parseTarget(v.target);
+  if (!target || typeof v.label !== 'string' || v.label.length > 80) return null;
+  if (typeof v.sub !== 'string' || v.sub.length > 160) return null;
+  if (typeof v.at !== 'number' || !Number.isFinite(v.at)) return null;
+  return { target, label: v.label, sub: v.sub, at: v.at };
+}
+
+/** Checks a list of entries; one bad entry rejects the list (as the stored file is then not ours). */
+function parseEntries(v: unknown, max: number): PrefEntry[] | null {
+  if (!Array.isArray(v) || v.length > max) return null;
+  const out: PrefEntry[] = [];
+  for (const x of v) {
+    const e = parseEntry(x);
+    if (!e) return null;
+    out.push(e);
+  }
+  return out;
+}
+
+/** Checks stored preferences; returns a clean copy or null when anything is off. */
+export function parsePrefs(v: unknown): Prefs | null {
+  if (!isRecord(v) || v.version !== 1) return null;
+  if (v.theme !== 'light' && v.theme !== 'dark' && v.theme !== 'system') return null;
+  const recents = parseEntries(v.recents, 20);
+  const favorites = parseEntries(v.favorites, 200);
+  if (!recents || !favorites) return null;
+  return { version: 1, theme: v.theme, recents, favorites };
+}
 
 const KEY = 'geneexplorer.prefs.v1';
 export const DEFAULT_PREFS: Prefs = { version: 1, theme: 'system', recents: [], favorites: [] };
@@ -43,8 +82,8 @@ export function loadPrefs(storage: Pick<Storage, 'getItem' | 'setItem'> = safeSt
   }
   if (raw === null) return { prefs: structuredClone(DEFAULT_PREFS), recovered: false };
   try {
-    const parsed = PrefsSchema.safeParse(JSON.parse(raw));
-    if (parsed.success) return { prefs: parsed.data, recovered: false };
+    const parsed = parsePrefs(JSON.parse(raw));
+    if (parsed) return { prefs: parsed, recovered: false };
   } catch {
     // fall through to recovery
   }

@@ -12,3 +12,4 @@ goport/frontend
 goport/build
 goport/uivendor
 goport/internal/bio/testdata
+goport/internal/core/testdata

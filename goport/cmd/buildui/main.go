@@ -51,10 +51,6 @@ func build(root, out, vendor string) error {
 	if err != nil {
 		return err
 	}
-	zod, err := filepath.Abs(filepath.Join(vendor, "zod", "zod.mjs"))
-	if err != nil {
-		return err
-	}
 	if err := os.RemoveAll(out); err != nil {
 		return err
 	}
@@ -79,7 +75,11 @@ func build(root, out, vendor string) error {
 	app.Splitting = true // 3Dmol is loaded on demand into its own chunk
 	app.EntryNames = "[name]"
 	app.ChunkNames = "chunk-[hash]"
-	app.Plugins = []api.Plugin{vendorPlugin(map[string]string{"3dmol": threeDmol, "zod": zod}), workerPlugin()}
+	srcAbs, err := filepath.Abs(src)
+	if err != nil {
+		return err
+	}
+	app.Plugins = []api.Plugin{goModulesPlugin(srcAbs), vendorPlugin(map[string]string{"3dmol": threeDmol}), workerPlugin()}
 	if err := run(app); err != nil {
 		return err
 	}
@@ -103,7 +103,36 @@ func run(o api.BuildOptions) error {
 	return errors.New(strings.Join(msgs, "\n"))
 }
 
-// vendorPlugin resolves bare imports ("3dmol", "zod") to the vendored files, and fails the build
+// goModules are the UI modules the Go app replaces with Go-backed versions of the same functions:
+// the data layer, gene lookup, the panel loaders, and the comparison and overlay all run in Go.
+var goModules = map[string]string{
+	"api/client.ts":   "platform/go/client.ts",
+	"core/resolve.ts": "platform/go/resolve.ts",
+	"core/loaders.ts": "platform/go/loaders.ts",
+	"ui/compute.ts":   "platform/go/compute.ts",
+}
+
+// goModulesPlugin points imports of the modules in goModules at their Go-backed versions.
+func goModulesPlugin(src string) api.Plugin {
+	swap := map[string]string{}
+	for from, to := range goModules {
+		swap[filepath.Join(src, from)] = filepath.Join(src, to)
+	}
+	return api.Plugin{Name: "go-modules", Setup: func(b api.PluginBuild) {
+		b.OnResolve(api.OnResolveOptions{Filter: `^\.\.?/`}, func(a api.OnResolveArgs) (api.OnResolveResult, error) {
+			target := filepath.Join(a.ResolveDir, a.Path)
+			if filepath.Ext(target) == "" {
+				target += ".ts"
+			}
+			if to, ok := swap[target]; ok && a.Importer != to {
+				return api.OnResolveResult{Path: to}, nil
+			}
+			return api.OnResolveResult{}, nil
+		})
+	}}
+}
+
+// vendorPlugin resolves bare imports ("3dmol") to the vendored files, and fails the build
 // for any other bare import, so the UI build can never quietly start reading node_modules.
 func vendorPlugin(files map[string]string) api.Plugin {
 	return api.Plugin{Name: "vendor", Setup: func(b api.PluginBuild) {
@@ -111,7 +140,7 @@ func vendorPlugin(files map[string]string) api.Plugin {
 			if f, ok := files[a.Path]; ok {
 				return api.OnResolveResult{Path: f}, nil
 			}
-			if strings.HasPrefix(a.Importer, filepath.Dir(files["zod"])) || strings.HasPrefix(a.Importer, filepath.Dir(files["3dmol"])) {
+			if strings.HasPrefix(a.Importer, filepath.Dir(files["3dmol"])) {
 				return api.OnResolveResult{}, nil // inside a vendored file: let esbuild handle it
 			}
 			return api.OnResolveResult{}, fmt.Errorf("bare import %q is not vendored in goport/uivendor", a.Path)

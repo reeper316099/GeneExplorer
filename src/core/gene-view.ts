@@ -1,26 +1,14 @@
 // View-model for one gene page. It holds the resolved records plus one Loadable per slow panel, so every panel
 // loads, fails and retries independently (a failed panel never blanks the rest of the page).
 import type { GeneApi } from '../api/client';
-import { parsePdbResidues } from '../bio/pdb';
-import type {
-  GeneRecord,
-  ProteinRecord,
-  Residue,
-  SequenceInfo,
-  StructureRecord,
-  TranscriptSet,
-} from '../shared/domain';
+import type { GeneRecord, ProteinRecord, SequenceInfo, TranscriptSet } from '../shared/domain';
 import type { AppError, Loadable } from '../shared/types';
 import type { IdentityCheck } from './identity';
+import { loadIsoformSequence, loadStructure } from './loaders';
+import type { StructureBundle } from './panels';
 
-export interface StructureBundle {
-  /** All AlphaFold fragments for the protein (usually one). */
-  models: StructureRecord[];
-  /** Index of the fragment shown. */
-  selected: number;
-  pdb: string;
-  residues: Residue[];
-}
+export type { StructureBundle } from './panels';
+export { parseFasta } from './panels';
 
 export type PanelKey = 'transcripts' | 'sequence' | 'structure';
 
@@ -31,16 +19,6 @@ export interface GeneViewDeps {
   /** True when the user has moved on; late results are dropped. */
   isCancelled: () => boolean;
   now?: () => number;
-}
-
-const err = (message: string): AppError => ({ kind: 'bad_response', message });
-
-/** Pulls the residue letters out of a FASTA text. */
-export function parseFasta(text: string): string | null {
-  const lines = text.split('\n').filter((l) => l.length > 0);
-  if (lines.length < 2 || !lines[0]?.startsWith('>')) return null;
-  const seq = lines.slice(1).join('').replace(/\s+/g, '');
-  return /^[A-Za-z*]+$/.test(seq) ? seq.toUpperCase() : null;
 }
 
 export class GeneView {
@@ -154,40 +132,9 @@ export class GeneView {
     }
     this.structure = { status: 'loading', startedAt: this.now() };
     this.emit();
-    const list = await this.deps.api.getAlphaFoldModels(this.protein.value.accession);
+    const r = await loadStructure(this.deps.api, this.protein.value.accession, index);
     if (this.deps.isCancelled()) return;
-    if (!list.ok) {
-      this.structure = { status: 'error', error: list.error };
-      return this.emit();
-    }
-    const model = list.value[index];
-    if (!model) {
-      this.structure = {
-        status: 'empty',
-        reason: `AlphaFold DB has no predicted model for ${this.protein.value.accession}. It does not cover every protein (very large proteins are a common gap).`,
-      };
-      return this.emit();
-    }
-    const file = await this.deps.api.getStructureFile(model.value.pdbUrl);
-    if (this.deps.isCancelled()) return;
-    if (!file.ok) {
-      this.structure = { status: 'error', error: file.error };
-      return this.emit();
-    }
-    const parsed = parsePdbResidues(file.value.data);
-    if (!parsed.ok) {
-      this.structure = {
-        status: 'error',
-        error: err(`The structure file could not be read: ${parsed.message}`),
-      };
-      return this.emit();
-    }
-    this.structure = {
-      status: 'ready',
-      data: { models: list.value, selected: index, pdb: file.value.data, residues: parsed.residues },
-      fetchedAt: file.value.meta.fetchedAt,
-      fromCache: file.value.meta.fromCache,
-    };
+    this.structure = r.ok ? r.value : { status: 'error', error: r.error };
     this.emit();
   }
 
@@ -195,12 +142,8 @@ export class GeneView {
   async fetchIsoformSequence(
     isoformId: string,
   ): Promise<{ ok: true; sequence: string } | { ok: false; error: AppError }> {
-    const r = await this.deps.api.getIsoformFasta(isoformId);
-    if (!r.ok) return { ok: false, error: r.error };
-    const seq = parseFasta(r.value.data);
-    return seq
-      ? { ok: true, sequence: seq }
-      : { ok: false, error: err('The isoform file was not valid FASTA.') };
+    const r = await loadIsoformSequence(this.deps.api, isoformId);
+    return r.ok ? { ok: true, sequence: r.value } : r;
   }
 }
 

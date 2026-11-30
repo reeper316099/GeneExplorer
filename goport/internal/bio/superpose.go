@@ -3,6 +3,8 @@ package bio
 import (
 	"errors"
 	"math"
+
+	"github.com/reeper316099/GeneExplorer/goport/internal/jsnum"
 )
 
 // Vec3 is a point in space.
@@ -56,7 +58,7 @@ func largestEigenvector4(m [4][4]float64) [4]float64 {
 		off := 0.0
 		for p := 0; p < 3; p++ {
 			for q := p + 1; q < 4; q++ {
-				off += a[p][q] * a[p][q]
+				off += float64(a[p][q] * a[p][q])
 			}
 		}
 		if off < 1e-30 {
@@ -73,23 +75,23 @@ func largestEigenvector4(m [4][4]float64) [4]float64 {
 				if theta == 0 || math.IsNaN(theta) { // JavaScript: Math.sign(theta || 1)
 					st = 1
 				}
-				t := st / (math.Abs(theta) + math.Sqrt(theta*theta+1))
-				c := 1 / math.Sqrt(t*t+1)
+				t := st / (math.Abs(theta) + math.Sqrt(float64(theta*theta)+1))
+				c := 1 / math.Sqrt(float64(t*t)+1)
 				s := t * c
 				for k := 0; k < 4; k++ {
 					akp, akq := a[k][p], a[k][q]
-					a[k][p] = c*akp - s*akq
-					a[k][q] = s*akp + c*akq
+					a[k][p] = float64(c*akp) - float64(s*akq)
+					a[k][q] = float64(s*akp) + float64(c*akq)
 				}
 				for k := 0; k < 4; k++ {
 					apk, aqk := a[p][k], a[q][k]
-					a[p][k] = c*apk - s*aqk
-					a[q][k] = s*apk + c*aqk
+					a[p][k] = float64(c*apk) - float64(s*aqk)
+					a[q][k] = float64(s*apk) + float64(c*aqk)
 				}
 				for k := 0; k < 4; k++ {
 					vkp, vkq := v[k][p], v[k][q]
-					v[k][p] = c*vkp - s*vkq
-					v[k][q] = s*vkp + c*vkq
+					v[k][p] = float64(c*vkp) - float64(s*vkq)
+					v[k][q] = float64(s*vkp) + float64(c*vkq)
 				}
 			}
 		}
@@ -160,15 +162,16 @@ func Superpose(moving, fixed []Vec3) (Superposition, error) {
 		{szx - sxz, sxy + syx, -sxx + syy - szz, syz + szy},
 		{sxy - syx, szx + sxz, syz + szy, -sxx - syy + szz},
 	})
-	norm := math.Sqrt(q[0]*q[0] + q[1]*q[1] + q[2]*q[2] + q[3]*q[3])
+	norm := jsnum.Hypot(q[0], q[1], q[2], q[3]) // Math.hypot, as the TypeScript code uses
 	if norm == 0 {
 		norm = 1
 	}
 	w, x, y, z := q[0]/norm, q[1]/norm, q[2]/norm, q[3]/norm
+	// float64(...) around each product keeps Go from fusing multiply-adds, matching JavaScript.
 	r := [9]float64{
-		w*w + x*x - y*y - z*z, 2 * (x*y - w*z), 2 * (x*z + w*y),
-		2 * (x*y + w*z), w*w - x*x + y*y - z*z, 2 * (y*z - w*x),
-		2 * (x*z - w*y), 2 * (y*z + w*x), w*w - x*x - y*y + z*z,
+		float64(w*w) + float64(x*x) - float64(y*y) - float64(z*z), 2 * (float64(x*y) - float64(w*z)), 2 * (float64(x*z) + float64(w*y)),
+		2 * (float64(x*y) + float64(w*z)), float64(w*w) - float64(x*x) + float64(y*y) - float64(z*z), 2 * (float64(y*z) - float64(w*x)),
+		2 * (float64(x*z) - float64(w*y)), 2 * (float64(y*z) + float64(w*x)), float64(w*w) - float64(x*x) - float64(y*y) + float64(z*z),
 	}
 	rc := Apply(r, Vec3{}, ca)
 	t := Vec3{cb[0] - rc[0], cb[1] - rc[1], cb[2] - rc[2]}

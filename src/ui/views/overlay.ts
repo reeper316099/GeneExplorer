@@ -1,10 +1,11 @@
 // Structure overlay card: both AlphaFold models in one viewer (B superimposed onto A on confident aligned residues), the RMSD
 // with the counts it rests on, an adjustable pLDDT threshold with a live count, and a per-residue distance plot.
 import type { Alignment } from '../../bio/align';
-import { transformPdb } from '../../bio/pdb';
-import { buildOverlay, overlayCsv } from '../../core/overlay';
+import { overlayCsv } from '../../core/overlay';
 import type { OverlayResult } from '../../core/overlay';
-import type { GeneView } from '../../core/gene-view';
+import type { GeneView, StructureBundle } from '../../core/gene-view';
+import { overlayModels } from '../compute';
+import type { OverlayModel } from '../compute';
 import type { AppCtx, Scope } from '../ctx';
 import { fmt, h, s, setChildren } from '../dom';
 import { OVERLAY_COLOR_A, OVERLAY_COLOR_B, OverlayViewer } from '../viewer3d';
@@ -117,7 +118,10 @@ export function overlayCard(
   let threshold = 70;
   let viewer: OverlayViewer | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let run = 0; // the latest draw; an older one that finishes late is dropped
+  let gone = false;
   scope.add(() => {
+    gone = true;
     clearTimeout(timer);
     viewer?.dispose();
   });
@@ -133,7 +137,7 @@ export function overlayCard(
     oninput: (e: Event) => {
       threshold = Number((e.target as HTMLInputElement).value);
       clearTimeout(timer);
-      timer = setTimeout(draw, 120);
+      timer = setTimeout(() => void draw(), 120);
     },
   });
   const body = h('div');
@@ -149,10 +153,27 @@ export function overlayCard(
   );
 
   /** Recomputes the overlay for the current threshold and redraws. */
-  function draw(): void {
+  async function draw(): Promise<void> {
     const thrEl = card.querySelector('#thr');
     if (thrEl) thrEl.textContent = String(threshold);
-    const o = buildOverlay(alignment, dataA.residues, dataB.residues, threshold);
+    const mine = ++run;
+    let o: OverlayResult;
+    let moved: string | null;
+    try {
+      ({ overlay: o, movedB: moved } = await overlayModels(alignment, model(dataA), model(dataB), threshold));
+    } catch (e) {
+      if (gone || mine !== run) return;
+      setChildren(
+        body,
+        h(
+          'div',
+          { class: 'notice error' },
+          e instanceof Error ? e.message : 'The overlay could not be made.',
+        ),
+      );
+      return;
+    }
+    if (gone || mine !== run) return;
     if (!o.ok) {
       viewer?.dispose();
       viewer = null;
@@ -166,12 +187,12 @@ export function overlayCard(
       );
       return;
     }
+    if (moved === null) return; // an overlay always comes with the moved file; nothing to show without it
     setChildren(
       live,
       h('strong', {}, `RMSD ${o.superposition.rmsd.toFixed(2)} Å`),
       ` over ${fmt(o.used)} of ${fmt(o.aligned)} aligned positions (${((o.used / o.aligned) * 100).toFixed(0)}%), pLDDT ≥ ${o.threshold} in both models.`,
     );
-    const moved = transformPdb(dataB.pdb, o.superposition.rotation, o.superposition.translation);
     const wrap = h('div', { class: 'viewer-wrap', style: 'height:420px' });
     const target = h('div', { class: 'v3d' });
     wrap.append(target);
@@ -250,6 +271,11 @@ export function overlayCard(
       });
     });
   }
-  draw();
+  void draw();
   return card;
+}
+
+/** The model shown for a loaded structure panel. */
+function model(data: StructureBundle): OverlayModel {
+  return { pdbUrl: data.models[data.selected]?.value.pdbUrl ?? '', pdb: data.pdb, residues: data.residues };
 }

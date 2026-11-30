@@ -2,8 +2,9 @@
 // alignment (computed in a worker), feature and gene-structure layouts, GO overlap and two synchronized 3D viewers.
 import type { GeneApi } from '../../api/client';
 import { resolveQuery } from '../../core/resolve';
-import { buildComparison, structureNote } from '../../core/compare';
+import { structureNote } from '../../core/compare';
 import type { CompareModel } from '../../core/compare';
+import { compareProteins } from '../compute';
 import {
   alignmentFasta,
   compareCsv,
@@ -288,7 +289,12 @@ export function compareTab(ctx: AppCtx, a: GeneView, scope: Scope, hub: CompareH
     return { gene: v.gene, protein: v.protein, transcript: t, structure: st };
   };
   let orthologCalls: OrthologCall[] = [];
+  let orthologsVersion = 0;
   let orthologsFor = '';
+  // The comparison model is computed asynchronously (in Go in the Go app) and kept until its inputs change.
+  let model: CompareModel | null = null;
+  let modelFor = '';
+  let modelPending = '';
   let structureKey = '';
   const structureBox = h('div');
   const overlayBox = h('div');
@@ -319,18 +325,35 @@ export function compareTab(ctx: AppCtx, a: GeneView, scope: Scope, hub: CompareH
       void api.getNcbiOrthologs(a.gene.value.geneId, [bTax]).then((r) => {
         if (!alive) return;
         orthologCalls = r.ok ? r.value : [];
+        orthologsVersion++;
         drawBody();
       });
     }
     const aln = hub.alignment && hub.alignment.key === alignKey() ? hub.alignment.result : undefined;
-    const model: CompareModel | null =
-      a.protein && b.view.protein
-        ? buildComparison(
-            { protein: a.protein },
-            { protein: b.view.protein },
-            { orthologCalls, ...(aln ? { alignment: aln } : {}) },
-          )
-        : null;
+    const pa = a.protein;
+    const pb = b.view.protein;
+    const want =
+      pa && pb ? `${alignKey()}|${orthologsVersion}|${aln ? (aln.ok ? 'aln' : 'failed') : 'none'}` : '';
+    if (want !== modelFor) model = null;
+    if (pa && pb && want !== modelFor && want !== modelPending) {
+      modelPending = want;
+      compareProteins(
+        { protein: pa },
+        { protein: pb },
+        { orthologCalls, ...(aln ? { alignment: aln } : {}) },
+      ).then(
+        (m) => {
+          if (!alive || modelPending !== want) return;
+          model = m;
+          modelFor = want;
+          modelPending = '';
+          drawBody();
+        },
+        () => {
+          if (modelPending === want) modelPending = ''; // the page still works without the model's notes
+        },
+      );
+    }
 
     if (model) {
       sections.push(

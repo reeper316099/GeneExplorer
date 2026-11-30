@@ -10,7 +10,15 @@ import type {
   TranscriptSet,
 } from '../shared/domain';
 import type { EnsemblGeneId, NcbiGeneId, OrthoDbGroupId, TaxonId, UniProtAccession } from '../shared/ids';
-import type { FetchSpec, FetchedPayload, IpcResult, Priority, Sourced } from '../shared/types';
+import type {
+  FetchSpec,
+  FetchedPayload,
+  GoDataMethod,
+  GoDataResult,
+  IpcResult,
+  Priority,
+  Sourced,
+} from '../shared/types';
 import { endpoints } from './endpoints';
 import {
   parseAlphaFoldModels,
@@ -41,6 +49,8 @@ import type {
 export interface Transport {
   fetchJson(requestId: string, spec: FetchSpec): Promise<IpcResult<FetchedPayload<unknown>>>;
   fetchText(requestId: string, spec: FetchSpec): Promise<IpcResult<FetchedPayload<string>>>;
+  /** Go app only: runs one Go data method under a request ID, so it is tracked and cancellable like a fetch. */
+  goData?(requestId: string, method: GoDataMethod, args: readonly unknown[]): Promise<GoDataResult>;
 }
 
 export interface CallOptions {

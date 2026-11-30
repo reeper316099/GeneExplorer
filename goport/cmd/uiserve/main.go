@@ -68,6 +68,9 @@ func (d *desktop) OpenURL(u string) {
 	log.Printf("open external: %s", u)
 }
 
+// Progress is dropped in the harness (no event channel to the browser).
+func (d *desktop) Progress(string, float64) {}
+
 // main starts the harness server.
 func main() {
 	addr := flag.String("addr", "127.0.0.1:34199", "listen address (localhost only)")

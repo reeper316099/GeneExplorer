@@ -11,3 +11,4 @@ test-results
 goport/frontend
 goport/build
 goport/uivendor
+goport/internal/bio/testdata

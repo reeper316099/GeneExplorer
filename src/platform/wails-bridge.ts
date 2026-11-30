@@ -1,5 +1,6 @@
 // Go (Wails) shell only: provides `window.geneExplorer` on top of the Go bindings, with exactly the same
 // surface the Electron preload exposes. Under Electron the preload has already defined it, so this does nothing.
+import type { AlignResult } from '../bio/align';
 import type {
   AppError,
   AppInfo,
@@ -15,6 +16,7 @@ import type {
   LibraryView,
   MenuCommand,
   SavedGeneInfo,
+  ScienceApi,
   SaveFileSpec,
   SaveResult,
 } from '../shared/types';
@@ -45,6 +47,33 @@ interface GoBridge {
   GeneFolderOptions(geneId: string): Promise<IpcResult<FolderPicker>>;
   GeneSetFolders(geneId: string, ids: string[]): Promise<GoDone>;
   GeneMove(geneId: string, from: string, to: string): Promise<GoDone>;
+  Align(jobId: string, a: string, b: string): Promise<GoAlign>;
+  AlignCancel(jobId: string): Promise<void>;
+}
+
+/** The Go alignment result: the TypeScript AlignResult, plus reason "cancelled". */
+type GoAlign = AlignResult | { ok: false; reason: 'cancelled'; message: string };
+
+/** The Go aligner. A cancelled job resolves null, like the Web Worker version. */
+function createScienceApi(): ScienceApi {
+  return {
+    align: async (jobId, a, b) => {
+      try {
+        const r = await goBridge().Align(jobId, a, b);
+        return !r.ok && r.reason === 'cancelled' ? null : r;
+      } catch {
+        return { ok: false, reason: 'too_large', message: 'The alignment failed to run.' };
+      }
+    },
+    cancelAlign: (jobId) => goBridge().AlignCancel(jobId),
+    onAlignProgress: (handler) => {
+      const rt = wails().runtime;
+      if (!rt) return () => undefined;
+      return rt.EventsOn('align:progress', (jobId, fraction) => {
+        if (typeof jobId === 'string' && typeof fraction === 'number') handler(jobId, fraction);
+      });
+    },
+  };
 }
 
 /** A Go result with nothing to return: {ok: true} or {ok: false, error}. */
@@ -157,6 +186,7 @@ export function createWailsApi(): GeneExplorerApi {
       });
     },
     library: createLibraryApi(),
+    science: createScienceApi(),
   };
 }
 

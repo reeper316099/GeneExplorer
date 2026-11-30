@@ -75,6 +75,11 @@ func (s *shell) SaveDialog(name string, filters []bridge.FileFilter) (string, er
 // OpenURL opens a link that the bridge has already checked against the allowlist.
 func (s *shell) OpenURL(url string) { runtime.BrowserOpenURL(s.ctx, url) }
 
+// Progress forwards an alignment's progress to the UI.
+func (s *shell) Progress(jobID string, fraction float64) {
+	runtime.EventsEmit(s.ctx, "align:progress", jobID, fraction)
+}
+
 // send forwards a menu command to the UI.
 func (s *shell) send(command string) func(*menu.CallbackData) {
 	return func(*menu.CallbackData) { runtime.EventsEmit(s.ctx, "menu:command", command) }

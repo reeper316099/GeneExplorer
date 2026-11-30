@@ -76,10 +76,12 @@ jobs:
         run: go test -race -cover ./internal/... ./cmd/...
       - name: Fixture mode (every recorded fixture is served)
         run: go test -tags testmode ./internal/testmode
-      - name: Short fuzz runs on the storage sanitizers
+      - name: Short fuzz runs (storage sanitizers, PDB reader, aligner)
         run: |
           go test ./internal/folders -run '^$' -fuzz FuzzSanitize -fuzztime 20s
           go test ./internal/library -run '^$' -fuzz FuzzSanitize -fuzztime 20s
+          go test ./internal/bio -run '^$' -fuzz FuzzParseResidues -fuzztime 20s
+          go test ./internal/bio -run '^$' -fuzz FuzzAlign -fuzztime 20s
 
   go-app-build:
     runs-on: macos-latest

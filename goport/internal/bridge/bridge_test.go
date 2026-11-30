@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/reeper316099/GeneExplorer/goport/internal/cache"
@@ -22,6 +23,8 @@ type fakeDesktop struct {
 	saveErr  error
 	opened   []string
 	asked    string
+	mu       sync.Mutex
+	progress []float64
 }
 
 // SaveDialog returns the preset answer.
@@ -32,6 +35,13 @@ func (f *fakeDesktop) SaveDialog(name string, _ []FileFilter) (string, error) {
 
 // OpenURL records the URL.
 func (f *fakeDesktop) OpenURL(u string) { f.opened = append(f.opened, u) }
+
+// Progress records progress reports.
+func (f *fakeDesktop) Progress(_ string, fraction float64) {
+	f.mu.Lock()
+	f.progress = append(f.progress, fraction)
+	f.mu.Unlock()
+}
 
 // doerFunc adapts a function to netclient.Doer.
 type doerFunc func(*http.Request) (*http.Response, error)

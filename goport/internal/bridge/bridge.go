@@ -121,6 +121,8 @@ type Desktop interface {
 	SaveDialog(name string, filters []FileFilter) (string, error)
 	// OpenURL opens an already-checked https link in the system browser.
 	OpenURL(url string)
+	// Progress reports how far a long job (an alignment) has got, 0-1.
+	Progress(jobID string, fraction float64)
 }
 
 // Bridge is bound to the UI by Wails; its exported methods are window.go.bridge.Bridge.*.
@@ -133,7 +135,8 @@ type Bridge struct {
 	saveDir string // test builds only: save here without a dialog
 
 	mu      sync.Mutex
-	current genekey.GeneID // the gene page that is open; its downloads are saved under it ("" = none)
+	current genekey.GeneID                // the gene page that is open; its downloads are saved under it ("" = none)
+	jobs    map[string]context.CancelFunc // running alignments by job ID
 }
 
 // New builds the bridge. dash may be nil (no saved genes); saveDir is empty except in test runs.

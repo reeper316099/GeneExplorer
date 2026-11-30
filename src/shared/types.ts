@@ -1,4 +1,5 @@
 // Shared types used by main, preload, renderer and workers, so every message boundary is checked on both sides.
+import type { AlignResult } from '../bio/align';
 
 /** Where a fact came from. Extended in Phase 3 with the orthology sources. */
 export type SourceId = 'UniProt' | 'NCBI' | 'Ensembl' | 'AlphaFold' | 'OrthoDB' | 'App';
@@ -191,6 +192,15 @@ export interface SavedGeneInfo {
   species: string;
 }
 
+/** Science code that runs in Go (Go app only). Under Electron the alignment runs in a Web Worker instead. */
+export interface ScienceApi {
+  /** Aligns two protein sequences; resolves null if cancelled. */
+  align(jobId: string, a: string, b: string): Promise<AlignResult | null>;
+  cancelAlign(jobId: string): Promise<void>;
+  /** Progress events for running alignments; returns an unsubscribe function. */
+  onAlignProgress(handler: (jobId: string, fraction: number) => void): () => void;
+}
+
 /** Saved genes and folders. Only the Go app has this; under Electron it is absent and the dashboard is hidden. */
 export interface LibraryApi {
   view(folderId: string, sort: LibrarySort): Promise<IpcResult<LibraryView>>;
@@ -225,6 +235,8 @@ export interface GeneExplorerApi {
   onMenuCommand(handler: (command: MenuCommand) => void): () => void;
   /** Saved genes and folders (Go app only). */
   library?: LibraryApi;
+  /** Alignment in Go (Go app only). */
+  science?: ScienceApi;
 }
 
 /** IPC channel names, shared so main and preload cannot drift apart. */

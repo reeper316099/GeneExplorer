@@ -58,7 +58,7 @@ There is no auto-update; download new versions manually. The app needs the inter
  Public APIs: UniProt | NCBI Datasets | AlphaFold DB | OrthoDB
 ```
 
-The code is in `goport/` (Go) and `src/` (UI). Identity mapping, ranking, alignment, superposition and the cache design are written up in [ALGORITHMS.md](ALGORITHMS.md). Sources, licences and citations are in [DATA-SOURCES.md](DATA-SOURCES.md) and on the app's About page.
+The code is in `goport/` (Go) and `src/` (UI). Identity mapping, ranking, alignment, superposition and the cache design are written up in [ALGORITHMS.md](ALGORITHMS.md). How the parts fit together is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Sources, licences and citations are in [DATA-SOURCES.md](DATA-SOURCES.md) and on the app's About page.
 
 ## Honest-science notes
 

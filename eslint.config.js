@@ -5,10 +5,6 @@ import tseslint from 'typescript-eslint';
 export default tseslint.config(
   {
     ignores: [
-      // Old Electron build output that may still be on disk.
-      'dist/**',
-      'dist-electron/**',
-      'release/**',
       'goport/frontend/**',
       'goport/build/**',
       'goport/uivendor/**',

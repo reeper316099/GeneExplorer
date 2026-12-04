@@ -1,6 +1,6 @@
 {
   "name": "geneexplorer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Interactive gene explorer for any species: gene info, location, AlphaFold structure, orthologs and comparison. Desktop app in Go (Wails). This package.json holds only the TypeScript checks for the UI, run in CI.",
   "license": "MIT",
   "author": "reeper316099",

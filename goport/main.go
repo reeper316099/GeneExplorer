@@ -29,7 +29,7 @@ import (
 var assets embed.FS
 
 // version is set at build time with -ldflags "-X main.version=…".
-var version = "0.2.0"
+var version = "0.2.1"
 
 // wailsVersion is the Wails release in go.mod (shown on the About page).
 const wailsVersion = "2.17.1"

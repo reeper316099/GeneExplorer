@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.2.1 (2026-12-03)
 
 - Fixed: proteins with no NCBI gene record (for example many RuBisCO and viral entries) are now saved on the home screen, under their UniProt accession.
 

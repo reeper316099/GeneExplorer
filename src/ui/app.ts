@@ -247,7 +247,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
             api: library,
             state: libState,
             toast,
-            openGene: (geneId) => go({ kind: 'gene', target: { kind: 'ncbi_gene', id: geneId }, tab: 0 }),
+            // Saved keys are NCBI Gene IDs (digits) or, for protein-only entries, UniProt accessions.
+            openGene: (id) =>
+              go({ kind: 'gene', target: { kind: /^\d+$/.test(id) ? 'ncbi_gene' : 'uniprot', id }, tab: 0 }),
           })
         : null,
       exampleChips(ctx),
@@ -394,17 +396,19 @@ export async function startApp(root: HTMLElement): Promise<void> {
     page = genePage(ctx, view, tab);
     setChildren(main, page.el);
     const g = v.gene?.value;
-    if (library && g) {
+    const p = v.protein?.value;
+    const taxon = g?.taxon ?? p?.taxon;
+    // A protein with no NCBI gene record is saved under its UniProt accession instead.
+    const key = g?.geneId ?? p?.accession;
+    if (library && key && taxon) {
       // Save the gene: what it has loaded so far, and everything this page downloads from now on.
       const saved = await library.openGene(
         {
-          geneId: g.geneId,
-          symbol: g.symbol,
-          name: g.description,
-          taxonId: String(g.taxon.id),
-          species: g.taxon.commonName
-            ? `${g.taxon.scientificName} (${g.taxon.commonName})`
-            : g.taxon.scientificName,
+          geneId: key,
+          symbol: g?.symbol ?? p?.geneNames.primary ?? key,
+          name: g?.description ?? p?.proteinName ?? '',
+          taxonId: String(taxon.id),
+          species: taxon.commonName ? `${taxon.scientificName} (${taxon.commonName})` : taxon.scientificName,
         },
         s.loadedUrls,
       );

@@ -4,12 +4,12 @@ import "testing"
 
 // TestParseGeneID accepts NCBI Gene IDs and rejects everything else.
 func TestParseGeneID(t *testing.T) {
-	for _, ok := range []string{"7157", "1", "945006", "123456789012"} {
+	for _, ok := range []string{"7157", "1", "945006", "123456789012", "H8WR56", "P04637", "A0A024R161"} {
 		if _, err := ParseGeneID(ok); err != nil {
 			t.Errorf("ParseGeneID(%q) failed: %v", ok, err)
 		}
 	}
-	for _, bad := range []string{"", "0", "0123", "12a", "-1", "1234567890123", " 7157", "7157\n", "../7157"} {
+	for _, bad := range []string{"", "0", "0123", "12a", "-1", "1234567890123", "h8wr56", "H8WR5", "P04637-1", " 7157", "7157\n", "../7157"} {
 		if _, err := ParseGeneID(bad); err == nil {
 			t.Errorf("ParseGeneID(%q) accepted a bad ID", bad)
 		}
@@ -42,7 +42,7 @@ func TestTag(t *testing.T) {
 	if _, err := Tag("TP53", "abc"); err == nil {
 		t.Error("bad gene ID accepted")
 	}
-	for _, tag := range []string{"TP53_7157", "GENE_34881", "MT-CO1_4512"} {
+	for _, tag := range []string{"TP53_7157", "GENE_34881", "MT-CO1_4512", "RBCL_H8WR56"} {
 		if !ValidTag(tag) {
 			t.Errorf("ValidTag(%q) = false", tag)
 		}

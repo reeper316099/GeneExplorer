@@ -1,6 +1,8 @@
 // Package genekey validates gene identifiers before they are used in storage keys or file names.
 // GeneExplorer covers every species, so a symbol alone is never a key (TP53 exists in many species):
-// saved genes are keyed by NCBI Gene ID, and the symbol is only added to file tags when it is safe.
+// saved genes are keyed by NCBI Gene ID, or by UniProt accession for a protein with no NCBI gene
+// record, and the symbol is only added to file tags when it is safe. The two never collide: gene IDs are
+// digits and accessions start with a letter.
 package genekey
 
 import (
@@ -9,19 +11,27 @@ import (
 	"strings"
 )
 
-// GeneID is a validated NCBI Gene ID (digits only, no leading zero).
+// GeneID is the key of a saved gene: an NCBI Gene ID (digits, no leading zero) or a UniProt accession.
 type GeneID string
 
-var (
-	geneIDPattern = regexp.MustCompile(`^[1-9][0-9]{0,11}$`)
-	symbolPattern = regexp.MustCompile(`^[A-Z0-9-]{1,20}$`)
-	tagPattern    = regexp.MustCompile(`^(?:[A-Z0-9-]{1,20}|GENE)_[1-9][0-9]{0,11}$`)
+// The two key shapes: an NCBI Gene ID, and the official UniProt accession pattern.
+const (
+	numberShape    = `[1-9][0-9]{0,11}`
+	accessionShape = `[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2}`
+	keyShape       = `(?:` + numberShape + `|` + accessionShape + `)`
 )
 
-// ParseGeneID checks that text is an NCBI Gene ID and returns it typed.
+var (
+	numberPattern = regexp.MustCompile(`^` + numberShape + `$`)
+	geneIDPattern = regexp.MustCompile(`^` + keyShape + `$`)
+	symbolPattern = regexp.MustCompile(`^[A-Z0-9-]{1,20}$`)
+	tagPattern    = regexp.MustCompile(`^(?:[A-Z0-9-]{1,20}|GENE)_` + keyShape + `$`)
+)
+
+// ParseGeneID checks that text is a saved-gene key and returns it typed.
 func ParseGeneID(text string) (GeneID, error) {
 	if !geneIDPattern.MatchString(text) {
-		return "", fmt.Errorf("%q is not an NCBI Gene ID (digits only)", text)
+		return "", fmt.Errorf("%q is not an NCBI Gene ID or UniProt accession", text)
 	}
 	return GeneID(text), nil
 }
@@ -43,7 +53,7 @@ func SymbolTag(symbol string) string {
 // check is replaced by "GENE" ("GENE_43852"), so unsafe text never reaches a file name.
 func Tag(symbol string, id GeneID) (string, error) {
 	if !id.Valid() {
-		return "", fmt.Errorf("%q is not an NCBI Gene ID", string(id))
+		return "", fmt.Errorf("%q is not an NCBI Gene ID or UniProt accession", string(id))
 	}
 	s := SymbolTag(symbol)
 	if s == "" {
@@ -54,3 +64,6 @@ func Tag(symbol string, id GeneID) (string, error) {
 
 // ValidTag reports whether text is a tag that Tag could have produced.
 func ValidTag(text string) bool { return tagPattern.MatchString(text) }
+
+// ValidNumber reports whether text is a plain positive number, the shape of NCBI Gene and taxonomy IDs.
+func ValidNumber(text string) bool { return numberPattern.MatchString(text) }

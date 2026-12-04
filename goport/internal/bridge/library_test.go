@@ -182,3 +182,21 @@ func TestLibraryRejectsMalformed(t *testing.T) {
 		t.Fatal("fetch broke without a dashboard")
 	}
 }
+
+// A protein with no NCBI gene record is saved under its UniProt accession, listed and deletable.
+func TestProteinOnlyEntryIsSaved(t *testing.T) {
+	r := newLibRig(t)
+	rbcl := GeneInfo{GeneID: "H8WR56", Symbol: "rbcL", TaxonID: "3659", Species: "Cucumis sativus"}
+	r.b.FetchJSON("s", FetchSpec{URL: "https://rest.uniprot.org/uniprotkb/H8WR56.json"})
+	if res := r.b.LibraryOpenGene(rbcl, []string{"https://rest.uniprot.org/uniprotkb/H8WR56.json"}); !res.OK {
+		t.Fatal(res.Error)
+	}
+	r.b.LibraryCloseGene()
+	v := r.b.LibraryView("", "recent")
+	if !v.OK || len(v.Value.Genes) != 1 || v.Value.Genes[0].GeneID != "H8WR56" || v.Value.Genes[0].Files != 1 {
+		t.Fatalf("%+v", v.Value)
+	}
+	if del := r.b.LibraryDeleteGene("H8WR56"); !del.OK {
+		t.Fatal(del.Error)
+	}
+}

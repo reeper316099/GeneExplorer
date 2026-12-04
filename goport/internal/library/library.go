@@ -141,7 +141,7 @@ func Sanitize(data []byte) Library {
 		if e.Name != "" && !textOK(e.Name) { // a bad name is dropped, the gene is kept
 			e.Name = ""
 		}
-		if e.TaxonID != "" && !genekey.GeneID(e.TaxonID).Valid() { // taxon IDs have the same digit shape
+		if e.TaxonID != "" && !genekey.ValidNumber(e.TaxonID) {
 			continue
 		}
 		out[e.GeneID] = e

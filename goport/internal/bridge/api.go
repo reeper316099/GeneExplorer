@@ -480,10 +480,14 @@ func (b *Bridge) resolveSaved(c *api.Client, input string, taxon ids.TaxonID, er
 		return core.Resolution{}, false
 	}
 	res, err := core.Resolve(c, string(id), 0)
-	if err != nil || res.Kind != "resolved" || res.Gene == nil {
+	if err != nil || res.Kind != "resolved" || (res.Gene == nil && res.Protein == nil) {
 		return core.Resolution{}, false
 	}
-	res.Notes = append(res.Notes, "No connection: this is your saved copy of "+res.Gene.Value.Symbol+" (NCBI Gene "+string(id)+"), found by its symbol and species among your saved genes.")
+	record := "UniProt "
+	if res.Gene != nil {
+		record = "NCBI Gene "
+	}
+	res.Notes = append(res.Notes, "No connection: this is your saved copy of "+q.Symbol+" ("+record+string(id)+"), found by its symbol and species among your saved genes.")
 	return res, true
 }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: proteins with no NCBI gene record (for example many RuBisCO and viral entries) are now saved on the home screen, under their UniProt accession.
+
 ## v0.2.0 (2026-11-30): the Go app
 
 GeneExplorer is now a Go program (Wails) with the same TypeScript UI, instead of Electron and Node. The port and its measurements are in [docs/go-port/](docs/go-port/PLAN.md).
